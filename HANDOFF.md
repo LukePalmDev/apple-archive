@@ -43,10 +43,10 @@ Stati: Da fare · In corso · Implementato, da verificare · Verificato · Blocc
 
 ## 3. Categoria Mac (branch `dati/categoria-mac`)
 
-- **Aggiornato:** 30/12/2026. Parte da `f052ed8`.
-- **Obiettivo:** Mac con chip M (M1 → M6) e MacBook Neo in vendita al 30/12/2026; niente Intel. Poi pubblicazione su `main`, solo a controlli superati e solo quando `origin/main` contiene `f052ed8`.
-- **Stato:** dati (42 modelli, 115 configurazioni), schema, validatore, test e interfaccia fatti e verificati sul branch.
+- **Aggiornato:** 30/12/2026. Parte da `f052ed8` e include `origin/main` fino a `3071987` (tabelle per telefono e computer).
+- **Obiettivo:** Mac con chip M (M1 → M6) e MacBook Neo in vendita al 30/12/2026; niente Intel. Pubblicazione su `main` autorizzata dal proprietario a controlli superati, con push normale.
+- **Stato:** dati (42 modelli, 115 configurazioni), schema, validatore, test e interfaccia fatti e verificati sul risultato unito.
 - **Decisioni:** una riga = configurazione standard al lancio; le opzioni su ordinazione sono solo i massimi in `modelli.json`; le modifiche di listino successive al lancio non sono righe (regole complete in `data/SCHEMA.md`). Cambio di 04/2021 e 03/2026 allineato a quello già usato nelle altre categorie (0,84 e 0,86), anche se la media BCE arrotonda a 0,83 e 0,87.
 - **Limiti dei dati:** prezzi per configurazione e distinzione standard/su ordinazione presi da EveryMac; 59 prezzi italiani su 115 compaiono anche nei comunicati Apple in italiano. Peso del Mac Pro Rack da EveryMac.
-- **Ultima verifica:** `validate.py` senza errori; `test-derived.mjs` 7/7; Chrome headless a 320, 390 e 1440 px senza errori del sito né scorrimento orizzontale di pagina; pagine delle altre categorie con testo invariato rispetto a `f052ed8`, salvo la voce Mac nelle statistiche e i Mac nei risultati di ricerca. Non provati: Safari e dispositivi reali.
-- **Prossima azione:** `git fetch`; quando `origin/main` contiene `f052ed8`, merge nel branch, ripetere i controlli (la tabella su telefono dipende dalla soluzione pubblicata con quel branch) e push normale su `main`.
+- **Ultima verifica:** `validate.py` senza errori (7 avvisi preesistenti per `fonti` vuote); `test-derived.mjs` 7/7; Chrome headless a 320, 390 e 1440 px senza errori del sito né scorrimento orizzontale di pagina (i pochi caricamenti caduti per il server locale sono riusciti alla ripetizione); pagine delle altre categorie con testo invariato rispetto a `3071987`, salvo la voce Mac nelle statistiche e i Mac mini nella ricerca "mini". Non provati: Safari e dispositivi reali.
+- **Prossima azione:** dopo il push controllare le Actions e https://apple.byluke.org; se sono a posto, nessuna.
