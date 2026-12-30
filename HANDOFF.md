@@ -18,7 +18,7 @@
 | --- | --- | --- | --- |
 | P1 | Copia di sicurezza fuori dal repo | Verificato | Ripristino di prova: checksum identici 19/19 |
 | P2 | Branch, commit locale, merge di `origin/main` | Verificato | Audit `cdb2a81`, merge `e527a3d`; `main` invariato |
-| P3 | Risoluzione conflitti e controllo dei merge automatici | Verificato | Righe cambiate dai due lati presenti; unica fusione a mano nell'intestazione di `category.js` |
+| P3 | Risoluzione conflitti e controllo dei merge automatici | Verificato | Tre conflitti risolti (`columns.js`, `category.js`, `styles.css`) più l'etichetta in `model.js`; righe cambiate dai due lati presenti |
 | P4 | Validazione, test, prova in browser desktop e mobile | Verificato | Vedi "Ultima verifica" |
 
 Stati: Da fare · In corso · Implementato, da verificare · Verificato · Bloccato.
