@@ -4,11 +4,14 @@ import { ensureAllActive, rowsForModel } from '../data.js';
 import { aumento, anniVendita, anniSupporto } from '../derived.js';
 import { COMPARE, cmpKey, saveCompare } from '../compare.js';
 import { loader, errorBox } from '../ui.js';
+import { valoriPerChip } from '../mac.js';
 
 /* Righe del confronto, nell'ordine in cui vengono mostrate */
 const ROW_KEYS = [
-  'Categoria', 'Processore', 'RAM', 'Schermo', 'Batteria', 'Cassa', 'Connettività', 'Archiviazione',
-  'Presentazione', 'Periodo di vendita', 'Software', 'Prezzo $', 'Prezzo reale €', 'Aumento medio %'
+  'Categoria', 'Processore', 'CPU', 'GPU', 'Chip massimo', 'RAM', 'RAM massima', 'Schermo', 'Batteria',
+  'Cassa', 'Connettività', 'Porte', 'Peso (g)', 'Archiviazione', 'Archiviazione massima',
+  'Presentazione', 'macOS al lancio', 'Periodo di vendita', 'Software', 'Prezzo $', 'Prezzo reale €',
+  'Aumento medio %'
 ];
 
 /* Un modello ha più righe (una per taglio): qui si condensa in una scheda sola,
@@ -39,6 +42,19 @@ function aggregateModel(slug, modello) {
   const swRow = rows.find(r => !isNA(r.software) && String(r.software) === software);
   const annoS = swRow ? anniSupporto(swRow) : null;
 
+  /* Righe che esistono solo per i Mac: un array va a capo, una voce per chip */
+  const soloMac = slug !== 'mac' ? {} : {
+    'CPU': list('cpu_core'),
+    'GPU': list('gpu_core'),
+    'Chip massimo': list('processore_massimo'),
+    'RAM massima': list('ram_massima'),
+    'Archiviazione massima': list('archiviazione_massima'),
+    'Batteria': valoriPerChip(rows, 'batteria'),
+    'Porte': valoriPerChip(rows, 'porte'),
+    'Peso (g)': valoriPerChip(rows, 'peso_g'),
+    'macOS al lancio': list('os_lancio')
+  };
+
   return {
     slug, modello, cat: r0.__cat,
     fields: {
@@ -55,7 +71,8 @@ function aggregateModel(slug, modello) {
       'Prezzo $': range(usdPrices, fmtUsd),
       'Aumento medio %': aums.length ? fmtPct(aums.reduce((a, b) => a + b, 0) / aums.length) : '—',
       'Periodo di vendita': periodo + (annoV ? ` (~${annoV} ${annoV === 1 ? 'anno' : 'anni'})` : ''),
-      'Software': software + (annoS != null ? ` (${annoS} ${annoS === 1 ? 'anno' : 'anni'} sw)` : '')
+      'Software': software + (annoS != null ? ` (${annoS} ${annoS === 1 ? 'anno' : 'anni'} sw)` : ''),
+      ...soloMac
     }
   };
 }
@@ -73,7 +90,8 @@ export function viewCompare() {
       return;
     }
 
-    const rowKeys = ROW_KEYS.filter(k => items.some(it => !isNA(it.fields[k])));
+    const vuoto = v => Array.isArray(v) ? !v.length : isNA(v);
+    const rowKeys = ROW_KEYS.filter(k => items.some(it => !vuoto(it.fields[k])));
 
     app().innerHTML = `
       <div class="section-head"><div class="eyebrow">⚖️ Confronto</div><h1>${items.length === 1 ? '1 modello a confronto' : items.length + ' modelli a confronto'}</h1></div>
@@ -81,7 +99,10 @@ export function viewCompare() {
         <thead><tr><th>Caratteristica</th>${items.map(it =>
           `<th>${esc(it.modello)}<button class="cmp-remove" type="button" data-key="${esc(cmpKey(it.slug, it.modello))}" aria-label="Rimuovi ${esc(it.modello)}" title="Rimuovi">✕</button><div class="muted" style="font-size:12px;font-weight:400">${esc(it.cat)}</div></th>`).join('')}</tr></thead>
         <tbody>${rowKeys.map(k =>
-          `<tr><th>${esc(k)}</th>${items.map(it => `<td>${isNA(it.fields[k]) ? '<span class="cell-na">—</span>' : esc(it.fields[k])}</td>`).join('')}</tr>`).join('')}</tbody>
+          `<tr><th>${esc(k)}</th>${items.map(it => {
+            const v = it.fields[k];
+            return `<td>${vuoto(v) ? '<span class="cell-na">—</span>' : Array.isArray(v) ? v.map(esc).join('<br>') : esc(v)}</td>`;
+          }).join('')}</tr>`).join('')}</tbody>
       </table></div>`;
 
     document.querySelectorAll('.cmp-remove').forEach(b => b.addEventListener('click', () => {

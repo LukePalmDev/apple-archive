@@ -27,7 +27,10 @@ export const LABELS = {
   autonomia_anc_off_h: 'Autonomia ANC off (h)', autonomia_totale_custodia_h: 'Totale con custodia (h)',
   ricarica_rapida: 'Ricarica rapida', custodia: 'Custodia',
   certificazione_ip: 'Certificazione IP', peso_auricolare_g: 'Peso auricolare (g)',
-  funzioni_salute: 'Funzioni salute', fonti: 'Fonti'
+  funzioni_salute: 'Funzioni salute', fonti: 'Fonti',
+  famiglia: 'Famiglia', cpu_core: 'CPU', gpu_core: 'GPU', porte: 'Porte',
+  processore_massimo: 'Chip massimo', ram_massima: 'RAM massima',
+  archiviazione_massima: 'Archiviazione massima', os_lancio: 'macOS al lancio'
 };
 export const KNOWN = Object.keys(LABELS);
 
@@ -44,6 +47,10 @@ export const IOS_YEAR = {
 export const WATCHOS_YEAR = {
   1: 2015, 2: 2015, 3: 2016, 4: 2017, 5: 2018, 6: 2019, 7: 2020,
   8: 2021, 9: 2022, 10: 2023, 11: 2024, 26: 2025, 27: 2026
+};
+/* macOS su chip Apple parte dalla 11; come iOS passa dalla 15 alla 26. */
+export const MACOS_YEAR = {
+  11: 2020, 12: 2021, 13: 2022, 14: 2023, 15: 2024, 26: 2025, 27: 2026
 };
 /* Apple TV Software: le versioni pre-tvOS del set-top box (2007–2015). */
 export const ATV_SW_YEAR = {

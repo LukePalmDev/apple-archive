@@ -8,6 +8,7 @@ import { esc, titlecase, isNA, num, fmtEur, fmtUsd, fmtPct } from './utils.js';
 import { LABELS, KNOWN } from './state.js';
 import { teorico, aumento, anniVendita, anniSupporto, parsePeriodo, lastOsYear } from './derived.js';
 import { isCompared } from './compare.js';
+import { capGB } from './aggregate.js';
 
 export function textCol(key, cls) {
   return {
@@ -26,6 +27,7 @@ export function columnsFor(rows) {
      deve comparire comunque, non solo se sta sulla prima riga. */
   const headers = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(h => !h.startsWith('__'));
   const cols = [];
+  const mac = rows[0]?.__slug === 'mac';
 
   cols.push({
     key: '__cmp', label: '', sortable: false, cls: 'col-select',
@@ -36,10 +38,16 @@ export function columnsFor(rows) {
   cols.push(textCol('archiviazione', 'col-left'));
   cols.push(textCol('ram', 'col-left'));
   cols.push(textCol('processore', 'col-left'));
+  if (mac) cols.push(textCol('cpu_core', 'col-left'), textCol('gpu_core'));
   cols.push(textCol('schermo', 'col-left'));
   cols.push(textCol('batteria'));
   ['dimensione_cassa', 'connettivita'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
   headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
+  /* "16 GB" deve venire dopo "8 GB", e "1 TB" dopo "512 GB" */
+  if (mac) cols.forEach(c => {
+    if (c.key === 'ram' || c.key === 'archiviazione') c.sortVal = r => capGB(r[c.key]);
+    if (c.key === 'cpu_core' || c.key === 'gpu_core') c.sortVal = r => parseInt(r[c.key], 10);
+  });
 
   cols.push(numCol('prezzo_lancio_usd', r => fmtUsd(num(r.prezzo_lancio_usd)), r => num(r.prezzo_lancio_usd)));
   cols.push(numCol('cambio_usd_eur', r => isNA(r.cambio_usd_eur) ? '—' : r.cambio_usd_eur, r => num(r.cambio_usd_eur)));

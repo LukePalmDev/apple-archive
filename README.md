@@ -8,8 +8,9 @@ CSV** (due per categoria) facilmente leggibili e modificabili direttamente su Gi
 > rispettivi proprietari.
 
 ## Categorie
-- ✅ iPhone · iPad · Apple Watch · Apple TV · Cuffie/AirPods (attive)
-- ⏳ Mac (predisposta, da popolare)
+- ✅ iPhone · iPad · Mac · Apple Watch · Apple TV · Cuffie/AirPods (attive)
+- Mac: solo i modelli con chip della serie M e MacBook Neo (perimetro e regole in
+  [`data/SCHEMA.md`](data/SCHEMA.md#mac-datamac))
 
 ## Come sono organizzati i dati
 - Ogni categoria ha una cartella in [`data/`](data/) con due file:
@@ -20,6 +21,7 @@ CSV** (due per categoria) facilmente leggibili e modificabili direttamente su Gi
 - Lo standard dei campi è documentato in [`data/SCHEMA.md`](data/SCHEMA.md).
 - L'elenco completo delle caratteristiche archiviabili è in [`data/TAXONOMY.md`](data/TAXONOMY.md).
 - Regola: **una riga di `varianti.csv` = un taglio di archiviazione acquistabile.**
+  Nei Mac una riga è una configurazione standard (chip, RAM, archiviazione).
 
 ### Aggiungere un prodotto
 Aggiungi un oggetto in `data/<categoria>/modelli.json` con le specifiche del modello (incluso
@@ -61,6 +63,7 @@ apple-archive/
 │   ├── compare.js       # lista di confronto
 │   ├── charts.js        # grafici SVG
 │   ├── aggregate.js     # aggregatori statistiche
+│   ├── mac.js           # particolarità della categoria Mac
 │   ├── utils.js · ui.js
 │   └── views/           # una vista per file
 ├── README.md
@@ -73,7 +76,7 @@ apple-archive/
     ├── SCHEMA.md          # documentazione dei campi
     ├── TAXONOMY.md        # tutte le caratteristiche archiviabili
     ├── STORAGE.md         # analisi del formato d'archivio
-    └── iphone/ · ipad/ · apple-watch/ · apple-tv/ · cuffie/
+    └── iphone/ · ipad/ · mac/ · apple-watch/ · apple-tv/ · cuffie/
         ├── modelli.json      # specifiche, un oggetto per modello
         └── varianti.csv      # prezzi, un rigo per configurazione
 ```

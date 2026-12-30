@@ -9,12 +9,12 @@ function statCard(title, sub, inner) {
   return `<div class="chart-card"><h2 class="chart-title">${esc(title)}</h2><p class="chart-sub">${esc(sub)}</p>${inner}</div>`;
 }
 
-function renderPrezzi(rows) {
+function renderPrezzi(rows, mac) {
   const body = $('#stat-body');
   let cur = 'eur';
 
   function draw() {
-    const { caps, models, ambiguous } = priceMatrix(rows, cur);
+    const { caps, models, ambiguous } = priceMatrix(rows, cur, { minimo: mac });
     const sym = cur === 'eur' ? '€' : '$';
     const head = `<tr><th class="sticky-col">Modello</th><th class="yr">Anno</th>` +
       caps.map(c => `<th class="col-num">${esc(capLabel(c))}</th>`).join('') + `</tr>`;
@@ -25,7 +25,7 @@ function renderPrezzi(rows) {
     body.innerHTML = `<div class="chart-card">
       <div class="chart-head">
         <div><h2 class="chart-title">Prezzi per taglio di archiviazione</h2>
-        <p class="chart-sub">Una riga per modello, una colonna per capacità. Valori in ${sym}; bande di colore per generazione. Celle vuote = taglio non offerto o prezzo non disponibile.</p></div>
+        <p class="chart-sub">Una riga per modello, una colonna per capacità. Valori in ${sym}; bande di colore per generazione. Celle vuote = taglio non offerto o prezzo non disponibile.${mac ? ' Per i Mac: prezzo della configurazione standard più economica con quel taglio; chip e RAM superiori costano di più.' : ''}</p></div>
         <div class="seg" id="prezzi-cur">
           <button type="button" class="seg-item ${cur === 'eur' ? 'on' : ''}" data-cur="eur">EUR €</button>
           <button type="button" class="seg-item ${cur === 'usd' ? 'on' : ''}" data-cur="usd">USD $</button>
@@ -51,6 +51,7 @@ function renderPrezzi(rows) {
 
 function renderStatBody(slug, tab, rows) {
   const body = $('#stat-body');
+  body.classList.toggle('nomi-lunghi', slug === 'mac');
   if (tab === 'anni') {
     body.innerHTML = statCard('Anni di commercializzazione',
       'Per quanti anni Apple ha tenuto a listino ogni modello (dal campo “periodo di vendita”). In rosso i modelli ancora in vendita.',
@@ -62,7 +63,7 @@ function renderStatBody(slug, tab, rows) {
       barsHTML(statSoftware(rows)));
 
   } else if (tab === 'prezzi') {
-    renderPrezzi(rows);
+    renderPrezzi(rows, slug === 'mac');
 
   } else if (tab === 'grafici') {
     const { prime, seconde } = statGrafici(rows);

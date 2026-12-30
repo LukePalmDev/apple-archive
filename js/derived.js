@@ -4,7 +4,7 @@
    ============================================================ */
 
 import { isNA, num } from './utils.js';
-import { IOS_YEAR, WATCHOS_YEAR, ATV_SW_YEAR } from './state.js';
+import { IOS_YEAR, WATCHOS_YEAR, ATV_SW_YEAR, MACOS_YEAR } from './state.js';
 
 /* Prezzo teorico € = prezzo $ × cambio × 1.22 (IVA italiana) */
 export function teorico(row) {
@@ -48,12 +48,13 @@ export function anniVendita(s) {
 
 /* Intervallo di major note: i numeri saltati da Apple non sono versioni. */
 function osRange(s) {
-  const m = /^(iOS|iPadOS|watchOS|tvOS|Apple TV Software)\s+(\d+)(?:\s*[–-]\s*(\d+))?$/i.exec(String(s || '').trim());
+  const m = /^(iOS|iPadOS|watchOS|tvOS|macOS|Apple TV Software)\s+(\d+)(?:\s*[–-]\s*(\d+))?$/i.exec(String(s || '').trim());
   if (!m) return null;
   const plat = m[1].toLowerCase();
   const first = +m[2], last = +(m[3] || m[2]);
   let map = IOS_YEAR;
   if (plat === 'watchos') map = WATCHOS_YEAR;
+  else if (plat === 'macos') map = MACOS_YEAR;
   else if (plat === 'apple tv software') map = ATV_SW_YEAR;
   if (!map[first] || !map[last] || first > last ||
       (plat === 'tvos' && first < 9) || (plat === 'ipados' && first < 13)) return null;

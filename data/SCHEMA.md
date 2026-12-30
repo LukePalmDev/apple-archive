@@ -78,6 +78,7 @@ Il sito calcola e mostra automaticamente questi campi aggiuntivi, partendo dai d
 - **Anni di supporto software** = numero di versioni major effettivamente esistenti nell'intervallo
   `software`, includendo sia la prima sia l'ultima. Per convenzione ogni major conta come un anno:
   `iOS 4–7` = **4 anni**, `iOS 18–27` = **3 anni** (18, 26, 27), `iOS 27` = **1 anno**.
+  Vale anche per macOS dalla 11 in poi: `macOS 11–27` = **7 anni**.
   Non si sottrae l'anno di commercializzazione e non si contano le versioni saltate nella
   numerazione. Anche due major uscite nello stesso anno contano separatamente (watchOS 1 e 2).
   Il valore esprime i cicli major supportati, non la durata in anni solari o delle patch di sicurezza.
@@ -90,6 +91,45 @@ Puoi aggiungere altri campi a `modelli.json` o colonne a `varianti.csv` di una c
 Apple Watch: `dimensione_cassa`, `connettivita`). Il sito li mostra automaticamente leggendo le
 chiavi/l'intestazione, senza modifiche al codice — basta che il loader (`js/data.js`) li unisca
 nella riga piatta, cosa che fa già per qualunque campo presente nei due file.
+
+## Mac (`data/mac/`)
+
+Comprende solo i Mac con chip Apple della serie M e la linea MacBook Neo (chip A).
+Intel, PowerPC e Developer Transition Kit sono fuori perimetro.
+
+**Una riga di `varianti.csv` = una configurazione standard in vendita al lancio**, cioè una
+combinazione di chip, core CPU/GPU, RAM e archiviazione che Apple proponeva già pronta. È
+l'estensione della regola «una riga = un taglio»: nei Mac lo stesso taglio esiste con chip e RAM
+diversi. Non sono righe:
+
+- le opzioni su ordinazione (CTO): chip superiori, più RAM, più archiviazione, vetro
+  nano-texture. I massimi ordinabili al lancio stanno in `modelli.json`;
+- le modifiche successive al lancio (RAM di base raddoppiata, tagli aggiunti o tolti, aumenti e
+  ribassi di listino): prezzi e configurazioni sono quelli del lancio di quella generazione;
+- i colori e le offerte riservate a scuole o singoli rivenditori.
+
+Un modello è un annuncio per famiglia, dimensione e generazione: `MacBook Pro 14" (M3)` e
+`MacBook Pro 14" (M3 Pro/Max)` sono due modelli, così come `Mac Pro` (tower) e `Mac Pro Rack`.
+
+| Campo | File | Significato | Formato / esempio |
+|---|---|---|---|
+| `famiglia` | modelli | Linea di prodotto | `MacBook Air`, `Mac mini` |
+| `schermo` | modelli | Display integrato; `n.d.` per i desktop senza schermo | `13.6" Liquid Retina IPS, 2560×1664` |
+| `processore_massimo` | modelli | Chip più potente ordinabile al lancio, anche solo CTO | `Apple M1 Max (CPU 10, GPU 32)` |
+| `ram_massima` | modelli | Memoria unificata massima ordinabile al lancio | `64 GB` |
+| `archiviazione_massima` | modelli | SSD massimo ordinabile al lancio | `8 TB` |
+| `os_lancio` | modelli | Major di macOS preinstallata al lancio | `macOS 14 Sonoma` |
+| `software` | modelli | Major di macOS supportate | `macOS 14–27`, `macOS 27` |
+| `processore` | varianti | Chip della configurazione | `Apple M3 Pro` |
+| `cpu_core` | varianti | Core CPU totali e ripartizione: `S` super, `P` prestazioni, `E` efficienza | `12 (6P + 6E)` |
+| `gpu_core` | varianti | Core GPU | `18` |
+| `ram` | varianti | Memoria unificata | `18 GB` |
+| `batteria` | varianti | Autonomia video dichiarata e capacità; `n.d.` per i desktop | `18 h video, 72.4 Wh` |
+| `porte` | varianti | Porte di serie, separate da `;` | `MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm` |
+| `peso_g` | varianti | Peso in grammi | `1610` |
+
+Le ore di video non sono del tutto confrontabili fra le generazioni: Apple ha cambiato il
+criterio di misura (dall'app Apple TV allo streaming video).
 
 ## Il campo `fonti`
 Ogni voce di `modelli.json` ha un array `fonti`: gli URL delle pagine usate per verificare i dati

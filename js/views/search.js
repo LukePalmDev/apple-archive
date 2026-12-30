@@ -2,6 +2,7 @@ import { app, esc, num, fmtEur } from '../utils.js';
 import { CATS, DATA, CAT_EMOJI } from '../state.js';
 import { ensureAllActive } from '../data.js';
 import { loader, errorBox } from '../ui.js';
+import { chipDelModello } from '../mac.js';
 
 export function viewSearch(q) {
   q = (q || '').trim();
@@ -36,7 +37,7 @@ export function viewSearch(q) {
           <div class="table-wrap"><table class="grid"><tbody>${g.models.map(r =>
             `<tr data-slug="${esc(g.cat.slug)}" data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">
               <td class="cell-model">${esc(r.modello)}</td>
-              <td>${esc(r.processore || '')}</td><td>${esc(r.schermo || '')}</td>
+              <td>${esc(g.cat.slug === 'mac' ? chipDelModello(DATA.mac.filter(x => x.modello === r.modello)) : r.processore || '')}</td><td>${esc(r.schermo || '')}</td>
               <td class="col-num">${fmtEur(num(r.prezzo_reale_eur))}</td>
               <td><span class="badge">${esc(r.software || '')}</span></td></tr>`).join('')}</tbody></table></div>
         </div>`).join('');

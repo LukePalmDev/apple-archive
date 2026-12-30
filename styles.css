@@ -317,6 +317,17 @@ table.cmp td { font-weight: 500; }
 .bar-val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
 .bar-val small { color: var(--text-3); font-weight: 400; }
 
+/* I nomi dei Mac sono lunghi: nelle barre vanno a capo invece di troncarsi */
+.nomi-lunghi .bar-label { white-space: normal; line-height: 1.25; }
+@media (min-width: 761px) {
+  .nomi-lunghi .bar-row { grid-template-columns: minmax(0, 250px) minmax(0, 1fr) auto; }
+}
+/* Sui telefoni il nome fisso della matrice va su più righe e lascia vedere i prezzi */
+@media (max-width: 600px) {
+  .nomi-lunghi .matrix th, .nomi-lunghi .matrix td { padding-inline: 8px; }
+  .nomi-lunghi .matrix .sticky-col { white-space: normal; min-width: 7.25rem; line-height: 1.3; }
+}
+
 /* Legenda + grafico a linee */
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; }
 .legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-2); }

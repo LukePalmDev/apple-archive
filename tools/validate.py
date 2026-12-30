@@ -19,6 +19,11 @@ OBBLIGATORIE = ['oggetto', 'modello', 'data_presentazione', 'data_commercializza
                 'prezzo_lancio_usd', 'cambio_usd_eur', 'prezzo_reale_eur', 'processore',
                 'ram', 'archiviazione', 'schermo', 'batteria', 'periodo_vendita', 'software']
 
+# Mac: una riga è una configurazione standard (chip + RAM + archiviazione), non solo un taglio
+CONFIG_MAC = ('processore', 'cpu_core', 'gpu_core', 'ram')
+OBBLIGATORIE_MAC = ['famiglia', 'cpu_core', 'gpu_core', 'porte', 'peso_g', 'processore_massimo',
+                    'ram_massima', 'archiviazione_massima', 'os_lancio']
+
 MESE = re.compile(r'^(0[1-9]|1[0-2])/(19|20)\d{2}$')
 NUMERO = re.compile(r'^\d+(\.\d+)?$')
 IGNOTO = {'?', 'n.d.', 'N.D.'}
@@ -99,6 +104,23 @@ for slug in slug_dirs:
 
     visti = Counter()
 
+    if slug == 'mac':
+        for c in OBBLIGATORIE_MAC:
+            if c not in intestazione:
+                errori.append(f"{nome}  manca la colonna obbligatoria '{c}' (né in modelli.json né in varianti.csv)")
+        for r in righe:
+            dove = nome + 'varianti.csv:' + str(r['_riga'])
+            for c, massimo in (('ram', 'ram_massima'), ('archiviazione', 'archiviazione_massima')):
+                v, mx = capacita(r.get(c)), capacita(r.get(massimo))
+                if v and mx and v > mx:
+                    err(dove, r, f"{c} {r[c]} supera {massimo} {r[massimo]}")
+            sw = re.match(r'^macOS (\d+)(?:–\d+)?$', r.get('software', '') or '')
+            lancio = re.match(r'^macOS (\d+)\b', r.get('os_lancio', '') or '')
+            if not sw:
+                err(dove, r, f"software '{r.get('software')}' non è un intervallo macOS")
+            elif lancio and sw.group(1) != lancio.group(1):
+                err(dove, r, f"software parte da {sw.group(1)} ma os_lancio è {r.get('os_lancio')}")
+
     for r in righe:
         for c in ('data_presentazione', 'data_commercializzazione'):
             v = r.get(c, '') or ''
@@ -141,6 +163,8 @@ for slug in slug_dirs:
 
         k = (r['modello'], r.get('archiviazione', ''), r.get('connettivita', ''),
              r.get('dimensione_cassa', ''), r.get('custodia', ''))
+        if slug == 'mac':
+            k += tuple(r.get(c, '') for c in CONFIG_MAC)
         visti[k] += 1
 
     for k, n in visti.items():
@@ -154,7 +178,10 @@ for slug in slug_dirs:
     for m, coppie in per_modello.items():
         gruppi = defaultdict(list)
         for r in coppie:
-            gruppi[(r.get('connettivita', ''), r.get('dimensione_cassa', ''))].append(r)
+            gruppo = (r.get('connettivita', ''), r.get('dimensione_cassa', ''))
+            if slug == 'mac':
+                gruppo += tuple(r.get(c, '') for c in CONFIG_MAC)
+            gruppi[gruppo].append(r)
         for _, g in gruppi.items():
             pts = [(capacita(r['archiviazione']), float(r['prezzo_lancio_usd']), r)
                    for r in g

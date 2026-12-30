@@ -32,3 +32,13 @@ Stati: Da fare · In corso · Implementato, da verificare · Verificato · Blocc
 - **Ultima verifica eseguita:** `python3 tools/validate.py --warnings` senza errori (7 avvisi per `fonti` vuote); `node --test tools/test-derived.mjs` 7/7 (Node 26); Chrome headless a 1440 e 390 px su home, 5 categorie, 139 schede, confronto, ricerca, statistiche: nessun errore in console; a 320 px nessuno scorrimento orizzontale della pagina. Non provati: Safari, dispositivi reali, CI (usa Node 22), pubblicazione.
 - **Blocchi, tentativi da non ripetere o decisioni aperte:** a 320 px le colonne fisse (casella e modello) lasciano 74–85 px di scorrimento su iPad, Apple TV e cuffie: da decidere se tenerle fisse su schermi stretti. Preesistenti e non toccati: la ricerca trova anche testo negli URL delle fonti; `setup-node` resta `@v4`.
 - **Prossima azione concreta:** creare i branch dei lavori successivi da `integrazione/catalogo-2026-12` ed eseguire `validate.py` e il test prima di modificare i dati.
+
+## 3. Categoria Mac (branch `dati/categoria-mac`)
+
+- **Aggiornato:** 30/12/2026. Parte da `f052ed8`.
+- **Obiettivo:** Mac con chip M (M1 → M6) e MacBook Neo in vendita al 30/12/2026; niente Intel. Poi pubblicazione su `main`, solo a controlli superati e solo quando `origin/main` contiene `f052ed8`.
+- **Stato:** dati (42 modelli, 115 configurazioni), schema, validatore, test e interfaccia fatti e verificati sul branch.
+- **Decisioni:** una riga = configurazione standard al lancio; le opzioni su ordinazione sono solo i massimi in `modelli.json`; le modifiche di listino successive al lancio non sono righe (regole complete in `data/SCHEMA.md`). Cambio di 04/2021 e 03/2026 allineato a quello già usato nelle altre categorie (0,84 e 0,86), anche se la media BCE arrotonda a 0,83 e 0,87.
+- **Limiti dei dati:** prezzi per configurazione e distinzione standard/su ordinazione presi da EveryMac; 59 prezzi italiani su 115 compaiono anche nei comunicati Apple in italiano. Peso del Mac Pro Rack da EveryMac.
+- **Ultima verifica:** `validate.py` senza errori; `test-derived.mjs` 7/7; Chrome headless a 320, 390 e 1440 px senza errori del sito né scorrimento orizzontale di pagina; pagine delle altre categorie con testo invariato rispetto a `f052ed8`, salvo la voce Mac nelle statistiche e i Mac nei risultati di ricerca. Non provati: Safari e dispositivi reali.
+- **Prossima azione:** `git fetch`; quando `origin/main` contiene `f052ed8`, merge nel branch, ripetere i controlli (la tabella su telefono dipende dalla soluzione pubblicata con quel branch) e push normale su `main`.

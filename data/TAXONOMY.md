@@ -231,7 +231,10 @@ Eredita quasi tutti i campi iPhone, **meno** quelli cellulari sui modelli Wi-Fi.
 
 ---
 
-## 6 · Mac (categoria futura)
+## 6 · Mac
+
+I campi già compilati e il loro formato sono in [`SCHEMA.md`](SCHEMA.md); questi restano le
+possibili estensioni.
 
 `processore` · `cpu_core_totali` · `cpu_core_performance` · `cpu_core_efficienza` · `gpu_core` ·
 `neural_engine_core` · `media_engine` · `ram` · `ram_massima` · `banda_memoria_gbs` ·
