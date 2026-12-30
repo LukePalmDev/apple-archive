@@ -5,30 +5,38 @@
 - **Prima di iniziare:** leggi questo file e le regole del repository. Controlla branch, `git status --short`, diff e ultimi commit. Apri i file indicati e verifica i risultati rilevanti prima di dare per buono lo stato annotato. Se il file è vuoto e il compito è nuovo, compila il piano prima di modificare il codice. Se devi riprendere ma manca l'obiettivo, chiedilo: non dedurlo dal solo diff.
 - **Mentre lavori:** assegna ID stabili ai punti del piano (`P1`, `P2`…). Aggiorna lo stato e la prossima azione dopo ogni blocco significativo, anche se non è ancora verificato. Non aspettare la fine della sessione: potrebbe interrompersi. Segna un punto come completato solo quando soddisfa il suo criterio e hai annotato la verifica; separa «implementato» da «verificato».
 - **Al cambio di agente:** tratta la seconda parte come una fotografia da aggiornare, non come un diario da allungare. Mantieni nel piano i punti chiusi e le decisioni che servono ancora. Se il codice e la nota non coincidono, verifica lo stato effettivo e correggi la nota; non sovrascrivere modifiche altrui. Cambia agente sullo stesso checkout e lascia un solo agente scrivere sullo stesso branch alla volta.
-- Questo file documenta il lavoro: non concede permessi per commit, push, deploy, spese o azioni esterne. Non includere segreti, dati privati o trascrizioni integrali. Le richieste più recenti dell'utente prevalgono sulle note storiche.
+- Questo file documenta il lavoro: non concede permessi per commit, push, deploy, spese o azioni esterne. Non includere segreti, dati privati o trascrizioni integrali. Le richieste più recenti dell'utente prevalgono sulle note storiche. **Il file è pubblico** (il sito serve tutto il repository): niente percorsi locali né dati personali.
 
 ## 1. Piano di implementazione
 
-**Obiettivo del progetto o della fase:** integrare `origin/main` con gli audit locali di settembre (software, RAM, schermi, prezzi) su un branch dedicato. Primo di quattro lavori: da questo branch partono gli altri.
-**Vincoli e fuori ambito:** niente push, PR, commit o merge su `main`, riscrittura della storia o force. Nessuna aggiunta o correzione di dati di prodotto (spetta ai lavori successivi).
-**Criteri di riuscita:** working tree pulito, branch con entrambe le parti, `validate.py` e `test-derived.mjs` superati, sito provato in locale.
-**Decisioni da preservare e perché:** la scheda modello dice "Periodo di vendita"; "Commercializzato" è solo l'intestazione della tabella di categoria (senza l'eccezione in `js/views/model.js` la fusione l'avrebbe estesa alla scheda).
+**Obiettivo del progetto o della fase:** integrare `origin/main` con gli audit di settembre (software, RAM, schermi, prezzi), rendere leggibili le tabelle su telefono e computer e pubblicare su `main`.
+**Vincoli e fuori ambito:** push su `main` autorizzato dal proprietario quando test e prova nel browser passano; mai force né riscrittura della storia. Nessuna aggiunta o correzione di dati di prodotto in questa fase (spetta ai lavori paralleli).
+**Criteri di riuscita:** tabelle leggibili e scorrevoli a 320, 390, 768 e 1440 px nei due temi; `validate.py`, `test-derived.mjs` e prova nel browser superati; Actions verdi e sito online aggiornato.
+**Decisioni da preservare e perché:**
+
+- La scheda modello dice "Periodo di vendita"; "Commercializzato" è solo l'intestazione della tabella di categoria (eccezione in `js/views/model.js`).
+- La tabella di categoria scorre in un riquadro proprio (`.category-wrap`), così intestazioni e barra orizzontale restano visibili.
+- Computer e tablet: casella e nome del modello fissi. Fino a 600 px è fisso solo il nome, compatto e su più righe, e la casella scorre via: con entrambi restavano 74–147 px per i dati.
+- Ogni cella è racchiusa in `.cell`, che limita la larghezza delle colonne; sui telefoni nessuna colonna supera lo spazio libero.
+- Confronto sui telefoni: colonna delle caratteristiche fissa e stretta.
 
 | ID | Punto del piano | Stato | Criterio di completamento / prova |
 | --- | --- | --- | --- |
 | P1 | Copia di sicurezza fuori dal repo | Verificato | Ripristino di prova: checksum identici 19/19 |
-| P2 | Branch, commit locale, merge di `origin/main` | Verificato | Audit `cdb2a81`, merge `e527a3d`; `main` invariato |
-| P3 | Risoluzione conflitti e controllo dei merge automatici | Verificato | Tre conflitti risolti (`columns.js`, `category.js`, `styles.css`) più l'etichetta in `model.js`; righe cambiate dai due lati presenti |
-| P4 | Validazione, test, prova in browser desktop e mobile | Verificato | Vedi "Ultima verifica" |
+| P2 | Branch, commit locale, merge di `origin/main` | Verificato | Audit `cdb2a81`, merge `e527a3d` |
+| P3 | Risoluzione conflitti e controllo dei merge automatici | Verificato | Tre conflitti (`columns.js`, `category.js`, `styles.css`) più l'etichetta in `model.js` |
+| P4 | Validazione, test e prova nel browser dopo il merge | Verificato | Nessun errore |
+| P5 | Tabelle per telefono e computer | Verificato | Vedi "Ultima verifica" |
+| P6 | Pubblicazione su `main` | Implementato, da verificare | Actions verdi e https://apple.byluke.org aggiornato |
 
 Stati: Da fare · In corso · Implementato, da verificare · Verificato · Bloccato.
 
 ## 2. Stato dei lavori e ripresa
 
-- **Ultimo aggiornamento, branch e commit di riferimento:** 30/12/2026, `integrazione/catalogo-2026-12`, merge `e527a3d` (`main` 78a12c2 + `origin/main` 6cc77ed).
-- **Ultima richiesta dell'utente:** sincronizzare con `origin/main` preservando tutte le modifiche locali; niente push, PR o commit su `main`; nessun dato di prodotto aggiunto o corretto.
-- **Punto del piano su cui stavi lavorando:** concluso. I lavori successivi (copertura prodotti e fonti; categoria Mac) partono da questo branch.
-- **Cosa è stato salvato e dove:** tutto committato sul branch; copia di sicurezza dello stato precedente in `~/Backups/apple-archive-2026-12-30-pre-integrazione/` (istruzioni in `LEGGIMI.txt`).
-- **Ultima verifica eseguita:** `python3 tools/validate.py --warnings` senza errori (7 avvisi per `fonti` vuote); `node --test tools/test-derived.mjs` 7/7 (Node 26); Chrome headless a 1440 e 390 px su home, 5 categorie, 139 schede, confronto, ricerca, statistiche: nessun errore in console; a 320 px nessuno scorrimento orizzontale della pagina. Non provati: Safari, dispositivi reali, CI (usa Node 22), pubblicazione.
-- **Blocchi, tentativi da non ripetere o decisioni aperte:** a 320 px le colonne fisse (casella e modello) lasciano 74–85 px di scorrimento su iPad, Apple TV e cuffie: da decidere se tenerle fisse su schermi stretti. Preesistenti e non toccati: la ricerca trova anche testo negli URL delle fonti; `setup-node` resta `@v4`.
-- **Prossima azione concreta:** creare i branch dei lavori successivi da `integrazione/catalogo-2026-12` ed eseguire `validate.py` e il test prima di modificare i dati.
+- **Ultimo aggiornamento, branch e commit di riferimento:** 30/12/2026, `integrazione/catalogo-2026-12`, poi portato su `main` in fast-forward.
+- **Ultima richiesta dell'utente:** sistemare le tabelle per telefono e computer e, se i test passano, pubblicare su `main`.
+- **Punto del piano su cui stavi lavorando:** P6.
+- **Cosa è stato salvato e dove:** tutto nei commit di `integrazione/catalogo-2026-12` e `main`.
+- **Ultima verifica eseguita:** `python3 tools/validate.py --warnings` senza errori (7 avvisi per `fonti` vuote); `node --test tools/test-derived.mjs` 7/7 (Node 26); Chrome headless a 320, 390, 768 e 1440 px: geometria delle 5 tabelle nei due temi, 139 schede, confronto, ricerca e statistiche, 3056 controlli superati, nessun errore in console. Non provati: Safari e dispositivi reali.
+- **Blocchi, tentativi da non ripetere o decisioni aperte:** nessun blocco. Preesistenti e non toccati: a 320 px il testo segnaposto della ricerca è troncato; la ricerca trova anche testo negli URL delle fonti; il contatore del confronto include modelli salvati che non esistono più (conta se un modello viene rinominato); `setup-node` resta `@v4`.
+- **Prossima azione concreta:** controllare le Actions dell'ultimo commit di `main` e il sito online; poi i lavori paralleli (copertura prodotti e fonti; categoria Mac) integrano `main` nei propri branch, rieseguendo `validate.py` e il test.
