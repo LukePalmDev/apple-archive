@@ -17,6 +17,7 @@ export const LABELS = {
   data_presentazione: 'Presentazione', data_commercializzazione: 'Uscita',
   prezzo_lancio_usd: '$', cambio_usd_eur: '$→€', prezzo_reale_eur: 'R €',
   processore: 'Processore', ram: 'RAM', archiviazione: 'Archiviazione',
+  variante_aggiunta: 'Aggiunta dopo il lancio',
   schermo: 'Schermo', batteria: 'Batteria', periodo_vendita: 'Commercializzato', software: 'Software',
   dimensione_cassa: 'Cassa', connettivita: 'Connettività',
   risoluzione_max: 'Risoluzione', hdr: 'HDR', audio: 'Audio', hdmi: 'HDMI',

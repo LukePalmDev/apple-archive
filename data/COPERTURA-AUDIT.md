@@ -136,6 +136,7 @@ Totale: 163 valori.
 - I prezzi di iPhone, Apple Watch, Apple TV e cuffie già presenti non sono stati riverificati, salvo dove indicato.
 - Apple Watch registra la sola cassa in alluminio, per convenzione preesistente.
 - Il cambio di 16 modelli differisce di 0,01 dalla media mensile BCE arrotondata; non è stato modificato.
+- La validazione segnala un avviso su iPhone 5c 8 GB (scarto Italia/teorico +41%): il prezzo USA (450 $) è quello dal 09/2014, il prezzo italiano (579 €) quello di 04/2014 e il cambio è quello del modello (09/2013). Non sono stati ritoccati per far sparire l'avviso.
 
 ## Da verificare: prezzi italiani di alcuni iPhone
 

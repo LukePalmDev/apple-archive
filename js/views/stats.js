@@ -1,4 +1,4 @@
-import { $, app, esc, fmtPlain } from '../utils.js';
+import { $, app, esc, isNA, fmtPlain } from '../utils.js';
 import { CATS, CAT_EMOJI } from '../state.js';
 import { ensureCats, ensureCategory, catBySlug, isAttiva } from '../data.js';
 import { barsHTML, legendHTML, lineChartSVG } from '../charts.js';
@@ -11,6 +11,7 @@ function statCard(title, sub, inner) {
 
 function renderPrezzi(rows, mac) {
   const body = $('#stat-body');
+  const aggiunti = rows.some(r => !isNA(r.variante_aggiunta));
   let cur = 'eur';
 
   function draw() {
@@ -25,7 +26,7 @@ function renderPrezzi(rows, mac) {
     body.innerHTML = `<div class="chart-card">
       <div class="chart-head">
         <div><h2 class="chart-title">Prezzi per taglio di archiviazione</h2>
-        <p class="chart-sub">Una riga per modello, una colonna per capacità. Valori in ${sym}; bande di colore per generazione. Celle vuote = taglio non offerto o prezzo non disponibile.${mac ? ' Per i Mac: prezzo della configurazione standard più economica con quel taglio; chip e RAM superiori costano di più.' : ''}</p></div>
+        <p class="chart-sub">Una riga per modello, una colonna per capacità. Valori in ${sym}; bande di colore per generazione. Celle vuote = taglio non offerto o prezzo non disponibile.${mac ? ' Per i Mac: prezzo della configurazione standard più economica con quel taglio; chip e RAM superiori costano di più.' : ''}${aggiunti ? ' I tagli arrivati dopo il lancio hanno il prezzo del momento in cui sono stati introdotti, anche più basso di quelli di lancio.' : ''}</p></div>
         <div class="seg" id="prezzi-cur">
           <button type="button" class="seg-item ${cur === 'eur' ? 'on' : ''}" data-cur="eur">EUR €</button>
           <button type="button" class="seg-item ${cur === 'usd' ? 'on' : ''}" data-cur="usd">USD $</button>
