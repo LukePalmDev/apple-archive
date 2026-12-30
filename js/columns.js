@@ -34,7 +34,8 @@ export function columnsFor(rows) {
     html: r => `<input type="checkbox" class="cmp-check" data-modello="${esc(r.modello)}" data-slug="${esc(r.__slug)}" ${isCompared(r.__slug, r.modello) ? 'checked' : ''} aria-label="Aggiungi ${esc(r.modello)} al confronto">`
   });
 
-  cols.push(textCol('modello', 'cell-model col-left'));
+  /* "(5ª gen)" resta unito quando il nome va a capo sui telefoni. */
+  cols.push({ ...textCol('modello', 'cell-model col-left'), html: r => esc(r.modello).replace(' gen)', '\u00a0gen)') });
   cols.push(textCol('archiviazione', 'col-left'));
   cols.push(textCol('ram', 'col-left'));
   cols.push(textCol('processore', 'col-left'));
@@ -77,7 +78,9 @@ export function columnsFor(rows) {
     key: 'software', label: LABELS.software, sortable: true, cls: '',
     html: r => {
       const s = anniSupporto(r);
-      return `<span class="badge">${esc(r.software || '—')}</span>${s != null ? ` <span class="badge soft">${s} ${s === 1 ? 'anno' : 'anni'} sw</span>` : ''}`;
+      /* A capo solo dopo ";", mai fra il sistema e la sua versione. */
+      const versioni = esc(r.software || '—').replace(/(OS|Software) (?=\d)/g, '$1\u00a0');
+      return `<span class="badge">${versioni}</span>${s != null ? ` <span class="badge soft">${s} ${s === 1 ? 'anno' : 'anni'} sw</span>` : ''}`;
     },
     sortVal: r => lastOsYear(r.software)
   });
