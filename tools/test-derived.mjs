@@ -17,13 +17,14 @@ test('la rinumerazione a 26 non aggiunge major inesistenti', () => {
   for (const [software, expected] of [
     ['iOS 18–27', 3], ['iOS 13–27', 8], ['iPadOS 26–27', 2],
     ['watchOS 10–27', 4], ['watchOS 11–26', 2], ['tvOS 14–27', 7],
+    ['macOS 11–27', 7], ['macOS 26–27', 2], ['macOS 27', 1],
     [' iOS 4 - 7 ', 4]
   ]) assert.equal(anniSupporto({ software }), expected, software);
   assert.equal(lastOsYear('watchOS 10–27'), 2026);
 });
 
 test('dati ignoti o intervalli non validi non producono anni inventati', () => {
-  for (const software of [undefined, '', '?', 'n.d.', 'iOS 7–4', 'iOS 19–27', 'iOS 28', 'Firmware 27', 'tvOS 4–7',
+  for (const software of [undefined, '', '?', 'n.d.', 'iOS 7–4', 'iOS 19–27', 'iOS 28', 'Firmware 27', 'tvOS 4–7', 'macOS 10–27', 'macOS 16–27',
     'iPadOS 9–16', 'iOS 8–13; iPadOS 13–15', 'iOS 8–11; iPadOS 13–15', 'iOS 4–7; iOS 4–7', 'iOS 12;']) {
     assert.equal(anniSupporto({ software }), null, String(software));
   }
@@ -42,7 +43,7 @@ test('il cambio nome iOS/iPadOS conserva tutti i cicli di supporto e l’ordinam
 const modelData = slug => JSON.parse(readFileSync(new URL(`../data/${slug}/modelli.json`, import.meta.url)));
 
 test('tutti i modelli hanno intervalli coerenti con la propria piattaforma', () => {
-  for (const slug of ['iphone', 'ipad', 'apple-watch', 'cuffie']) {
+  for (const slug of ['iphone', 'ipad', 'apple-watch', 'mac', 'cuffie']) {
     for (const row of modelData(slug)) {
       if (slug === 'cuffie') {
         assert.equal(row.software, 'n.d.', row.modello);
@@ -51,8 +52,8 @@ test('tutti i modelli hanno intervalli coerenti con la propria piattaforma', () 
       const ranges = softwareRanges(row.software);
       assert.ok(ranges, `${slug}: ${row.modello}: ${row.software}`);
       for (const r of ranges) {
-        assert.ok(slug === 'ipad' ? ['ios', 'ipados'].includes(r.plat) :
-          r.plat === (slug === 'iphone' ? 'ios' : 'watchos'), row.modello);
+        const attesa = { iphone: 'ios', 'apple-watch': 'watchos', mac: 'macos' }[slug];
+        assert.ok(slug === 'ipad' ? ['ios', 'ipados'].includes(r.plat) : r.plat === attesa, row.modello);
         if (slug === 'ipad' && r.plat === 'ios') assert.ok(r.last <= 12, row.modello);
       }
       assert.ok(anniSupporto(row) > 0, row.modello);

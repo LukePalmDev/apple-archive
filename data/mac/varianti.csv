@@ -1,0 +1,116 @@
+modello,prezzo_lancio_usd,prezzo_reale_eur,processore,cpu_core,gpu_core,ram,archiviazione,batteria,porte,peso_g
+"MacBook Air 13"" (M1)",999,1159,Apple M1,8 (4P + 4E),7,8 GB,256 GB,"18 h video, 49.9 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1290
+"MacBook Air 13"" (M1)",1249,1429,Apple M1,8 (4P + 4E),8,8 GB,512 GB,"18 h video, 49.9 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1290
+"MacBook Pro 13"" (M1)",1299,1479,Apple M1,8 (4P + 4E),8,8 GB,256 GB,"20 h video, 58.2 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1400
+"MacBook Pro 13"" (M1)",1499,1709,Apple M1,8 (4P + 4E),8,8 GB,512 GB,"20 h video, 58.2 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1400
+Mac mini (M1),699,819,Apple M1,8 (4P + 4E),8,8 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1200
+Mac mini (M1),899,1049,Apple M1,8 (4P + 4E),8,8 GB,512 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1200
+"iMac 24"" (M1)",1299,1499,Apple M1,8 (4P + 4E),7,8 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; jack 3,5 mm",4460
+"iMac 24"" (M1)",1499,1719,Apple M1,8 (4P + 4E),8,8 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB 3; Gigabit Ethernet; jack 3,5 mm",4480
+"iMac 24"" (M1)",1699,1949,Apple M1,8 (4P + 4E),8,8 GB,512 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB 3; Gigabit Ethernet; jack 3,5 mm",4480
+"MacBook Pro 14"" (M1 Pro/Max)",1999,2349,Apple M1 Pro,8 (6P + 2E),14,16 GB,512 GB,"17 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M1 Pro/Max)",2499,2849,Apple M1 Pro,10 (8P + 2E),16,16 GB,1 TB,"17 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 16"" (M1 Pro/Max)",2499,2849,Apple M1 Pro,10 (8P + 2E),16,16 GB,512 GB,"21 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2100
+"MacBook Pro 16"" (M1 Pro/Max)",2699,3079,Apple M1 Pro,10 (8P + 2E),16,16 GB,1 TB,"21 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2100
+"MacBook Pro 16"" (M1 Pro/Max)",3499,3949,Apple M1 Max,10 (8P + 2E),32,32 GB,1 TB,"21 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2200
+Mac Studio (M1 Max/Ultra),1999,2349,Apple M1 Max,10 (8P + 2E),24,32 GB,512 GB,n.d.,"4× Thunderbolt 4; 2× USB-C; 2× USB-A; HDMI; 10Gb Ethernet; SDXC; jack 3,5 mm",2700
+Mac Studio (M1 Max/Ultra),3999,4649,Apple M1 Ultra,20 (16P + 4E),48,64 GB,1 TB,n.d.,"6× Thunderbolt 4; 2× USB-A; HDMI; 10Gb Ethernet; SDXC; jack 3,5 mm",3600
+"MacBook Air 13"" (M2)",1199,1529,Apple M2,8 (4P + 4E),8,8 GB,256 GB,"18 h video, 52.6 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1240
+"MacBook Air 13"" (M2)",1499,1879,Apple M2,8 (4P + 4E),10,8 GB,512 GB,"18 h video, 52.6 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1240
+"MacBook Pro 13"" (M2)",1299,1629,Apple M2,8 (4P + 4E),10,8 GB,256 GB,"20 h video, 58.2 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1400
+"MacBook Pro 13"" (M2)",1499,1859,Apple M2,8 (4P + 4E),10,8 GB,512 GB,"20 h video, 58.2 Wh","2× Thunderbolt / USB 4; jack 3,5 mm",1400
+Mac mini (M2/M2 Pro),599,729,Apple M2,8 (4P + 4E),10,8 GB,256 GB,n.d.,"2× Thunderbolt 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1180
+Mac mini (M2/M2 Pro),799,959,Apple M2,8 (4P + 4E),10,8 GB,512 GB,n.d.,"2× Thunderbolt 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1180
+Mac mini (M2/M2 Pro),1299,1579,Apple M2 Pro,10 (6P + 4E),16,16 GB,512 GB,n.d.,"4× Thunderbolt 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1280
+"MacBook Pro 14"" (M2 Pro/Max)",1999,2499,Apple M2 Pro,10 (6P + 4E),16,16 GB,512 GB,"18 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M2 Pro/Max)",2499,3099,Apple M2 Pro,12 (8P + 4E),19,16 GB,1 TB,"18 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 16"" (M2 Pro/Max)",2499,3099,Apple M2 Pro,12 (8P + 4E),19,16 GB,512 GB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Pro 16"" (M2 Pro/Max)",2699,3329,Apple M2 Pro,12 (8P + 4E),19,16 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Pro 16"" (M2 Pro/Max)",3499,4249,Apple M2 Max,12 (8P + 4E),38,32 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2160
+"MacBook Air 15"" (M2)",1299,1649,Apple M2,8 (4P + 4E),10,8 GB,256 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M2)",1499,1879,Apple M2,8 (4P + 4E),10,8 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1510
+Mac Studio (M2 Max/Ultra),1999,2449,Apple M2 Max,12 (8P + 4E),30,32 GB,512 GB,n.d.,"4× Thunderbolt 4; 2× USB-C; 2× USB-A; HDMI; 10Gb Ethernet; SDXC; jack 3,5 mm",2700
+Mac Studio (M2 Max/Ultra),3999,4899,Apple M2 Ultra,24 (16P + 8E),60,64 GB,1 TB,n.d.,"6× Thunderbolt 4; 2× USB-A; HDMI; 10Gb Ethernet; SDXC; jack 3,5 mm",3600
+Mac Pro (M2 Ultra),6999,8499,Apple M2 Ultra,24 (16P + 8E),60,64 GB,1 TB,n.d.,"8× Thunderbolt 4; 3× USB-A; 2× HDMI; 2× 10Gb Ethernet; jack 3,5 mm; 7 slot PCIe",16860
+Mac Pro Rack (M2 Ultra),7499,9199,Apple M2 Ultra,24 (16P + 8E),60,64 GB,1 TB,n.d.,"8× Thunderbolt 4; 3× USB-A; 2× HDMI; 2× 10Gb Ethernet; jack 3,5 mm; 7 slot PCIe",17210
+"iMac 24"" (M3)",1299,1629,Apple M3,8 (4P + 4E),8,8 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; jack 3,5 mm",4430
+"iMac 24"" (M3)",1499,1859,Apple M3,8 (4P + 4E),10,8 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB 3; Gigabit Ethernet; jack 3,5 mm",4480
+"iMac 24"" (M3)",1699,2089,Apple M3,8 (4P + 4E),10,8 GB,512 GB,n.d.,"2× Thunderbolt / USB 4; 2× USB 3; Gigabit Ethernet; jack 3,5 mm",4480
+"MacBook Pro 14"" (M3)",1599,2049,Apple M3,8 (4P + 4E),10,8 GB,512 GB,"22 h video, 70 Wh","MagSafe 3; 2× Thunderbolt / USB 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M3)",1799,2279,Apple M3,8 (4P + 4E),10,8 GB,1 TB,"22 h video, 70 Wh","MagSafe 3; 2× Thunderbolt / USB 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M3 Pro/Max)",1999,2599,Apple M3 Pro,11 (5P + 6E),14,18 GB,512 GB,"18 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1610
+"MacBook Pro 14"" (M3 Pro/Max)",2399,3099,Apple M3 Pro,12 (6P + 6E),18,18 GB,1 TB,"18 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1610
+"MacBook Pro 14"" (M3 Pro/Max)",3199,4099,Apple M3 Max,14 (10P + 4E),30,36 GB,1 TB,"18 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1620
+"MacBook Pro 16"" (M3 Pro/Max)",2499,3099,Apple M3 Pro,12 (6P + 6E),18,18 GB,512 GB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M3 Pro/Max)",2899,3559,Apple M3 Pro,12 (6P + 6E),18,36 GB,512 GB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M3 Pro/Max)",3499,4349,Apple M3 Max,14 (10P + 4E),30,36 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2160
+"MacBook Pro 16"" (M3 Pro/Max)",3999,4949,Apple M3 Max,16 (12P + 4E),40,48 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2160
+"MacBook Air 13"" (M3)",1099,1349,Apple M3,8 (4P + 4E),8,8 GB,256 GB,"18 h video, 52.6 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1240
+"MacBook Air 13"" (M3)",1299,1579,Apple M3,8 (4P + 4E),10,8 GB,512 GB,"18 h video, 52.6 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1240
+"MacBook Air 13"" (M3)",1499,1809,Apple M3,8 (4P + 4E),10,16 GB,512 GB,"18 h video, 52.6 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1240
+"MacBook Air 15"" (M3)",1299,1649,Apple M3,8 (4P + 4E),10,8 GB,256 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M3)",1499,1879,Apple M3,8 (4P + 4E),10,8 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M3)",1699,2109,Apple M3,8 (4P + 4E),10,16 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt / USB 4; jack 3,5 mm",1510
+"iMac 24"" (M4)",1299,1529,Apple M4,8 (4P + 4E),8,16 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; jack 3,5 mm",4420
+"iMac 24"" (M4)",1499,1779,Apple M4,10 (4P + 6E),10,16 GB,256 GB,n.d.,"4× Thunderbolt 4; Gigabit Ethernet; jack 3,5 mm",4440
+"iMac 24"" (M4)",1699,2009,Apple M4,10 (4P + 6E),10,16 GB,512 GB,n.d.,"4× Thunderbolt 4; Gigabit Ethernet; jack 3,5 mm",4440
+"iMac 24"" (M4)",1899,2239,Apple M4,10 (4P + 6E),10,24 GB,512 GB,n.d.,"4× Thunderbolt 4; Gigabit Ethernet; jack 3,5 mm",4440
+Mac mini (M4/M4 Pro),599,729,Apple M4,10 (4P + 6E),10,16 GB,256 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; Gigabit Ethernet; jack 3,5 mm",670
+Mac mini (M4/M4 Pro),799,959,Apple M4,10 (4P + 6E),10,16 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; Gigabit Ethernet; jack 3,5 mm",670
+Mac mini (M4/M4 Pro),999,1189,Apple M4,10 (4P + 6E),10,24 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; Gigabit Ethernet; jack 3,5 mm",670
+Mac mini (M4/M4 Pro),1399,1679,Apple M4 Pro,12 (8P + 4E),16,24 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 5; HDMI; Gigabit Ethernet; jack 3,5 mm",730
+"MacBook Pro 14"" (M4)",1599,1949,Apple M4,10 (4P + 6E),10,16 GB,512 GB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M4)",1799,2179,Apple M4,10 (4P + 6E),10,16 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M4)",1999,2409,Apple M4,10 (4P + 6E),10,24 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M4 Pro/Max)",1999,2499,Apple M4 Pro,12 (8P + 4E),16,24 GB,512 GB,"22 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M4 Pro/Max)",2399,2999,Apple M4 Pro,14 (10P + 4E),20,24 GB,1 TB,"22 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M4 Pro/Max)",3199,3899,Apple M4 Max,14 (10P + 4E),32,36 GB,1 TB,"18 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1620
+"MacBook Pro 16"" (M4 Pro/Max)",2499,2999,Apple M4 Pro,14 (10P + 4E),20,24 GB,512 GB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M4 Pro/Max)",2899,3459,Apple M4 Pro,14 (10P + 4E),20,48 GB,512 GB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M4 Pro/Max)",3499,4199,Apple M4 Max,14 (10P + 4E),32,36 GB,1 TB,"21 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Pro 16"" (M4 Pro/Max)",3999,4799,Apple M4 Max,16 (12P + 4E),40,48 GB,1 TB,"21 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Air 13"" (M4)",999,1249,Apple M4,10 (4P + 6E),8,16 GB,256 GB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1240
+"MacBook Air 13"" (M4)",1199,1499,Apple M4,10 (4P + 6E),10,16 GB,512 GB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1240
+"MacBook Air 13"" (M4)",1399,1749,Apple M4,10 (4P + 6E),10,24 GB,512 GB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1240
+"MacBook Air 15"" (M4)",1199,1549,Apple M4,10 (4P + 6E),10,16 GB,256 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M4)",1399,1799,Apple M4,10 (4P + 6E),10,16 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M4)",1599,2049,Apple M4,10 (4P + 6E),10,24 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+Mac Studio (M4 Max/M3 Ultra),1999,2549,Apple M4 Max,14 (10P + 4E),32,36 GB,512 GB,n.d.,"4× Thunderbolt 5; 2× USB-C; 2× USB-A; HDMI 2.1; 10Gb Ethernet; SDXC; jack 3,5 mm",2740
+Mac Studio (M4 Max/M3 Ultra),3999,5099,Apple M3 Ultra,28 (20P + 8E),60,96 GB,1 TB,n.d.,"6× Thunderbolt 5; 2× USB-A; HDMI 2.1; 10Gb Ethernet; SDXC; jack 3,5 mm",3640
+"MacBook Pro 14"" (M5)",1599,1849,Apple M5,10 (4S + 6E),10,16 GB,512 GB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M5)",1799,2099,Apple M5,10 (4S + 6E),10,16 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M5)",1999,2349,Apple M5,10 (4S + 6E),10,24 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Air 13"" (M5)",1099,1249,Apple M5,10 (4S + 6E),8,16 GB,512 GB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1230
+"MacBook Air 13"" (M5)",1299,1499,Apple M5,10 (4S + 6E),10,16 GB,1 TB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1230
+"MacBook Air 13"" (M5)",1499,1749,Apple M5,10 (4S + 6E),10,24 GB,1 TB,"18 h video, 53.8 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1230
+"MacBook Air 15"" (M5)",1299,1549,Apple M5,10 (4S + 6E),10,16 GB,512 GB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M5)",1499,1799,Apple M5,10 (4S + 6E),10,16 GB,1 TB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+"MacBook Air 15"" (M5)",1699,2049,Apple M5,10 (4S + 6E),10,24 GB,1 TB,"18 h video, 66.5 Wh","MagSafe 3; 2× Thunderbolt 4; jack 3,5 mm",1510
+"MacBook Pro 14"" (M5 Pro/Max)",2199,2599,Apple M5 Pro,15 (5S + 10P),16,24 GB,1 TB,"22 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M5 Pro/Max)",2599,3099,Apple M5 Pro,15 (5S + 10P),16,24 GB,2 TB,"22 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M5 Pro/Max)",2799,3299,Apple M5 Pro,18 (6S + 12P),20,24 GB,2 TB,"22 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M5 Pro/Max)",3599,4299,Apple M5 Max,18 (6S + 12P),32,36 GB,2 TB,"20 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1620
+"MacBook Pro 16"" (M5 Pro/Max)",2699,3099,Apple M5 Pro,18 (6S + 12P),20,24 GB,1 TB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M5 Pro/Max)",3099,3599,Apple M5 Pro,18 (6S + 12P),20,48 GB,1 TB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2140
+"MacBook Pro 16"" (M5 Pro/Max)",3899,4599,Apple M5 Max,18 (6S + 12P),32,36 GB,2 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Pro 16"" (M5 Pro/Max)",4399,5099,Apple M5 Max,18 (6S + 12P),40,48 GB,2 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",2150
+"MacBook Neo 13"" (A18 Pro)",599,699,Apple A18 Pro,6 (2P + 4E),5,8 GB,256 GB,"16 h video, 36.5 Wh","1× USB 3 (USB-C); 1× USB 2 (USB-C); jack 3,5 mm",1230
+"MacBook Neo 13"" (A18 Pro)",699,799,Apple A18 Pro,6 (2P + 4E),5,8 GB,512 GB,"16 h video, 36.5 Wh","1× USB 3 (USB-C); 1× USB 2 (USB-C); jack 3,5 mm",1230
+Mac mini (M6/M5 Pro),899,1079,Apple M6,12 (2S + 4P + 6E),12,16 GB,256 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; 2.5Gb Ethernet; jack 3,5 mm",670
+Mac mini (M6/M5 Pro),1099,1299,Apple M6,12 (2S + 4P + 6E),12,16 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; 2.5Gb Ethernet; jack 3,5 mm",670
+Mac mini (M6/M5 Pro),1299,1519,Apple M6,12 (2S + 4P + 6E),12,24 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 4; HDMI; 2.5Gb Ethernet; jack 3,5 mm",670
+Mac mini (M6/M5 Pro),1699,2029,Apple M5 Pro,15 (5S + 10P),16,24 GB,512 GB,n.d.,"2× USB-C; 3× Thunderbolt 5; HDMI; 2.5Gb Ethernet; jack 3,5 mm",730
+Mac Studio (M5 Max/Ultra),2499,3049,Apple M5 Max,18 (6S + 12P),32,36 GB,512 GB,n.d.,"4× Thunderbolt 5; 2× USB-C; 2× USB-A; HDMI 2.1; 10Gb Ethernet; SDXC; jack 3,5 mm",2700
+Mac Studio (M5 Max/Ultra),5499,6699,Apple M5 Ultra,30 (10S + 20P),64,96 GB,1 TB,n.d.,"6× Thunderbolt 5; 2× USB-A; HDMI 2.1; 10Gb Ethernet; SDXC; jack 3,5 mm",3600
+"iMac 24"" (M6)",1499,1829,Apple M6,10 (2S + 3P + 5E),10,16 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; jack 3,5 mm",4420
+"iMac 24"" (M6)",1699,2029,Apple M6,12 (2S + 4P + 6E),12,16 GB,256 GB,n.d.,"4× Thunderbolt 4; 2.5Gb Ethernet; jack 3,5 mm",4440
+"MacBook Pro 14"" (M6)",1999,2349,Apple M6,12 (2S + 4P + 6E),12,16 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M6)",2199,2569,Apple M6,12 (2S + 4P + 6E),12,24 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" (M6)",2399,2789,Apple M6,12 (2S + 4P + 6E),12,32 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
+"MacBook Pro 14"" PROLED XDR (M5 Pro/Max)",2899,3399,Apple M5 Pro,15 (5S + 10P),16,24 GB,1 TB,"22 h video, 72.6 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1380
+"MacBook Pro 14"" PROLED XDR (M5 Pro/Max)",3699,4299,Apple M5 Pro,18 (6S + 12P),20,48 GB,1 TB,"22 h video, 72.6 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1380
+"MacBook Pro 14"" PROLED XDR (M5 Pro/Max)",4499,5299,Apple M5 Max,18 (6S + 12P),32,36 GB,2 TB,"20 h video, 72.6 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1400
+"MacBook Pro 16"" PROLED XDR (M5 Pro/Max)",3399,3999,Apple M5 Pro,18 (6S + 12P),20,24 GB,1 TB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1820
+"MacBook Pro 16"" PROLED XDR (M5 Pro/Max)",3999,4659,Apple M5 Pro,18 (6S + 12P),20,48 GB,1 TB,"24 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1820
+"MacBook Pro 16"" PROLED XDR (M5 Pro/Max)",4799,5699,Apple M5 Max,18 (6S + 12P),32,36 GB,2 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1840
+"MacBook Pro 16"" PROLED XDR (M5 Pro/Max)",5399,6299,Apple M5 Max,18 (6S + 12P),40,48 GB,2 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 5; HDMI; SDXC; jack 3,5 mm",1840

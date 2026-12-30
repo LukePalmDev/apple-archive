@@ -8,6 +8,7 @@ import { esc, titlecase, isNA, num, fmtEur, fmtUsd, fmtPct } from './utils.js';
 import { LABELS, KNOWN } from './state.js';
 import { teorico, aumento, anniVendita, anniSupporto, parsePeriodo, lastOsYear } from './derived.js';
 import { isCompared } from './compare.js';
+import { capGB } from './aggregate.js';
 
 export function textCol(key, cls) {
   return {
@@ -26,20 +27,28 @@ export function columnsFor(rows) {
      deve comparire comunque, non solo se sta sulla prima riga. */
   const headers = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(h => !h.startsWith('__'));
   const cols = [];
+  const mac = rows[0]?.__slug === 'mac';
 
   cols.push({
     key: '__cmp', label: '', sortable: false, cls: 'col-select',
     html: r => `<input type="checkbox" class="cmp-check" data-modello="${esc(r.modello)}" data-slug="${esc(r.__slug)}" ${isCompared(r.__slug, r.modello) ? 'checked' : ''} aria-label="Aggiungi ${esc(r.modello)} al confronto">`
   });
 
-  cols.push(textCol('modello', 'cell-model col-left'));
+  /* "(5ª gen)" resta unito quando il nome va a capo sui telefoni. */
+  cols.push({ ...textCol('modello', 'cell-model col-left'), html: r => esc(r.modello).replace(' gen)', '\u00a0gen)') });
   cols.push(textCol('archiviazione', 'col-left'));
   cols.push(textCol('ram', 'col-left'));
   cols.push(textCol('processore', 'col-left'));
+  if (mac) cols.push(textCol('cpu_core', 'col-left'), textCol('gpu_core'));
   cols.push(textCol('schermo', 'col-left'));
   cols.push(textCol('batteria'));
   ['dimensione_cassa', 'connettivita'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
   headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
+  /* "16 GB" deve venire dopo "8 GB", e "1 TB" dopo "512 GB" */
+  if (mac) cols.forEach(c => {
+    if (c.key === 'ram' || c.key === 'archiviazione') c.sortVal = r => capGB(r[c.key]);
+    if (c.key === 'cpu_core' || c.key === 'gpu_core') c.sortVal = r => parseInt(r[c.key], 10);
+  });
 
   cols.push(numCol('prezzo_lancio_usd', r => fmtUsd(num(r.prezzo_lancio_usd)), r => num(r.prezzo_lancio_usd)));
   cols.push(numCol('cambio_usd_eur', r => isNA(r.cambio_usd_eur) ? '—' : r.cambio_usd_eur, r => num(r.cambio_usd_eur)));
@@ -69,7 +78,9 @@ export function columnsFor(rows) {
     key: 'software', label: LABELS.software, sortable: true, cls: '',
     html: r => {
       const s = anniSupporto(r);
-      return `<span class="badge">${esc(r.software || '—')}</span>${s != null ? ` <span class="badge soft">${s} ${s === 1 ? 'anno' : 'anni'} sw</span>` : ''}`;
+      /* A capo solo dopo ";", mai fra il sistema e la sua versione. */
+      const versioni = esc(r.software || '—').replace(/(OS|Software) (?=\d)/g, '$1\u00a0');
+      return `<span class="badge">${versioni}</span>${s != null ? ` <span class="badge soft">${s} ${s === 1 ? 'anno' : 'anni'} sw</span>` : ''}`;
     },
     sortVal: r => lastOsYear(r.software)
   });

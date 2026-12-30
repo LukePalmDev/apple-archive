@@ -4,9 +4,10 @@ import { ensureCategory, catBySlug, rowsForModel } from '../data.js';
 import { teorico, aumento, anniVendita, anniSupporto } from '../derived.js';
 import { toggleCompare, isCompared } from '../compare.js';
 import { loader, errorBox } from '../ui.js';
+import { MAC_ORDINE, MAC_IN_CARD, titoloConfig, valoriPerChip } from '../mac.js';
 
 const PRICE_KEYS = new Set(['prezzo_lancio_usd', 'cambio_usd_eur', 'prezzo_reale_eur']);
-const SKIP = new Set(['oggetto', 'modello', 'fonti']);
+const SKIP = new Set(['oggetto', 'modello', 'fonti', 'famiglia']);
 /* Valori che distinguono una configurazione, in quest'ordine nel titolo della card */
 const LABEL_KEYS = ['archiviazione', 'dimensione_cassa', 'connettivita', 'custodia', 'ram', 'schermo'];
 const TAIL_KEYS = ['data_presentazione', 'data_commercializzazione', 'periodo_vendita', 'software'];
@@ -39,7 +40,19 @@ export function viewModel(slug, modello) {
       .filter(k => !PRICE_KEYS.has(k) && !varying.includes(k) && !isNA(r0[k]))
       .sort((a, b) => (TAIL_KEYS.includes(a) ? 1 : 0) - (TAIL_KEYS.includes(b) ? 1 : 0) || TAIL_KEYS.indexOf(a) - TAIL_KEYS.indexOf(b));
 
+    /* Nei Mac batteria, porte e peso che cambiano con il chip stanno fra le
+       specifiche, una riga per valore: ripeterli su ogni card prezzo è illeggibile. */
+    const mac = slug === 'mac';
+    const perChip = mac ? varying.filter(k => !PRICE_KEYS.has(k) && !MAC_IN_CARD.includes(k)) : [];
+    if (mac) {
+      specKeys.push(...perChip);
+      specKeys.sort((a, b) => MAC_ORDINE.indexOf(a) - MAC_ORDINE.indexOf(b));
+    }
+
     const specCards = specKeys.map(k => {
+      if (perChip.includes(k)) {
+        return specCard(labelKey(k), valoriPerChip(rows, k).map(esc).join('<br>'));
+      }
       if (k === 'periodo_vendita') {
         const annoV = anniVendita(r0.periodo_vendita);
         return specCard(labelKey(k), `${esc(r0.periodo_vendita)}${annoV ? ` <small>· ~${annoV} ${annoV === 1 ? 'anno' : 'anni'}</small>` : ''}`);
@@ -61,11 +74,11 @@ export function viewModel(slug, modello) {
         titleParts.push(k === 'ram' ? 'RAM ' + v : v);
       });
       if (!titleParts.length && !isNA(r.archiviazione)) titleParts.push(String(r.archiviazione));
-      const extra = varying
+      const extra = mac ? [`CPU ${r.cpu_core}`, `GPU ${r.gpu_core}`] : varying
         .filter(k => !PRICE_KEYS.has(k) && !LABEL_KEYS.includes(k) && !isNA(r[k]))
         .map(k => labelKey(k) + ': ' + r[k]);
       return `<div class="price-card">
-        <div class="cap">${esc(titleParts.join(' · ') || 'Configurazione')}</div>
+        <div class="cap">${esc((mac ? titoloConfig(r) : titleParts.join(' · ')) || 'Configurazione')}</div>
         <div class="eur">${fmtEur(num(r.prezzo_reale_eur))}</div>
         <div class="usd">${fmtUsd(num(r.prezzo_lancio_usd))} · teorico ${fmtEur(t)} ${a != null ? `· <span class="pct ${a >= 0 ? 'up' : 'down'}">${fmtPct(a)}</span>` : ''}</div>
         ${extra.length ? `<div class="extra">${esc(extra.join(' · '))}</div>` : ''}
@@ -86,6 +99,7 @@ export function viewModel(slug, modello) {
       <h2>Specifiche</h2>
       <div class="spec-grid">${specCards}</div>
       <h2>${multiAxis ? 'Prezzi di lancio per configurazione' : 'Prezzi di lancio per taglio'}</h2>
+      ${mac ? '<p class="muted">Configurazioni standard al lancio, con i prezzi di allora. Chip, RAM e SSD ordinabili su richiesta arrivano fino ai massimi indicati nelle specifiche.</p>' : ''}
       <div class="price-strip">${prices}</div>
       ${fontiHTML}`;
 

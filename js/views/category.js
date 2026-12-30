@@ -36,7 +36,7 @@ export function viewCategory(slug) {
         <button class="chip-btn" id="cat-compare" type="button">Vai al confronto →</button>
         <span class="result-count" id="cat-count"></span>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap category-wrap">
         <table class="grid category-grid"><thead><tr>${cols.map(c =>
           `<th data-key="${c.key}" class="${c.cls}${c.sortable ? '' : ' nosort'}"${c.sortable ? ' role="button" tabindex="0" aria-sort="none"' : ''}${c.key === '__cmp' ? ' aria-label="Confronto"' : ''}>${c.sortable ? `<span class="column-label">${esc(c.label)}<span class="arrow" aria-hidden="true">↕</span></span>` : esc(c.label)}</th>`).join('')}</tr></thead>
           <tbody id="cat-body"></tbody></table>
@@ -64,8 +64,9 @@ export function viewCategory(slug) {
         });
       }
 
+      /* .cell serve ai telefoni per limitare la larghezza di ogni colonna */
       body.innerHTML = view.map(r =>
-        `<tr data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">${cols.map(c => `<td class="${c.cls}">${c.html(r)}</td>`).join('')}</tr>`).join('');
+        `<tr data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">${cols.map(c => `<td class="${c.cls}">${c.key === '__cmp' ? c.html(r) : `<span class="cell">${c.html(r)}</span>`}</td>`).join('')}</tr>`).join('');
       countEl.textContent = view.length + ' di ' + rows.length;
 
       document.querySelectorAll('#app thead th').forEach(th => {

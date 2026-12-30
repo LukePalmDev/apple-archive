@@ -104,7 +104,9 @@ function rowTint(model, year) {
   return GEN_PALETTE[(year - 2013) % GEN_PALETTE.length];
 }
 
-export function priceMatrix(rows, cur) {
+/* Con `minimo` una cella con più prezzi mostra il più basso, invece di rendere
+   ambigua l'intera matrice: chi chiama deve dirlo nell'intestazione. */
+export function priceMatrix(rows, cur, { minimo = false } = {}) {
   const field = cur === 'eur' ? 'prezzo_reale_eur' : 'prezzo_lancio_usd';
   const caps = new Set();
   let ambiguous = false;
@@ -119,7 +121,8 @@ export function priceMatrix(rows, cur) {
       if (v == null) return;
       /* Wi-Fi e Cellular, o due casse, possono condividere i GB con prezzi diversi:
          un solo numero per cella sarebbe il prezzo dell'ultima riga, quindi falso. */
-      if (byCap[gb] != null && byCap[gb] !== v) ambiguous = true;
+      if (minimo) byCap[gb] = Math.min(v, byCap[gb] ?? v);
+      else if (byCap[gb] != null && byCap[gb] !== v) ambiguous = true;
       else byCap[gb] = v;
     });
     return { modello: u.modello, year, sortK: commKey(u.r0), byCap, tint: rowTint(u.modello, year) };
