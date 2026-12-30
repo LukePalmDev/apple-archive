@@ -13,7 +13,9 @@
     "software": "watchOS 1–4",
     "fonti": [
       "https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/",
-      "https://www.apple.com/newsroom/2015/06/04Apple-Watch-Arrives-in-Seven-More-Countries-June-26/"
+      "https://www.apple.com/newsroom/2015/06/04Apple-Watch-Arrives-in-Seven-More-Countries-June-26/",
+      "https://support.apple.com/en-ie/118490",
+      "https://www.blackhat.com/docs/eu-17/materials/eu-17-Bazaliy-Jailbreaking-Apple-Watch.pdf"
     ]
   },
   {
@@ -28,7 +30,10 @@
     "batteria": "18 ore",
     "periodo_vendita": "09/2016 - 09/2018",
     "software": "watchOS 3–6",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.blackhat.com/docs/eu-17/materials/eu-17-Bazaliy-Jailbreaking-Apple-Watch.pdf"
+    ]
   },
   {
     "modello": "Series 2",
@@ -42,7 +47,10 @@
     "batteria": "18 ore",
     "periodo_vendita": "09/2016 - 09/2017",
     "software": "watchOS 3–6",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.blackhat.com/docs/eu-17/materials/eu-17-Bazaliy-Jailbreaking-Apple-Watch.pdf"
+    ]
   },
   {
     "modello": "Series 3",
@@ -56,7 +64,10 @@
     "batteria": "18 ore",
     "periodo_vendita": "09/2017 - 09/2022",
     "software": "watchOS 4–8",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.blackhat.com/docs/eu-17/materials/eu-17-Bazaliy-Jailbreaking-Apple-Watch.pdf"
+    ]
   },
   {
     "modello": "Series 4",
@@ -70,7 +81,10 @@
     "batteria": "18 ore",
     "periodo_vendita": "09/2018 - 09/2019",
     "software": "watchOS 5–10",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 5",
@@ -83,8 +97,11 @@
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2019 - 09/2020",
-    "software": "watchOS 6–11",
-    "fonti": []
+    "software": "watchOS 6–10",
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "SE (1ª gen)",
@@ -97,8 +114,11 @@
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2020 - 09/2022",
-    "software": "watchOS 7–11",
-    "fonti": []
+    "software": "watchOS 7–10",
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 6",
@@ -107,12 +127,18 @@
     "data_commercializzazione": "09/2020",
     "cambio_usd_eur": "0.85",
     "processore": "Apple S6",
-    "ram": "1 GB",
+    "ram": "1.5 GB",
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2020 - 09/2021",
-    "software": "watchOS 7–11",
-    "fonti": []
+    "software": "watchOS 7–26",
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.apple.com/newsroom/2025/06/watchos-26-delivers-more-personalized-ways-to-stay-active-and-connected/",
+      "https://www.apple.com/os/watchos/",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json",
+      "https://www.reddit.com/r/AppleWatch/comments/1o6ofnt/series_6_memory_size/"
+    ]
   },
   {
     "modello": "Series 7",
@@ -121,12 +147,17 @@
     "data_commercializzazione": "10/2021",
     "cambio_usd_eur": "0.85",
     "processore": "Apple S7",
-    "ram": "1 GB",
+    "ram": "1.5 GB",
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "10/2021 - 09/2022",
-    "software": "watchOS 8–11",
-    "fonti": []
+    "software": "watchOS 8–26",
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.apple.com/newsroom/2025/06/watchos-26-delivers-more-personalized-ways-to-stay-active-and-connected/",
+      "https://www.apple.com/os/watchos/",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "SE (2ª gen)",
@@ -135,13 +166,17 @@
     "data_commercializzazione": "09/2022",
     "cambio_usd_eur": "1.01",
     "processore": "Apple S8",
-    "ram": "1 GB",
+    "ram": "1.5 GB",
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2022 - 09/2025",
     "software": "watchOS 9–26",
     "fonti": [
-      "https://www.apple.com/it/newsroom/2022/09/apple-reveals-apple-watch-series-8-and-the-new-apple-watch-se/"
+      "https://www.apple.com/it/newsroom/2022/09/apple-reveals-apple-watch-series-8-and-the-new-apple-watch-se/",
+      "https://support.apple.com/en-ie/118490",
+      "https://www.apple.com/newsroom/2025/06/watchos-26-delivers-more-personalized-ways-to-stay-active-and-connected/",
+      "https://www.apple.com/os/watchos/",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
     ]
   },
   {
@@ -151,12 +186,17 @@
     "data_commercializzazione": "09/2022",
     "cambio_usd_eur": "1.01",
     "processore": "Apple S8",
-    "ram": "1 GB",
+    "ram": "1.5 GB",
     "archiviazione": "32 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2022 - 09/2023",
     "software": "watchOS 9–26",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.apple.com/newsroom/2025/06/watchos-26-delivers-more-personalized-ways-to-stay-active-and-connected/",
+      "https://www.apple.com/os/watchos/",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Ultra",
@@ -165,12 +205,17 @@
     "data_commercializzazione": "09/2022",
     "cambio_usd_eur": "1.01",
     "processore": "Apple S8",
-    "ram": "1 GB",
+    "ram": "1.5 GB",
     "archiviazione": "32 GB",
     "batteria": "36 ore",
     "periodo_vendita": "09/2022 - 09/2023",
     "software": "watchOS 9–26",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-ie/118490",
+      "https://www.apple.com/newsroom/2025/06/watchos-26-delivers-more-personalized-ways-to-stay-active-and-connected/",
+      "https://www.apple.com/os/watchos/",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 9",
@@ -179,12 +224,16 @@
     "data_commercializzazione": "09/2023",
     "cambio_usd_eur": "0.94",
     "processore": "Apple S9",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2023 - 09/2024",
-    "software": "watchOS 10–26",
-    "fonti": []
+    "software": "watchOS 10–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Ultra 2",
@@ -193,12 +242,16 @@
     "data_commercializzazione": "09/2023",
     "cambio_usd_eur": "0.94",
     "processore": "Apple S9",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "36 ore",
     "periodo_vendita": "09/2023 - 09/2025",
-    "software": "watchOS 10–26",
-    "fonti": []
+    "software": "watchOS 10–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 10",
@@ -207,12 +260,17 @@
     "data_commercializzazione": "09/2024",
     "cambio_usd_eur": "0.90",
     "processore": "Apple S10",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2024 - 09/2025",
-    "software": "watchOS 11–26",
-    "fonti": []
+    "software": "watchOS 11–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://www.videotron.com/en/support/mobile/devices/apple-watch-series-10",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 11",
@@ -221,12 +279,17 @@
     "data_commercializzazione": "09/2025",
     "cambio_usd_eur": "0.85",
     "processore": "Apple S10",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "24 ore",
     "periodo_vendita": "09/2025 - 09/2026",
-    "software": "watchOS 26",
-    "fonti": []
+    "software": "watchOS 26–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://www.videotron.com/en/support/mobile/devices/apple-watch-series-11",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Ultra 3",
@@ -235,12 +298,17 @@
     "data_commercializzazione": "09/2025",
     "cambio_usd_eur": "0.85",
     "processore": "Apple S10",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "42 ore",
     "periodo_vendita": "09/2025 - 09/2026",
-    "software": "watchOS 26",
-    "fonti": []
+    "software": "watchOS 26–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://www.oled-info.com/apple-watch-series-11-watch-ultra-3-watch-se-3",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "SE (3ª gen)",
@@ -249,12 +317,16 @@
     "data_commercializzazione": "09/2025",
     "cambio_usd_eur": "0.85",
     "processore": "Apple S10",
-    "ram": "1 GB",
+    "ram": "2 GB",
     "archiviazione": "64 GB",
     "batteria": "18 ore",
     "periodo_vendita": "09/2025 - presente",
-    "software": "watchOS 26",
-    "fonti": []
+    "software": "watchOS 26–27",
+    "fonti": [
+      "https://www.apple.com/os/watchos/",
+      "https://support.apple.com/en-ie/118490",
+      "https://github.com/blacktop/ipsw/blob/e53264e856036db8adab08e48c3f37bade54f480/pkg/info/data/ipsw_db.json"
+    ]
   },
   {
     "modello": "Series 12",
@@ -270,7 +342,12 @@
     "software": "watchOS 27",
     "fonti": [
       "https://www.apple.com/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
-      "https://www.macrumors.com/roundup/apple-watch/"
+      "https://www.macrumors.com/roundup/apple-watch/",
+      "https://www.apple.com/os/watchos/",
+      "https://www.apple.com/apple-watch-series-12/specs/",
+      "https://www.oled-info.com/apple-watch-series-12",
+      "https://www.macrumors.com/2026/09/10/apple-watch-series-12-ultra-4-increased-ram/",
+      "https://www.tuttotech.net/news/2026/09/10/apple-riorganizzazione-gamma-iphone-16-17e-17-18-pro-max-duo-watch-series-12-ultra-4-se-3.html"
     ]
   },
   {
@@ -287,7 +364,11 @@
     "software": "watchOS 27",
     "fonti": [
       "https://9to5mac.com/2026/09/10/apple-watch-ultra-4-and-series-12-have-surprise-upgrade-that-wasnt-announced/",
-      "https://www.apple.com/newsroom/2026/09/apple-unveils-apple-watch-ultra-4/"
+      "https://www.apple.com/newsroom/2026/09/apple-unveils-apple-watch-ultra-4/",
+      "https://www.apple.com/os/watchos/",
+      "https://www.apple.com/apple-watch-ultra-4/specs/",
+      "https://www.oled-info.com/apple-watch-ultra-4",
+      "https://www.macrumors.com/2026/09/10/apple-watch-series-12-ultra-4-increased-ram/"
     ]
   }
 ]

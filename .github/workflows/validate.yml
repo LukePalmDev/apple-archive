@@ -9,6 +9,8 @@ on:
     paths:
       - 'data/**'
       - 'tools/validate.py'
+      - 'tools/test-derived.mjs'
+      - 'js/**'
       - '.github/workflows/validate.yml'
 
 jobs:
@@ -21,3 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Controlla i dati
         run: python3 tools/validate.py --warnings
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Controlla intervalli software e valori derivati
+        run: node --test tools/test-derived.mjs

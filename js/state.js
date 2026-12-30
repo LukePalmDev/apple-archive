@@ -15,9 +15,9 @@ export const CAT_EMOJI = {
 export const LABELS = {
   oggetto: 'Oggetto', modello: 'Modello',
   data_presentazione: 'Presentazione', data_commercializzazione: 'Uscita',
-  prezzo_lancio_usd: 'Prezzo $', cambio_usd_eur: 'Cambio $→€', prezzo_reale_eur: 'Prezzo reale €',
+  prezzo_lancio_usd: '$', cambio_usd_eur: '$→€', prezzo_reale_eur: 'R €',
   processore: 'Processore', ram: 'RAM', archiviazione: 'Archiviazione',
-  schermo: 'Schermo', batteria: 'Batteria', periodo_vendita: 'Periodo di vendita', software: 'Software',
+  schermo: 'Schermo', batteria: 'Batteria', periodo_vendita: 'Commercializzato', software: 'Software',
   dimensione_cassa: 'Cassa', connettivita: 'Connettività',
   risoluzione_max: 'Risoluzione', hdr: 'HDR', audio: 'Audio', hdmi: 'HDMI',
   ethernet: 'Ethernet', wifi: 'Wi-Fi', bluetooth: 'Bluetooth', thread: 'Thread',
@@ -47,5 +47,5 @@ export const WATCHOS_YEAR = {
 };
 /* Apple TV Software: le versioni pre-tvOS del set-top box (2007–2015). */
 export const ATV_SW_YEAR = {
-  1: 2007, 2: 2008, 3: 2010, 4: 2010, 5: 2012, 6: 2013, 7: 2014
+  1: 2007, 2: 2008, 3: 2009, 4: 2010, 5: 2012, 6: 2013, 7: 2014
 };

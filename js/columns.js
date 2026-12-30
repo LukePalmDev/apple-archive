@@ -26,15 +26,15 @@ export function columnsFor(rows) {
   const cols = [];
 
   cols.push({
-    key: '__cmp', label: '', sortable: false, cls: '',
+    key: '__cmp', label: '', sortable: false, cls: 'col-select',
     html: r => `<input type="checkbox" class="cmp-check" data-modello="${esc(r.modello)}" data-slug="${esc(r.__slug)}" ${isCompared(r.__slug, r.modello) ? 'checked' : ''} aria-label="Aggiungi al confronto">`
   });
 
-  cols.push(textCol('modello', 'cell-model'));
-  cols.push(textCol('archiviazione'));
-  cols.push(textCol('processore'));
-  cols.push(textCol('ram'));
-  cols.push(textCol('schermo'));
+  cols.push(textCol('modello', 'cell-model col-left'));
+  cols.push(textCol('archiviazione', 'col-left'));
+  cols.push(textCol('ram', 'col-left'));
+  cols.push(textCol('processore', 'col-left'));
+  cols.push(textCol('schermo', 'col-left'));
   cols.push(textCol('batteria'));
   ['dimensione_cassa', 'connettivita'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
   headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
@@ -42,12 +42,12 @@ export function columnsFor(rows) {
   cols.push(numCol('prezzo_lancio_usd', r => fmtUsd(num(r.prezzo_lancio_usd)), r => num(r.prezzo_lancio_usd)));
   cols.push(numCol('cambio_usd_eur', r => isNA(r.cambio_usd_eur) ? '—' : r.cambio_usd_eur, r => num(r.cambio_usd_eur)));
   cols.push({
-    key: '__teorico', label: 'Teorico €', sortable: true, cls: 'col-num',
+    key: '__teorico', label: 'T €', sortable: true, cls: 'col-num',
     html: r => fmtEur(teorico(r)), sortVal: r => teorico(r)
   });
   cols.push(numCol('prezzo_reale_eur', r => fmtEur(num(r.prezzo_reale_eur)), r => num(r.prezzo_reale_eur)));
   cols.push({
-    key: '__aumento', label: 'Aumento %', sortable: true, cls: 'col-num',
+    key: '__aumento', label: '%', sortable: true, cls: 'col-num',
     html: r => {
       const a = aumento(r);
       if (a == null) return '<span class="cell-na">—</span>';
@@ -71,6 +71,5 @@ export function columnsFor(rows) {
     },
     sortVal: r => lastOsYear(r.software)
   });
-  cols.push(textCol('data_commercializzazione'));
   return cols;
 }

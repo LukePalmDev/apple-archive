@@ -174,19 +174,35 @@ h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 14px; font-weight: 650
 
 /* ---------- Table (dense / tech) ---------- */
 .table-wrap { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: auto; background: var(--surface); box-shadow: var(--shadow); }
-table.grid { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
 table.grid thead th {
   position: sticky; top: 0; z-index: 2; background: var(--surface-2); color: var(--text-2);
-  text-align: left; font-weight: 600; padding: 11px 12px; white-space: nowrap; cursor: pointer;
+  text-align: center; font-weight: 600; padding: 11px 12px; white-space: nowrap; cursor: pointer;
   border-bottom: 1px solid var(--line-strong); font-size: 12px; letter-spacing: .01em; user-select: none;
 }
 table.grid thead th:hover { color: var(--text); }
-table.grid thead th .arrow { opacity: .4; font-size: 10px; }
+/* Spazio simmetrico: la freccia non sposta il centro dell'etichetta. */
+table.grid thead th .column-label { display: inline-block; position: relative; padding: 0 14px; }
+table.grid thead th .arrow { position: absolute; right: 0; top: 50%; transform: translateY(-50%); opacity: .4; font-size: 10px; }
 table.grid thead th.sorted .arrow { opacity: 1; color: var(--accent); }
-table.grid tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.grid tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: center; }
+table.grid thead th.col-left, table.grid tbody td.col-left { text-align: left; }
+table.grid thead th.col-left .column-label { padding-left: 0; }
 table.grid tbody tr:hover { background: var(--surface-2); }
 table.grid tbody tr { cursor: pointer; }
 table.grid tbody tr:last-child td { border-bottom: none; }
+/* Selezione e modello restano visibili nello scorrimento orizzontale.
+   Nella ricerca, senza caselle di confronto, il modello parte da sinistra. */
+table.category-grid { --select-width: 2.75rem; --model-left: var(--select-width); }
+table.grid .col-select, table.grid .cell-model { position: sticky; z-index: 1; background: var(--surface); }
+table.grid .col-select {
+  left: 0; box-sizing: border-box; width: var(--select-width); min-width: var(--select-width);
+  max-width: var(--select-width); padding-inline: 0;
+}
+table.grid .cell-model { left: var(--model-left, 0px); box-shadow: 1px 0 0 var(--line); }
+table.grid thead th.col-select, table.grid thead th.cell-model { z-index: 3; background: var(--surface-2); }
+table.grid tbody tr:hover .col-select, table.grid tbody tr:hover .cell-model { background: var(--surface-2); }
+table.grid .col-select .cmp-check { display: block; margin: 0 auto; }
 .col-num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
 .cell-model { font-weight: 600; color: var(--text); }
 .cell-na { color: var(--text-3); }

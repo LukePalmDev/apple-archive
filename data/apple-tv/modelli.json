@@ -19,7 +19,9 @@
     "fonti": [
       "https://en.wikipedia.org/wiki/Apple_TV_(1st_generation)",
       "https://www.apple.com/it/newsroom/2007/01/09Apple-TV-Coming-to-Your-Living-Room/",
-      "https://www.apple.com/it/newsroom/2007/05/30YouTube-Coming-to-Apple-TV/"
+      "https://www.apple.com/it/newsroom/2007/05/30YouTube-Coming-to-Apple-TV/",
+      "https://www.apple.com/newsroom/2007/05/30YouTube-Coming-to-Apple-TV/",
+      "https://www.apple.com/au/newsroom/2009/10/29Apple-Introduces-Apple-TV-3-0-Software-With-Redesigned-User-Interface/"
     ]
   },
   {
@@ -80,7 +82,8 @@
     "telecomando": "Siri Remote (1ª gen)",
     "dimensioni_mm": "35x98x98",
     "fonti": [
-      "https://www.apple.com/newsroom/2015/09/09Apple-Brings-Innovation-Back-to-Television-with-The-All-New-Apple-TV/"
+      "https://www.apple.com/newsroom/2015/09/09Apple-Brings-Innovation-Back-to-Television-with-The-All-New-Apple-TV/",
+      "https://www.dday.it/redazione/17978/apple-tv-in-italia-da-oggi-a-partire-da-179-euro"
     ]
   },
   {
@@ -121,7 +124,9 @@
     "bluetooth": "5.0",
     "telecomando": "Siri Remote (2ª gen)",
     "dimensioni_mm": "35x98x98",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-us/100100"
+    ]
   },
   {
     "modello": "Apple TV 4K (3ª gen)",
@@ -140,6 +145,8 @@
     "bluetooth": "5.0",
     "telecomando": "Siri Remote (3ª gen)",
     "dimensioni_mm": "31x93x93",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-us/100100"
+    ]
   }
 ]

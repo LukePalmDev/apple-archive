@@ -84,9 +84,11 @@
     "schermo": "9.7\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "10/2014 - 03/2017",
-    "software": "iOS 8–15",
+    "software": "iOS 8–12; iPadOS 13–15",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-asia/103235"
     ]
   },
   {
@@ -99,9 +101,11 @@
     "schermo": "9.7\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2017 - 03/2018",
-    "software": "iOS 10–16",
+    "software": "iOS 10–12; iPadOS 13–16",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-ie/103267"
     ]
   },
   {
@@ -114,9 +118,11 @@
     "schermo": "9.7\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2018 - 09/2019",
-    "software": "iOS 11–17",
+    "software": "iOS 11–12; iPadOS 13–17",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://www.apple.com/newsroom/2023/06/ipados-17-brings-new-levels-of-personalization-and-versatility-to-ipad/"
     ]
   },
   {
@@ -129,9 +135,11 @@
     "schermo": "10.2\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "09/2019 - 09/2020",
-    "software": "iPadOS 13–17",
+    "software": "iPadOS 13–18",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://www.apple.com/newsroom/2024/09/ipados-18-is-now-available/",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -160,9 +168,10 @@
     "schermo": "10.2\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "09/2021 - 05/2024",
-    "software": "iPadOS 15–26",
+    "software": "iPadOS 15–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -175,9 +184,10 @@
     "schermo": "10.9\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "10/2022 - 03/2025",
-    "software": "iPadOS 16–26",
+    "software": "iPadOS 16–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -190,9 +200,10 @@
     "schermo": "11\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2025 - presente",
-    "software": "iPadOS 18–26",
+    "software": "iPadOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad"
+      "https://en.wikipedia.org/wiki/IPad",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -250,9 +261,11 @@
     "schermo": "7.9\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "09/2015 - 03/2019",
-    "software": "iOS 9–15",
+    "software": "iOS 9–12; iPadOS 13–15",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Mini"
+      "https://en.wikipedia.org/wiki/IPad_Mini",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-asia/103235"
     ]
   },
   {
@@ -265,9 +278,12 @@
     "schermo": "7.9\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2019 - 09/2021",
-    "software": "iPadOS 13–26",
+    "software": "iOS 12; iPadOS 13–26",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Mini"
+      "https://en.wikipedia.org/wiki/IPad_Mini",
+      "https://www.apple.com/newsroom/2019/03/all-new-ipad-air-and-ipad-mini-deliver-dramatic-power-and-capability/",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -280,9 +296,10 @@
     "schermo": "8.3\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "09/2021 - 10/2024",
-    "software": "iPadOS 15–26",
+    "software": "iPadOS 15–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Mini"
+      "https://en.wikipedia.org/wiki/IPad_Mini",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -295,9 +312,10 @@
     "schermo": "8.3\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "10/2024 - presente",
-    "software": "iPadOS 18–26",
+    "software": "iPadOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Mini"
+      "https://en.wikipedia.org/wiki/IPad_Mini",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -310,11 +328,14 @@
     "schermo": "10.5\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2019 - 09/2020",
-    "software": "iPadOS 13–26",
+    "software": "iOS 12; iPadOS 13–26",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPadOS_26",
       "https://en.wikipedia.org/wiki/IPad_Air",
-      "https://en.wikipedia.org/wiki/IPad_Air_(3rd_generation)"
+      "https://en.wikipedia.org/wiki/IPad_Air_(3rd_generation)",
+      "https://www.apple.com/newsroom/2019/03/all-new-ipad-air-and-ipad-mini-deliver-dramatic-power-and-capability/",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -327,9 +348,10 @@
     "schermo": "10.9\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "10/2020 - 03/2022",
-    "software": "iPadOS 14–26",
+    "software": "iPadOS 14–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -342,9 +364,10 @@
     "schermo": "10.9\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2022 - 05/2024",
-    "software": "iPadOS 15–26",
+    "software": "iPadOS 15–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -357,9 +380,10 @@
     "schermo": "11\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "05/2024 - 03/2025",
-    "software": "iPadOS 17–26",
+    "software": "iPadOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -372,9 +396,10 @@
     "schermo": "13\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "05/2024 - 03/2025",
-    "software": "iPadOS 17–26",
+    "software": "iPadOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -387,9 +412,10 @@
     "schermo": "11\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2025 - 03/2026",
-    "software": "iPadOS 18–26",
+    "software": "iPadOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -402,9 +428,10 @@
     "schermo": "13\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2025 - 03/2026",
-    "software": "iPadOS 18–26",
+    "software": "iPadOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air"
+      "https://en.wikipedia.org/wiki/IPad_Air",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -417,9 +444,11 @@
     "schermo": "12.9\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "11/2015 - 06/2017",
-    "software": "iPadOS 9–16",
+    "software": "iOS 9–12; iPadOS 13–16",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-ie/103267"
     ]
   },
   {
@@ -432,9 +461,11 @@
     "schermo": "9.7\" Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2016 - 06/2017",
-    "software": "iPadOS 9–16",
+    "software": "iOS 9–12; iPadOS 13–16",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-ie/103267"
     ]
   },
   {
@@ -447,9 +478,11 @@
     "schermo": "10.5\" Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "06/2017 - 10/2018",
-    "software": "iPadOS 10–17",
+    "software": "iOS 10–12; iPadOS 13–17",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://www.apple.com/newsroom/2023/06/ipados-17-brings-new-levels-of-personalization-and-versatility-to-ipad/"
     ]
   },
   {
@@ -462,9 +495,11 @@
     "schermo": "12.9\" Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "06/2017 - 10/2018",
-    "software": "iPadOS 10–17",
+    "software": "iOS 10–12; iPadOS 13–17",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://www.apple.com/newsroom/2023/06/ipados-17-brings-new-levels-of-personalization-and-versatility-to-ipad/"
     ]
   },
   {
@@ -477,10 +512,12 @@
     "schermo": "11\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "11/2018 - 03/2020",
-    "software": "iPadOS 12–26",
+    "software": "iOS 12; iPadOS 13–26",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPadOS_26",
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -493,10 +530,12 @@
     "schermo": "12.9\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "11/2018 - 03/2020",
-    "software": "iPadOS 12–26",
+    "software": "iOS 12; iPadOS 13–26",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPadOS_26",
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://www.apple.com/newsroom/2019/09/new-version-of-the-most-popular-ipad-starts-shipping-tomorrow/",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -509,10 +548,11 @@
     "schermo": "11\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "03/2020 - 04/2021",
-    "software": "iPadOS 13–26",
+    "software": "iPadOS 13–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPadOS_26",
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -525,10 +565,11 @@
     "schermo": "12.9\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "03/2020 - 04/2021",
-    "software": "iPadOS 13–26",
+    "software": "iPadOS 13–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPadOS_26",
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -541,9 +582,10 @@
     "schermo": "11\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "05/2021 - 10/2022",
-    "software": "iPadOS 14–26",
+    "software": "iPadOS 14–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -556,9 +598,10 @@
     "schermo": "12.9\" Liquid Retina XDR (mini-LED), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "05/2021 - 10/2022",
-    "software": "iPadOS 14–26",
+    "software": "iPadOS 14–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -571,9 +614,10 @@
     "schermo": "11\" Liquid Retina LCD, ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "10/2022 - 05/2024",
-    "software": "iPadOS 16–26",
+    "software": "iPadOS 16–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -586,9 +630,10 @@
     "schermo": "12.9\" Liquid Retina XDR (mini-LED), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "10/2022 - 05/2024",
-    "software": "iPadOS 16–26",
+    "software": "iPadOS 16–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -601,9 +646,10 @@
     "schermo": "11\" Ultra Retina XDR OLED (tandem), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "05/2024 - 10/2025",
-    "software": "iPadOS 17–26",
+    "software": "iPadOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -616,9 +662,10 @@
     "schermo": "13\" Ultra Retina XDR OLED (tandem), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "05/2024 - 10/2025",
-    "software": "iPadOS 17–26",
+    "software": "iPadOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -631,9 +678,10 @@
     "schermo": "11\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2026 - presente",
-    "software": "iPadOS 26",
+    "software": "iPadOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air_(M4)"
+      "https://en.wikipedia.org/wiki/IPad_Air_(M4)",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -646,9 +694,10 @@
     "schermo": "13\" Liquid Retina LCD",
     "batteria": "10 ore",
     "periodo_vendita": "03/2026 - presente",
-    "software": "iPadOS 26",
+    "software": "iPadOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Air_(M4)"
+      "https://en.wikipedia.org/wiki/IPad_Air_(M4)",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -661,9 +710,10 @@
     "schermo": "11\" Ultra Retina XDR OLED (tandem), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "10/2025 - presente",
-    "software": "iPadOS 26",
+    "software": "iPadOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   },
   {
@@ -676,9 +726,10 @@
     "schermo": "13\" Ultra Retina XDR OLED (tandem), ProMotion 120Hz",
     "batteria": "10 ore",
     "periodo_vendita": "10/2025 - presente",
-    "software": "iPadOS 26",
+    "software": "iPadOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPad_Pro"
+      "https://en.wikipedia.org/wiki/IPad_Pro",
+      "https://support.apple.com/en-us/100100"
     ]
   }
 ]

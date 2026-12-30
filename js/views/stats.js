@@ -58,7 +58,7 @@ function renderStatBody(slug, tab, rows) {
 
   } else if (tab === 'software') {
     body.innerHTML = statCard('Anni di supporto software',
-      'Anni tra l’uscita e l’ultima versione major del sistema operativo supportata.',
+      'Un anno per ogni versione major supportata, inclusa quella iniziale: iOS 4–7 = 4 anni. Le versioni saltate nella numerazione non contano.',
       barsHTML(statSoftware(rows)));
 
   } else if (tab === 'prezzi') {

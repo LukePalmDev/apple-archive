@@ -60,6 +60,11 @@ incluse `prezzo_lancio_usd`, `cambio_usd_eur`, `prezzo_reale_eur`, `archiviazion
 - **`periodo_vendita`**: `MM/AAAA - MM/AAAA`, oppure `MM/AAAA - presente` se ancora in vendita.
 - **`software`**: intervallo di versioni *major*, con trattino lungo `–` (es. `iOS 5–9`,
   `iPadOS 13–18`, `watchOS 1–10`). Per i prodotti ancora supportati usare l'ultima major nota.
+  Per gli iPad passati da iOS a iPadOS, separare i due intervalli con `; `:
+  `iOS 8–12; iPadOS 13–15`. iPadOS inizia dalla versione 13; non esistono iPadOS 9–12.
+  Usare la major presente al lancio del modello, anche se le unità vendute successivamente
+  hanno un sistema più recente. Le cuffie usano firmware propri: `n.d.` in questo campo
+  non significa assenza di aggiornamenti firmware.
 - **Dato non noto / da verificare**: scrivere `?`. Così è immediatamente cercabile e correggibile.
 - **Dato non applicabile**: scrivere `n.d.` (es. prodotto non commercializzato ufficialmente in Italia).
 - Se un valore contiene una virgola, racchiuderlo tra virgolette doppie: `"1,5 GB"`.
@@ -70,7 +75,13 @@ Il sito calcola e mostra automaticamente questi campi aggiuntivi, partendo dai d
 - **Prezzo teorico €** = `prezzo_lancio_usd × cambio_usd_eur × 1.22` (IVA italiana al 22%)
 - **Aumento %** = `(prezzo_reale_eur − prezzo_teorico_eur) / prezzo_teorico_eur × 100`
 - **Anni di vendita** = durata di `periodo_vendita` in mesi, arrotondata all'anno
-- **Anni di supporto software** = anno dell'ultima major in `software` − anno di `data_commercializzazione`
+- **Anni di supporto software** = numero di versioni major effettivamente esistenti nell'intervallo
+  `software`, includendo sia la prima sia l'ultima. Per convenzione ogni major conta come un anno:
+  `iOS 4–7` = **4 anni**, `iOS 18–27` = **3 anni** (18, 26, 27), `iOS 27` = **1 anno**.
+  Non si sottrae l'anno di commercializzazione e non si contano le versioni saltate nella
+  numerazione. Anche due major uscite nello stesso anno contano separatamente (watchOS 1 e 2).
+  Il valore esprime i cicli major supportati, non la durata in anni solari o delle patch di sicurezza.
+  Gli intervalli iOS/iPadOS si sommano senza duplicazioni: `iOS 12; iPadOS 13–26` = **8 anni**.
 
 In questo modo non devi rifare calcoli a mano e i dati restano sempre coerenti.
 

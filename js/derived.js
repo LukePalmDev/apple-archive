@@ -46,22 +46,44 @@ export function anniVendita(s) {
   return Math.max(1, Math.round(mesi / 12));
 }
 
-/* Anno dell'ultima versione major indicata nel campo "software".
-   Accetta "iOS 5–9", "iPadOS 26", "watchOS 1–4", "tvOS 17–27". */
-export function lastOsYear(s) {
-  const m = /([A-Za-z][A-Za-z\s]*?)\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*$/.exec(String(s || '').trim());
+/* Intervallo di major note: i numeri saltati da Apple non sono versioni. */
+function osRange(s) {
+  const m = /^(iOS|iPadOS|watchOS|tvOS|Apple TV Software)\s+(\d+)(?:\s*[–-]\s*(\d+))?$/i.exec(String(s || '').trim());
   if (!m) return null;
   const plat = m[1].toLowerCase();
-  const major = +(m[3] || m[2]);
+  const first = +m[2], last = +(m[3] || m[2]);
   let map = IOS_YEAR;
-  if (plat.indexOf('watch') >= 0) map = WATCHOS_YEAR;
-  else if (plat.indexOf('apple tv software') >= 0) map = ATV_SW_YEAR;
-  return map[major] || null;
+  if (plat === 'watchos') map = WATCHOS_YEAR;
+  else if (plat === 'apple tv software') map = ATV_SW_YEAR;
+  if (!map[first] || !map[last] || first > last ||
+      (plat === 'tvos' && first < 9) || (plat === 'ipados' && first < 13)) return null;
+  return { plat, first, last, map };
 }
 
+/* Gli iPad precedenti al 2019 attraversano il cambio nome:
+   "iOS 8–12; iPadOS 13–15". Nessuna major deve sparire o contare due volte. */
+export function softwareRanges(s) {
+  const ranges = String(s || '').split(';').map(osRange);
+  if (ranges.some(r => !r) || ranges.length > 2) return null;
+  if (ranges.length === 2) {
+    const [ios, ipad] = ranges;
+    if (ios.plat !== 'ios' || ios.last !== 12 || ipad.plat !== 'ipados' || ipad.first !== 13) return null;
+  }
+  return ranges;
+}
+
+/* Anno dell'ultima versione major indicata nel campo "software". */
+export function lastOsYear(s) {
+  const ranges = softwareRanges(s);
+  const last = ranges?.at(-1);
+  return last ? last.map[last.last] : null;
+}
+
+/* Convenzione inclusiva: una major supportata = un anno, inclusa la prima.
+   Non dipende dalla data di vendita: iOS 4–7 = 4, iOS 18–27 = 3. */
 export function anniSupporto(row) {
-  const comm = parseMese(row.data_commercializzazione);
-  const last = lastOsYear(row.software);
-  if (!comm || last == null) return null;
-  return Math.max(0, last - comm.y);
+  const ranges = softwareRanges(row.software);
+  if (!ranges) return null;
+  return ranges.reduce((total, range) => total +
+    Object.keys(range.map).filter(v => +v >= range.first && +v <= range.last).length, 0);
 }

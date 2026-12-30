@@ -37,8 +37,8 @@ export function viewCategory(slug) {
         <span class="result-count" id="cat-count"></span>
       </div>
       <div class="table-wrap">
-        <table class="grid"><thead><tr>${cols.map(c =>
-          `<th data-key="${c.key}" class="${c.cls}${c.sortable ? '' : ' nosort'}"${c.sortable ? ' role="button" tabindex="0" aria-sort="none"' : ''}>${esc(c.label)}${c.sortable ? ' <span class="arrow" aria-hidden="true">↕</span>' : ''}</th>`).join('')}</tr></thead>
+        <table class="grid category-grid"><thead><tr>${cols.map(c =>
+          `<th data-key="${c.key}" class="${c.cls}${c.sortable ? '' : ' nosort'}"${c.sortable ? ' role="button" tabindex="0" aria-sort="none"' : ''}>${c.sortable ? `<span class="column-label">${esc(c.label)}<span class="arrow" aria-hidden="true">↕</span></span>` : esc(c.label)}</th>`).join('')}</tr></thead>
           <tbody id="cat-body"></tbody></table>
       </div>`;
 

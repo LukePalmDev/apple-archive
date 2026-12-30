@@ -43,21 +43,21 @@ Series 9,499,579,"1.69"" OLED",41 mm,GPS + Cellular
 Series 9,429,489,"1.9"" OLED",45 mm,GPS
 Series 9,529,609,"1.9"" OLED",45 mm,GPS + Cellular
 Ultra 2,799,899,"1.92"" OLED",49 mm,GPS + Cellular
-Series 10,399,459,"1.89"" OLED",42 mm,GPS
-Series 10,499,579,"1.89"" OLED",42 mm,GPS + Cellular
+Series 10,399,459,"1.77"" OLED",42 mm,GPS
+Series 10,499,579,"1.77"" OLED",42 mm,GPS + Cellular
 Series 10,429,489,"1.96"" OLED",46 mm,GPS
 Series 10,529,609,"1.96"" OLED",46 mm,GPS + Cellular
-Series 11,399,459,"1.89"" OLED",42 mm,GPS
-Series 11,499,579,"1.89"" OLED",42 mm,GPS + Cellular
+Series 11,399,459,"1.77"" OLED",42 mm,GPS
+Series 11,499,579,"1.77"" OLED",42 mm,GPS + Cellular
 Series 11,429,489,"1.96"" OLED",46 mm,GPS
 Series 11,529,609,"1.96"" OLED",46 mm,GPS + Cellular
-Ultra 3,799,909,"1.92"" OLED",49 mm,GPS + Cellular
+Ultra 3,799,909,"1.98"" OLED",49 mm,GPS + Cellular
 SE (3ª gen),249,279,"1.57"" OLED",40 mm,GPS
 SE (3ª gen),299,339,"1.57"" OLED",40 mm,GPS + Cellular
 SE (3ª gen),279,309,"1.78"" OLED",44 mm,GPS
 SE (3ª gen),329,369,"1.78"" OLED",44 mm,GPS + Cellular
-Series 12,399,459,374x446 OLED LTPO3,42 mm,GPS
-Series 12,499,?,374x446 OLED LTPO3,42 mm,GPS + Cellular
-Series 12,449,?,416x496 OLED LTPO3,46 mm,GPS
-Series 12,549,?,416x496 OLED LTPO3,46 mm,GPS + Cellular
-Ultra 4,799,909,422x514 OLED LTPO3,49 mm,GPS + Cellular
+Series 12,399,459,"1.77"" OLED LTPO3",42 mm,GPS
+Series 12,499,579,"1.77"" OLED LTPO3",42 mm,GPS + Cellular
+Series 12,449,509,"1.96"" OLED LTPO3",46 mm,GPS
+Series 12,549,629,"1.96"" OLED LTPO3",46 mm,GPS + Cellular
+Ultra 4,799,909,"1.98"" OLED LTPO3",49 mm,GPS + Cellular

@@ -358,10 +358,11 @@
     "schermo": "6.1\" LCD",
     "batteria": "3110 mAh",
     "periodo_vendita": "09/2019 - 09/2022",
-    "software": "iOS 13–26",
+    "software": "iOS 13–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_11",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-united-states-canada-a2111-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-united-states-canada-a2111-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -375,9 +376,10 @@
     "schermo": "5.8\" OLED",
     "batteria": "3046 mAh",
     "periodo_vendita": "09/2019 - 09/2020",
-    "software": "iOS 13–26",
+    "software": "iOS 13–27",
     "fonti": [
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-pro-united-states-canada-a2160-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-pro-united-states-canada-a2160-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -391,9 +393,10 @@
     "schermo": "6.5\" OLED",
     "batteria": "3969 mAh",
     "periodo_vendita": "09/2019 - 09/2020",
-    "software": "iOS 13–26",
+    "software": "iOS 13–27",
     "fonti": [
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-pro-united-states-canada-a2160-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-11-pro-united-states-canada-a2160-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -407,9 +410,10 @@
     "schermo": "4.7\" Retina HD LCD",
     "batteria": "1821 mAh",
     "periodo_vendita": "04/2020 - 03/2022",
-    "software": "iOS 13–26",
+    "software": "iOS 13–27",
     "fonti": [
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-se-2-2nd-gen-2020-united-states-canada-a2275-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-se-2-2nd-gen-2020-united-states-canada-a2275-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -423,10 +427,11 @@
     "schermo": "5.4\" OLED",
     "batteria": "2227 mAh",
     "periodo_vendita": "11/2020 - 09/2021",
-    "software": "iOS 14–26",
+    "software": "iOS 14–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_12",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -440,10 +445,11 @@
     "schermo": "6.1\" OLED",
     "batteria": "2815 mAh",
     "periodo_vendita": "10/2020 - 09/2023",
-    "software": "iOS 14–26",
+    "software": "iOS 14–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_12",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -457,10 +463,11 @@
     "schermo": "6.1\" OLED",
     "batteria": "2815 mAh",
     "periodo_vendita": "10/2020 - 09/2021",
-    "software": "iOS 14–26",
+    "software": "iOS 14–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_12",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -474,10 +481,11 @@
     "schermo": "6.7\" OLED",
     "batteria": "3687 mAh",
     "periodo_vendita": "11/2020 - 09/2021",
-    "software": "iOS 14–26",
+    "software": "iOS 14–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_12",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-12-united-states-a2172-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -491,10 +499,11 @@
     "schermo": "5.4\" OLED",
     "batteria": "2406 mAh",
     "periodo_vendita": "09/2021 - 09/2022",
-    "software": "iOS 15–26",
+    "software": "iOS 15–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_13",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-13-united-states-a2482-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-13-united-states-a2482-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -508,10 +517,11 @@
     "schermo": "6.1\" OLED",
     "batteria": "3227 mAh",
     "periodo_vendita": "09/2021 - 09/2023",
-    "software": "iOS 15–26",
+    "software": "iOS 15–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_13",
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-13-united-states-a2482-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-13-united-states-a2482-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -525,9 +535,10 @@
     "schermo": "6.1\" OLED 120Hz",
     "batteria": "3095 mAh",
     "periodo_vendita": "09/2021 - 09/2022",
-    "software": "iOS 15–26",
+    "software": "iOS 15–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_13_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_13_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -541,9 +552,10 @@
     "schermo": "6.7\" OLED 120Hz",
     "batteria": "4352 mAh",
     "periodo_vendita": "09/2021 - 09/2022",
-    "software": "iOS 15–26",
+    "software": "iOS 15–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_13_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_13_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -557,9 +569,10 @@
     "schermo": "4.7\" Retina HD LCD",
     "batteria": "2018 mAh",
     "periodo_vendita": "03/2022 - 02/2025",
-    "software": "iOS 15–26",
+    "software": "iOS 15–27",
     "fonti": [
-      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-se-3-3rd-gen-2022-united-states-canada-a2595-specs.html"
+      "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-se-3-3rd-gen-2022-united-states-canada-a2595-specs.html",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -573,10 +586,11 @@
     "schermo": "6.1\" OLED",
     "batteria": "3279 mAh",
     "periodo_vendita": "09/2022 - 02/2025",
-    "software": "iOS 16–26",
+    "software": "iOS 16–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_14",
-      "https://www.macrumors.com/roundup/iphone-14/"
+      "https://www.macrumors.com/roundup/iphone-14/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -590,10 +604,11 @@
     "schermo": "6.7\" OLED",
     "batteria": "4325 mAh",
     "periodo_vendita": "10/2022 - 02/2025",
-    "software": "iOS 16–26",
+    "software": "iOS 16–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_14",
-      "https://www.macrumors.com/roundup/iphone-14/"
+      "https://www.macrumors.com/roundup/iphone-14/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -607,9 +622,10 @@
     "schermo": "6.1\" OLED 120Hz",
     "batteria": "3200 mAh",
     "periodo_vendita": "09/2022 - 09/2023",
-    "software": "iOS 16–26",
+    "software": "iOS 16–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_14_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_14_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -623,9 +639,10 @@
     "schermo": "6.7\" OLED 120Hz",
     "batteria": "4323 mAh",
     "periodo_vendita": "09/2022 - 09/2023",
-    "software": "iOS 16–26",
+    "software": "iOS 16–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_14_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_14_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -639,10 +656,11 @@
     "schermo": "6.1\" OLED",
     "batteria": "3349 mAh",
     "periodo_vendita": "09/2023 - 09/2025",
-    "software": "iOS 17–26",
+    "software": "iOS 17–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_15",
-      "https://www.macrumors.com/roundup/iphone-15/"
+      "https://www.macrumors.com/roundup/iphone-15/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -656,10 +674,11 @@
     "schermo": "6.7\" OLED",
     "batteria": "4383 mAh",
     "periodo_vendita": "09/2023 - 09/2025",
-    "software": "iOS 17–26",
+    "software": "iOS 17–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_15",
-      "https://www.macrumors.com/roundup/iphone-15/"
+      "https://www.macrumors.com/roundup/iphone-15/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -673,9 +692,10 @@
     "schermo": "6.1\" OLED 120Hz",
     "batteria": "3274 mAh",
     "periodo_vendita": "09/2023 - 09/2024",
-    "software": "iOS 17–26",
+    "software": "iOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_15_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_15_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -689,9 +709,10 @@
     "schermo": "6.7\" OLED 120Hz",
     "batteria": "4422 mAh",
     "periodo_vendita": "09/2023 - 09/2024",
-    "software": "iOS 17–26",
+    "software": "iOS 17–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_15_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_15_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -705,9 +726,10 @@
     "schermo": "6.1\" OLED",
     "batteria": "3561 mAh",
     "periodo_vendita": "09/2024 - presente",
-    "software": "iOS 18–26",
+    "software": "iOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_16"
+      "https://en.wikipedia.org/wiki/IPhone_16",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -721,9 +743,10 @@
     "schermo": "6.7\" OLED",
     "batteria": "4674 mAh",
     "periodo_vendita": "09/2024 - 09/2026",
-    "software": "iOS 18–26",
+    "software": "iOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_16"
+      "https://en.wikipedia.org/wiki/IPhone_16",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -737,9 +760,10 @@
     "schermo": "6.3\" OLED 120Hz",
     "batteria": "3582 mAh",
     "periodo_vendita": "09/2024 - 09/2025",
-    "software": "iOS 18–26",
+    "software": "iOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_16_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_16_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -753,9 +777,10 @@
     "schermo": "6.9\" OLED 120Hz",
     "batteria": "4685 mAh",
     "periodo_vendita": "09/2024 - 09/2025",
-    "software": "iOS 18–26",
+    "software": "iOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_16_Pro"
+      "https://en.wikipedia.org/wiki/IPhone_16_Pro",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -769,9 +794,10 @@
     "schermo": "6.1\" OLED",
     "batteria": "4005 mAh",
     "periodo_vendita": "02/2025 - 03/2026",
-    "software": "iOS 18–26",
+    "software": "iOS 18–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_16e"
+      "https://en.wikipedia.org/wiki/IPhone_16e",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -785,9 +811,10 @@
     "schermo": "6.3\" OLED 120Hz",
     "batteria": "3692 mAh",
     "periodo_vendita": "09/2025 - presente",
-    "software": "iOS 26",
+    "software": "iOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_17"
+      "https://en.wikipedia.org/wiki/IPhone_17",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -801,9 +828,10 @@
     "schermo": "6.5\" OLED 120Hz",
     "batteria": "3149 mAh",
     "periodo_vendita": "09/2025 - presente",
-    "software": "iOS 26",
+    "software": "iOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_Air"
+      "https://en.wikipedia.org/wiki/IPhone_Air",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -817,9 +845,10 @@
     "schermo": "6.3\" OLED 120Hz",
     "batteria": "4252 mAh",
     "periodo_vendita": "09/2025 - 09/2026",
-    "software": "iOS 26",
+    "software": "iOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone"
+      "https://en.wikipedia.org/wiki/IPhone",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -833,9 +862,10 @@
     "schermo": "6.9\" OLED 120Hz",
     "batteria": "5088 mAh",
     "periodo_vendita": "09/2025 - 09/2026",
-    "software": "iOS 26",
+    "software": "iOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone"
+      "https://en.wikipedia.org/wiki/IPhone",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -849,9 +879,10 @@
     "schermo": "6.1\" OLED",
     "batteria": "4005 mAh",
     "periodo_vendita": "03/2026 - presente",
-    "software": "iOS 26",
+    "software": "iOS 26–27",
     "fonti": [
-      "https://en.wikipedia.org/wiki/IPhone_17e"
+      "https://en.wikipedia.org/wiki/IPhone_17e",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -868,7 +899,8 @@
     "software": "iOS 27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_18_Pro",
-      "https://www.macrumors.com/roundup/iphone-18-pro/"
+      "https://www.macrumors.com/roundup/iphone-18-pro/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -885,7 +917,8 @@
     "software": "iOS 27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_18_Pro",
-      "https://www.macrumors.com/roundup/iphone-18-pro/"
+      "https://www.macrumors.com/roundup/iphone-18-pro/",
+      "https://www.apple.com/os/ios/"
     ]
   },
   {
@@ -897,12 +930,14 @@
     "processore": "Apple A20 Pro",
     "ram": "12 GB",
     "schermo": "7.6\" pieghevole + 5.4\" esterno",
-    "batteria": "44 ore video (esterno)",
+    "batteria": "?",
     "periodo_vendita": "10/2026 - presente",
     "software": "iOS 27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_Duo",
-      "https://www.macrumors.com/roundup/iphone-fold/"
+      "https://www.macrumors.com/roundup/iphone-fold/",
+      "https://www.apple.com/os/ios/",
+      "https://www.apple.com/iphone-duo/specs/"
     ]
   }
 ]
