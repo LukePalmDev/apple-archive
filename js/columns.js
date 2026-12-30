@@ -42,7 +42,7 @@ export function columnsFor(rows) {
   if (mac) cols.push(textCol('cpu_core', 'col-left'), textCol('gpu_core'));
   cols.push(textCol('schermo', 'col-left'));
   cols.push(textCol('batteria'));
-  ['dimensione_cassa', 'connettivita'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
+  ['dimensione_cassa', 'connettivita', 'variante_aggiunta'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
   headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
   /* "16 GB" deve venire dopo "8 GB", e "1 TB" dopo "512 GB" */
   if (mac) cols.forEach(c => {
