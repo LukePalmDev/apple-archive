@@ -45,6 +45,7 @@ incluse `prezzo_lancio_usd`, `cambio_usd_eur`, `prezzo_reale_eur`, `archiviazion
 | 12 | `batteria` | Batteria | `4422 mAh` |
 | 13 | `periodo_vendita` | Periodo in cui Apple lo ha venduto | `09/2023 - presente` |
 | 14 | `software` | Versioni OS major supportate (intervallo) | `iOS 17–26` |
+| — | `variante_aggiunta` | Solo in `varianti.csv` (facoltativa): mese in cui la configurazione è arrivata, se dopo il lancio del modello; `n.d.` se c'era al lancio | `09/2016` |
 | — | `fonti` | Array di URL usati per verificare i dati del modello (solo in `modelli.json`) | `["https://..."]` |
 
 ### Note sui formati
@@ -57,6 +58,11 @@ incluse `prezzo_lancio_usd`, `cambio_usd_eur`, `prezzo_reale_eur`, `archiviazion
   [FRED EXUSEU](https://fred.stlouisfed.org/series/EXUSEU) della Federal Reserve,
   e [x-rates](https://www.x-rates.com/average/?from=USD&to=EUR&amount=1) (dal 2016 in poi).
   Righe dello stesso mese devono avere lo stesso cambio: `tools/validate.py` lo segnala.
+- **`variante_aggiunta`**: per le configurazioni introdotte dopo il lancio (es. iPhone 6s 32 GB,
+  09/2016) si registrano i prezzi di listino al momento dell'introduzione; `cambio_usd_eur` resta
+  quello del modello, quindi prezzo teorico e scarto di quelle righe sono solo indicativi.
+  Questi tagli sono esclusi dal prezzo di partenza, dagli intervalli e dall'aumento medio del
+  confronto, e `tools/validate.py` non li confronta per capacità con quelli di lancio.
 - **`periodo_vendita`**: `MM/AAAA - MM/AAAA`, oppure `MM/AAAA - presente` se ancora in vendita.
 - **`software`**: intervallo di versioni *major*, con trattino lungo `–` (es. `iOS 5–9`,
   `iPadOS 13–18`, `watchOS 1–10`). Per i prodotti ancora supportati usare l'ultima major nota.

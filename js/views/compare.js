@@ -17,9 +17,11 @@ function aggregateModel(slug, modello) {
   const rows = rowsForModel(slug, modello);
   if (!rows.length) return null;
   const r0 = rows[0];
-  const realPrices = rows.map(r => num(r.prezzo_reale_eur)).filter(v => v != null);
-  const usdPrices = rows.map(r => num(r.prezzo_lancio_usd)).filter(v => v != null);
-  const aums = rows.map(aumento).filter(v => v != null);
+  /* Prezzi e aumento medio descrivono il lancio: i tagli arrivati dopo restano fuori. */
+  const lancio = rows.filter(r => isNA(r.variante_aggiunta));
+  const realPrices = lancio.map(r => num(r.prezzo_reale_eur)).filter(v => v != null);
+  const usdPrices = lancio.map(r => num(r.prezzo_lancio_usd)).filter(v => v != null);
+  const aums = lancio.map(aumento).filter(v => v != null);
   const range = (arr, fmt) => !arr.length ? '—'
     : (Math.min(...arr) === Math.max(...arr) ? fmt(arr[0]) : fmt(Math.min(...arr)) + ' – ' + fmt(Math.max(...arr)));
   /* Più configurazioni dello stesso modello: elenca i valori distinti,

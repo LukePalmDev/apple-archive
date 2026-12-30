@@ -4,7 +4,7 @@
    valore precalcolato, così i grafici seguono sempre i dati.
    ============================================================ */
 
-import { esc, num } from './utils.js';
+import { esc, num, isNA } from './utils.js';
 import { uniqueModels } from './data.js';
 import { parseMese, anniVendita, anniSupporto } from './derived.js';
 
@@ -132,7 +132,9 @@ export function priceMatrix(rows, cur) {
 export function statGrafici(rows) {
   const models = uniqueModels(rows).map(u => {
     const mm = parseMese(u.r0.data_commercializzazione);
-    const prices = u.rows.map(r => num(r.prezzo_lancio_usd)).filter(v => v != null);
+    /* il prezzo di partenza è quello del lancio, non di un taglio arrivato dopo */
+    const prices = u.rows.filter(r => isNA(r.variante_aggiunta))
+      .map(r => num(r.prezzo_lancio_usd)).filter(v => v != null);
     return {
       modello: u.modello,
       year: mm ? mm.y : null,

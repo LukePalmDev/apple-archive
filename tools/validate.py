@@ -139,6 +139,13 @@ for slug in slug_dirs:
         except (ValueError, TypeError, ZeroDivisionError, KeyError):
             pass
 
+        va = r.get('variante_aggiunta', '') or ''
+        if va not in IGNOTO and va != '':
+            if not MESE.match(va):
+                err(nome + 'varianti.csv:' + str(r['_riga']), r, f"variante_aggiunta '{va}' non è nel formato MM/AAAA")
+            elif u and mese(va) and mese(va) < u:
+                err(nome + 'varianti.csv:' + str(r['_riga']), r, f"variante_aggiunta {va} precede l'uscita ({r.get('data_commercializzazione')})")
+
         k = (r['modello'], r.get('archiviazione', ''), r.get('connettivita', ''),
              r.get('dimensione_cassa', ''), r.get('custodia', ''))
         visti[k] += 1
@@ -147,14 +154,16 @@ for slug in slug_dirs:
         if n > 1:
             errori.append(f"{nome}varianti.csv  variante duplicata {n} volte: {k}")
 
-    # prezzi crescenti col taglio, a parità di connettività/cassa
+    # prezzi crescenti col taglio, a parità di connettività/cassa e di momento di introduzione:
+    # un taglio arrivato dopo il lancio può costare meno di quello che ha sostituito
     per_modello = defaultdict(list)
     for r in righe:
         per_modello[r['modello']].append(r)
     for m, coppie in per_modello.items():
         gruppi = defaultdict(list)
         for r in coppie:
-            gruppi[(r.get('connettivita', ''), r.get('dimensione_cassa', ''))].append(r)
+            gruppi[(r.get('connettivita', ''), r.get('dimensione_cassa', ''),
+                    r.get('variante_aggiunta', ''))].append(r)
         for _, g in gruppi.items():
             pts = [(capacita(r['archiviazione']), float(r['prezzo_lancio_usd']), r)
                    for r in g

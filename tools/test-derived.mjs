@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { anniSupporto, lastOsYear, softwareRanges } from '../js/derived.js';
-import { statSoftware } from '../js/aggregate.js';
+import { statSoftware, statGrafici } from '../js/aggregate.js';
 
 test('supporto inclusivo, indipendente dalla data di commercializzazione', () => {
   assert.equal(anniSupporto({ software: 'iOS 4–7' }), 4);
@@ -82,4 +82,13 @@ test('le statistiche usano il conteggio inclusivo una sola volta per modello', (
   assert.match(bars[0].valHtml, /^4 anni /);
   assert.match(bars[1].valHtml, /^1 anno /);
   assert.equal(bars[1].frac, 0.25);
+});
+
+test('il prezzo di partenza ignora i tagli aggiunti dopo il lancio', () => {
+  const row = { modello: '6s', data_commercializzazione: '09/2015' };
+  const { prime } = statGrafici([
+    { ...row, prezzo_lancio_usd: '649', variante_aggiunta: 'n.d.' },
+    { ...row, prezzo_lancio_usd: '549', variante_aggiunta: '09/2016' }
+  ]);
+  assert.deepEqual(prime[0].points, [{ x: 2015, y: 649 }]);
 });
