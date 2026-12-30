@@ -123,7 +123,9 @@
       "https://en.wikipedia.org/wiki/IPhone_5C",
       "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-5c-a1532-gsm-north-america-specs.html",
       "https://puntocellulare.it/notizie/39774/iPhone-5c-8GB-in-vendita-anche-in-Italia.html",
-      "https://www.macitynet.it/iphone-5c-8gb-disponibile-in-italia/"
+      "https://www.macitynet.it/iphone-5c-8gb-disponibile-in-italia/",
+      "https://www.apple.com/newsroom/2014/09/09Apple-Announces-iPhone-6-iPhone-6-Plus-The-Biggest-Advancements-in-iPhone-History/",
+      "https://everymac.com/systems/apple/iphone/specs/apple-iphone-5c-a1532-gsm-north-america-specs.html"
     ]
   },
   {
@@ -950,14 +952,15 @@
     "processore": "Apple A20 Pro",
     "ram": "12 GB",
     "schermo": "7.6\" pieghevole + 5.4\" esterno",
-    "batteria": "?",
+    "batteria": "4883 mAh",
     "periodo_vendita": "10/2026 - presente",
     "software": "iOS 27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPhone_Duo",
       "https://www.macrumors.com/roundup/iphone-fold/",
       "https://www.apple.com/os/ios/",
-      "https://www.apple.com/iphone-duo/specs/"
+      "https://www.apple.com/iphone-duo/specs/",
+      "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2774825_EN.pdf"
     ]
   }
 ]
