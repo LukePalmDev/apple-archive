@@ -329,12 +329,13 @@
     "processore": "Apple A17 Pro",
     "schermo": "8.3\" Liquid Retina LCD",
     "batteria": "10 ore",
-    "periodo_vendita": "10/2024 - presente",
+    "periodo_vendita": "10/2024 - 10/2026",
     "software": "iPadOS 18–27",
     "fonti": [
       "https://en.wikipedia.org/wiki/IPad_Mini",
       "https://support.apple.com/en-us/100100",
-      "https://web.archive.org/web/20241111004759/https://www.apple.com/it/shop/buy-ipad/ipad-mini"
+      "https://web.archive.org/web/20241111004759/https://www.apple.com/it/shop/buy-ipad/ipad-mini",
+      "https://en.wikipedia.org/wiki/IPad_Mini_(A17_Pro)"
     ]
   },
   {
@@ -769,6 +770,26 @@
     "fonti": [
       "https://en.wikipedia.org/wiki/IPad_Pro",
       "https://support.apple.com/en-us/100100"
+    ]
+  },
+  {
+    "modello": "iPad mini (A20 Pro)",
+    "oggetto": "iPad",
+    "data_presentazione": "10/2026",
+    "data_commercializzazione": "11/2026",
+    "cambio_usd_eur": "0.89",
+    "processore": "Apple A20 Pro",
+    "schermo": "8.5\" Super Retina XDR OLED",
+    "batteria": "10 ore",
+    "periodo_vendita": "11/2026 - presente",
+    "software": "iPadOS 27",
+    "fonti": [
+      "https://www.apple.com/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+      "https://www.apple.com/it/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+      "https://www.apple.com/ipad-mini/specs/",
+      "https://www.apple.com/shop/buy-ipad/ipad-mini",
+      "https://www.apple.com/it/shop/buy-ipad/ipad-mini",
+      "https://www.macrumors.com/2026/10/29/new-apple-tv-4k-ipad-mini-ram-amounts/"
     ]
   }
 ]

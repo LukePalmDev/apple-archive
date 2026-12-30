@@ -71,7 +71,14 @@
     "peso_auricolare_g": "4.28",
     "bluetooth": "5.0",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://www.apple.com/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
+      "https://www.apple.com/it/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
+      "https://support.apple.com/en-us/111863",
+      "https://www.apple.com/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+      "https://www.apple.com/it/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+      "https://en.wikipedia.org/wiki/AirPods"
+    ]
   },
   {
     "modello": "AirPods 4",
@@ -83,7 +90,7 @@
     "ram": "n.d.",
     "archiviazione": "n.d.",
     "schermo": "n.d.",
-    "periodo_vendita": "09/2024 - presente",
+    "periodo_vendita": "09/2024 - 09/2026",
     "software": "n.d.",
     "tipo": "semi-in-ear",
     "anc": "no",
@@ -94,7 +101,12 @@
     "peso_auricolare_g": "4.3",
     "bluetooth": "5.3",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://en.wikipedia.org/wiki/AirPods",
+      "https://support.apple.com/en-us/121203",
+      "https://www.apple.com/newsroom/2024/09/apple-introduces-airpods-4-and-a-hearing-health-experience-with-airpods-pro-2/",
+      "https://www.smartworld.it/news/apple-airpods-4-caratteristiche-prezzo.html"
+    ]
   },
   {
     "modello": "AirPods 4 (ANC)",
@@ -106,7 +118,7 @@
     "ram": "n.d.",
     "archiviazione": "n.d.",
     "schermo": "n.d.",
-    "periodo_vendita": "09/2024 - presente",
+    "periodo_vendita": "09/2024 - 09/2026",
     "software": "n.d.",
     "tipo": "semi-in-ear",
     "anc": "si",
@@ -117,7 +129,12 @@
     "peso_auricolare_g": "4.3",
     "bluetooth": "5.3",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://en.wikipedia.org/wiki/AirPods",
+      "https://support.apple.com/en-us/121204",
+      "https://www.apple.com/newsroom/2024/09/apple-introduces-airpods-4-and-a-hearing-health-experience-with-airpods-pro-2/",
+      "https://www.smartworld.it/news/apple-airpods-4-caratteristiche-prezzo.html"
+    ]
   },
   {
     "modello": "AirPods Pro (1ª gen)",
@@ -140,7 +157,14 @@
     "peso_auricolare_g": "5.4",
     "bluetooth": "5.0",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://www.apple.com/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+      "https://www.apple.com/it/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+      "https://support.apple.com/en-us/111861",
+      "https://www.apple.com/newsroom/2019/10/apple-reveals-new-airpods-pro-available-october-30/",
+      "https://www.apple.com/it/newsroom/2019/10/apple-reveals-new-airpods-pro-available-october-30/",
+      "https://en.wikipedia.org/wiki/AirPods_Pro"
+    ]
   },
   {
     "modello": "AirPods Pro 2",
@@ -239,7 +263,12 @@
     "peso_auricolare_g": "384.8",
     "bluetooth": "5.0",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-us/111858",
+      "https://www.apple.com/newsroom/2020/12/apple-introduces-airpods-max-the-magic-of-airpods-in-a-stunning-over-ear-design/",
+      "https://www.apple.com/it/newsroom/2020/12/apple-introduces-airpods-max-the-magic-of-airpods-in-a-stunning-over-ear-design/",
+      "https://en.wikipedia.org/wiki/AirPods_Max"
+    ]
   },
   {
     "modello": "AirPods Max (USB-C)",
@@ -251,7 +280,7 @@
     "ram": "n.d.",
     "archiviazione": "n.d.",
     "schermo": "n.d.",
-    "periodo_vendita": "09/2024 - presente",
+    "periodo_vendita": "09/2024 - 03/2026",
     "software": "n.d.",
     "tipo": "over-ear",
     "anc": "si",
@@ -259,10 +288,15 @@
     "audio_spaziale": "si",
     "ricarica_rapida": "5 min → 1.5 ore",
     "certificazione_ip": "n.d.",
-    "peso_auricolare_g": "384.8",
+    "peso_auricolare_g": "386.2",
     "bluetooth": "5.0",
     "funzioni_salute": "n.d.",
-    "fonti": []
+    "fonti": [
+      "https://en.wikipedia.org/wiki/AirPods_Max",
+      "https://support.apple.com/en-us/121205",
+      "https://www.apple.com/newsroom/2024/09/apple-introduces-airpods-4-and-a-hearing-health-experience-with-airpods-pro-2/",
+      "https://www.smartworld.it/news/apple-airpods-4-caratteristiche-prezzo.html"
+    ]
   },
   {
     "modello": "AirPods 5",
@@ -288,6 +322,34 @@
     "fonti": [
       "https://www.apple.com/it/airpods-5/specs/",
       "https://www.apple.com/newsroom/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/"
+    ]
+  },
+  {
+    "modello": "AirPods Max 2",
+    "oggetto": "Cuffie",
+    "data_presentazione": "03/2026",
+    "data_commercializzazione": "04/2026",
+    "cambio_usd_eur": "0.86",
+    "processore": "Apple H2 (x2)",
+    "ram": "n.d.",
+    "archiviazione": "n.d.",
+    "schermo": "n.d.",
+    "periodo_vendita": "04/2026 - presente",
+    "software": "n.d.",
+    "tipo": "over-ear",
+    "anc": "si",
+    "trasparenza": "si",
+    "audio_spaziale": "si",
+    "ricarica_rapida": "5 min → 1.5 ore",
+    "certificazione_ip": "n.d.",
+    "peso_auricolare_g": "386.2",
+    "bluetooth": "5.3",
+    "funzioni_salute": "n.d.",
+    "fonti": [
+      "https://www.apple.com/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/",
+      "https://www.apple.com/it/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/",
+      "https://www.apple.com/airpods-max/specs/",
+      "https://en.wikipedia.org/wiki/AirPods_Max"
     ]
   }
 ]

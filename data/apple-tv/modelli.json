@@ -62,7 +62,13 @@
     "bluetooth": "4.0",
     "telecomando": "Apple Remote (alluminio)",
     "dimensioni_mm": "23x98x98",
-    "fonti": []
+    "fonti": [
+      "https://support.apple.com/en-us/112429",
+      "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-3rd-generation-early-2012-specs.html",
+      "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-3rd-generation-early-2013-specs.html",
+      "https://en.wikipedia.org/wiki/Apple_TV_(3rd_generation)",
+      "https://en.wikipedia.org/wiki/TvOS"
+    ]
   },
   {
     "modello": "Apple TV HD",
@@ -146,7 +152,33 @@
     "telecomando": "Siri Remote (3ª gen)",
     "dimensioni_mm": "31x93x93",
     "fonti": [
-      "https://support.apple.com/en-us/100100"
+      "https://support.apple.com/en-us/100100",
+      "https://en.wikipedia.org/wiki/Apple_TV_4K"
+    ]
+  },
+  {
+    "modello": "Apple TV 4K (4ª gen)",
+    "oggetto": "Apple TV",
+    "data_presentazione": "10/2026",
+    "cambio_usd_eur": "0.89",
+    "processore": "Apple A19",
+    "ram": "8 GB",
+    "schermo": "n.d.",
+    "batteria": "n.d.",
+    "risoluzione_max": "4K 2160p",
+    "hdr": "HDR10; HDR10+; Dolby Vision",
+    "audio": "Dolby Atmos",
+    "hdmi": "HDMI 2.1 (eARC)",
+    "wifi": "Wi-Fi 7",
+    "bluetooth": "6.0",
+    "telecomando": "Siri Remote (4ª gen)",
+    "dimensioni_mm": "31x93x93",
+    "fonti": [
+      "https://www.apple.com/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k/",
+      "https://www.apple.com/it/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k/",
+      "https://www.apple.com/apple-tv-4k/specs/",
+      "https://www.macrumors.com/2026/10/29/new-apple-tv-4k-ipad-mini-ram-amounts/",
+      "https://en.wikipedia.org/wiki/Siri_Remote"
     ]
   }
 ]
