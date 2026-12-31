@@ -53,11 +53,11 @@ Stati: Da fare · In corso · Implementato, da verificare · Verificato · Blocc
 
 ## 4. Copertura, fonti e prezzi (branch `dati/copertura-e-fonti`)
 
-- **Aggiornato:** 30/12/2026. Parte da `f052ed8` e include `origin/main` fino a `0c41fbe` (tabelle e categoria Mac).
+- **Aggiornato:** 31/12/2026. Include `origin/main` fino a `bfccc1c` (copertura e fonti già pubblicate).
 - **Obiettivo:** completare iPhone, iPad, Apple Watch, Apple TV e cuffie con i prodotti usciti fino al 30/12/2026, le fonti mancanti e le specifiche documentabili. `data/mac/` non è stato toccato. Pubblicazione su `main` autorizzata dal proprietario a controlli superati, con push normale.
 - **Stato:** fatto. Aggiunti iPad mini (A20 Pro), Apple TV 4K (4ª gen), AirPods Max 2 e i tagli mancanti; rimosso un 17 Pro da 2 TB mai esistito; corretti i prezzi di lancio degli iPad; fonti per tutti i modelli; batteria di iPhone Duo. Dettaglio e fonti in `data/COPERTURA-AUDIT.md`.
 - **Decisioni:** colonna facoltativa `variante_aggiunta` per i tagli arrivati dopo il lancio, esclusi da fasce di prezzo del confronto, aumento medio e prezzo di partenza nei grafici; il cambio resta quello del modello.
-- **Da decidere:** verificare i prezzi italiani di alcuni iPhone che differiscono da EveryMac (tabella in `data/COPERTURA-AUDIT.md`), non modificati.
+- **Prezzi italiani degli iPhone (31/12/2026):** richiesta del proprietario. Verificati tutti i 55 modelli sulle copie dell'Apple Store italiano in Internet Archive: 139 prezzi confermati, 33 corretti, nessuno non confermato. Tabelle e fonti in `data/COPERTURA-AUDIT.md`. Criterio: prezzo senza operatore al lancio; i ritocchi successivi non contano. Non riverificati i prezzi in dollari.
 - **Avviso noto del validatore:** iPhone 5c 8 GB, scarto Italia/teorico +41% (motivo in `data/COPERTURA-AUDIT.md`).
-- **Ultima verifica (sul risultato unito):** `validate.py` senza errori (1 avviso, quello sopra); `test-derived.mjs` 8/8 (Node 26); browser a 390 e 1280 px: 6 categorie, 184 schede, statistiche, ricerca e confronto senza errori in console né scorrimento orizzontale di pagina; tabelle di categoria e confronto ricontrollati a 320, 390, 768 e 1280 px. Non provati: Safari e dispositivi reali.
+- **Ultima verifica:** sul risultato unito con la verifica dei prezzi Mac (`0ba220b`): `validate.py` senza errori (1 avviso, quello sopra); `test-derived.mjs` 8/8 (Node 26); browser a 390 e 1280 px: tabelle delle 6 categorie, schede di tutti gli iPhone e Mac, statistiche, ricerca e confronto senza errori in console né scorrimento orizzontale di pagina; i 33 valori corretti compaiono nelle schede. Non provati: Safari e dispositivi reali.
 - **Prossima azione:** dopo il push controllare le Actions e https://apple.byluke.org; se sono a posto, nessuna.
