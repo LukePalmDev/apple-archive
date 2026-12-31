@@ -133,33 +133,94 @@ Totale: 163 valori.
 
 ## Limiti
 
-- I prezzi di iPhone, Apple Watch, Apple TV e cuffie già presenti non sono stati riverificati, salvo dove indicato.
+- I prezzi di Apple Watch, Apple TV e cuffie già presenti, e i prezzi in dollari degli iPhone, non sono stati riverificati, salvo dove indicato. I prezzi italiani degli iPhone sono verificati (sezione in fondo).
 - Apple Watch registra la sola cassa in alluminio, per convenzione preesistente.
 - Il cambio di 16 modelli differisce di 0,01 dalla media mensile BCE arrotondata; non è stato modificato.
 - La validazione segnala un avviso su iPhone 5c 8 GB (scarto Italia/teorico +41%): il prezzo USA (450 $) è quello dal 09/2014, il prezzo italiano (579 €) quello di 04/2014 e il cambio è quello del modello (09/2013). Non sono stati ritoccati per far sparire l'avviso.
 
-## Da verificare: prezzi italiani di alcuni iPhone
+## Prezzi italiani degli iPhone
 
-Il [listino storico EveryMac](https://everymac.com/devices/global-prices/all-msrp-iphone-prices-in-italy.html) differisce dal catalogo per i modelli sotto. È una sola fonte secondaria, con refusi accertati su altre righe, e questi valori **non sono stati modificati**.
+Verificati tutti i prezzi italiani di lancio del catalogo, non solo quelli che differivano da EveryMac: **139 confermati, 33 corretti, nessuno non confermato**. I tre tagli del 2G restano `n.d.` (non fu venduto in Italia).
 
-| Modello | Catalogo (€) | EveryMac (€) |
+Criterio: prezzo senza operatore, al lancio del modello o del taglio. Le fonti sono le copie dell'Apple Store italiano in Internet Archive vicine al lancio; fanno eccezione il 3G, che Apple non vendeva ancora in Italia (prezzo ricaricabile senza abbonamento del [comunicato TIM](https://www.gruppotim.it/en/press-archive/corporate/2008/06_24-bu.html), uguale a quello [annunciato da Vodafone](https://www.hwupgrade.it/news/telefonia/vodafone-i-primi-prezzi-ufficiali-per-iphone-3g_25591.html)), e il 4 da 16 e 32 GB con il 3GS da 8 GB ([comunicato Apple del 26 luglio 2010](https://www.apple.com/it/newsroom/2010/07/26iPhone-4-Arrives-in-17-More-Countries-This-Friday/)).
+
+- **3GS 16 e 32 GB:** il catalogo riportava 619 e 719 €, i prezzi presso gli operatori; l'Apple Store vendeva il telefono senza operatore a 599 e 699 € dal giorno del lancio (confermato anche da [Macitynet](https://www.macitynet.it/iphone_in_vendita_su_apple_store/)).
+- **Ritocchi successivi, non usati:** per esempio 3GS 8 GB a 399 € (2011), 6s 128 GB a 799 € (2016), iPhone 8 64 GB a 559 € (2019); nell'agosto 2014 la pagina del 5c mostra 581,56 / 632,78 / 733,76 €.
+
+### Corretti
+
+| Modello | Prima → dopo (€) | Fonte |
 | --- | --- | --- |
-| 3G | 499 / 569 | 199 / 269 (con operatore) |
-| 4S | 659 / 759 / 859 | 659 / 779 / 899 |
-| 5c | 629 / 739 | 579 (8 GB) / 629 / 729 |
-| 6s | 739 / 849 / 959 | 779 / 889 / 999 |
-| 6s Plus | 849 / 959 / 1069 | 889 / 999 / 1109 |
-| SE (1ª gen) | 509 / 619 | 509 / 609 |
-| 7 | 789 / 899 / 1009 | 799 / 909 / 1019 |
-| 8 Plus | 949 / 1129 | 949 / 1119 |
-| SE (3ª gen) | 529 / 579 / 709 | 529 / 579 / 699 |
-| 14 Pro Max | 1479 / 1609 / 1869 / 2129 | 1489 / 1619 / 1879 / 2139 |
-| 15 | 979 / 1109 / 1369 | 979 / 1109 / 1359 |
-| 15 Plus | 1129 / 1259 / 1519 | 1129 / 1259 / 1509 |
-| 15 Pro | 1239 / 1359 / 1609 / 1859 | 1239 / 1369 / 1619 / 1869 |
-| 16 | 979 / 1109 / 1369 | 979 / 1109 / 1359 |
-| 16 Plus | 1129 / 1259 / 1519 | 1129 / 1259 / 1509 |
-| 16e | 729 / 859 / 1079 | 729 / 859 / 1109 |
-| 17 Pro Max | 1469 / 1719 / 1969 / 2459 | 1489 / 1739 / 1989 / 2489 |
+| 3GS | 16 GB: 619 → 599; 32 GB: 719 → 699 | [Apple Store archiviato](https://web.archive.org/web/20090625075020/http://store.apple.com:80/it/browse/home/shop_iphone/family/iphone) |
+| 4S | 32 GB: 759 → 779; 64 GB: 859 → 899 | [Apple Store archiviato](https://web.archive.org/web/20111023204407/http://store.apple.com:80/it/browse/home/shop_iphone/family/iphone/iphone4s) |
+| 5c | 32 GB: 739 → 729 | [Apple Store archiviato](https://web.archive.org/web/20140419223147/http://store.apple.com:80/it/buy-iphone/iphone5c/8gb-rosa-senza-scheda) |
+| 6s | 16 GB: 739 → 779; 64 GB: 849 → 889; 128 GB: 959 → 999 | [Apple Store archiviato](https://web.archive.org/web/20151013033944/http://www.apple.com:80/it/shop/buy-iphone/iphone6s) |
+| 6s Plus | 16 GB: 849 → 889; 64 GB: 959 → 999; 128 GB: 1069 → 1109 | [Apple Store archiviato](https://web.archive.org/web/20151013033944/http://www.apple.com:80/it/shop/buy-iphone/iphone6s) |
+| SE (1ª gen) | 64 GB: 619 → 609 | [Apple Store archiviato](https://web.archive.org/web/20160330192644/http://www.apple.com:80/it/shop/buy-iphone/iphone-se) |
+| 7 | 32 GB: 789 → 799; 128 GB: 899 → 909; 256 GB: 1009 → 1019 | [Apple Store archiviato](https://web.archive.org/web/20160910162738/http://www.apple.com:80/it/shop/buy-iphone/iphone-7) |
+| 8 Plus | 256 GB: 1129 → 1119 | [Apple Store archiviato](https://web.archive.org/web/20170913191832/https://www.apple.com/it/shop/buy-iphone/iphone-8) |
+| SE (3ª gen) | 256 GB: 709 → 699 | [Apple Store archiviato](https://web.archive.org/web/20220311175312/https://www.apple.com/it/shop/buy-iphone/iphone-se) |
+| 14 Pro Max | 128 GB: 1479 → 1489; 256 GB: 1609 → 1619; 512 GB: 1869 → 1879; 1 TB: 2129 → 2139 | [Apple Store archiviato](https://web.archive.org/web/20220916021959/https://www.apple.com/it/shop/buy-iphone/iphone-14-pro) |
+| 15 | 512 GB: 1369 → 1359 | [Apple Store archiviato](https://web.archive.org/web/20230915160012/https://www.apple.com/it/shop/buy-iphone/iphone-15) |
+| 15 Plus | 512 GB: 1519 → 1509 | [Apple Store archiviato](https://web.archive.org/web/20230915160012/https://www.apple.com/it/shop/buy-iphone/iphone-15) |
+| 15 Pro | 256 GB: 1359 → 1369; 512 GB: 1609 → 1619; 1 TB: 1859 → 1869 | [Apple Store archiviato](https://web.archive.org/web/20230915160011/https://www.apple.com/it/shop/buy-iphone/iphone-15-pro) |
+| 16 | 512 GB: 1369 → 1359 | [Apple Store archiviato](https://web.archive.org/web/20240918082616/https://www.apple.com/it/shop/buy-iphone/iphone-16) |
+| 16 Plus | 512 GB: 1519 → 1509 | [Apple Store archiviato](https://web.archive.org/web/20240918082616/https://www.apple.com/it/shop/buy-iphone/iphone-16) |
+| 16e | 512 GB: 1079 → 1109 | [Apple Store archiviato](https://web.archive.org/web/20250302071145/https://www.apple.com/it/shop/buy-iphone/iphone-16e) |
+| 17 Pro Max | 256 GB: 1469 → 1489; 512 GB: 1719 → 1739; 1 TB: 1969 → 1989; 2 TB: 2459 → 2489 | [Apple Store archiviato](https://web.archive.org/web/20250914001058/https://www.apple.com/it/shop/buy-iphone/iphone-17-pro) |
 
-Il 3GS non è stato confrontato.
+### Confermati
+
+| Modello | Tagli confermati (€) | Fonte |
+| --- | --- | --- |
+| 3G | 8 GB: 499; 16 GB: 569 | [TIM](https://www.gruppotim.it/en/press-archive/corporate/2008/06_24-bu.html) |
+| 3GS | 8 GB: 539 | [Apple Newsroom](https://www.apple.com/it/newsroom/2010/07/26iPhone-4-Arrives-in-17-More-Countries-This-Friday/) |
+| 4 | 8 GB: 549; 16 GB: 659; 32 GB: 779 | [Apple Store archiviato](https://web.archive.org/web/20111018182158/http://store.apple.com:80/it/browse/home/shop_iphone/family/iphone), [Apple Newsroom](https://www.apple.com/it/newsroom/2010/07/26iPhone-4-Arrives-in-17-More-Countries-This-Friday/) |
+| 4S | 8 GB: 429; 16 GB: 659 | [Apple Store archiviato](https://web.archive.org/web/20130914212121/http://store.apple.com:80/it/buy-iphone/iphone4s?), [Apple Store archiviato](https://web.archive.org/web/20111023204407/http://store.apple.com:80/it/browse/home/shop_iphone/family/iphone/iphone4s) |
+| 5 | 16 GB: 729; 32 GB: 839; 64 GB: 949 | [Apple Store archiviato](https://web.archive.org/web/20121025192447/http://store.apple.com:80/it/browse/home/shop_iphone/family/iphone5) |
+| 5c | 8 GB: 579; 16 GB: 629 | [Apple Store archiviato](https://web.archive.org/web/20140419223147/http://store.apple.com:80/it/buy-iphone/iphone5c/8gb-rosa-senza-scheda) |
+| 5s | 16 GB: 729; 32 GB: 839; 64 GB: 949 | [Apple Store archiviato](https://web.archive.org/web/20131024043931/http://store.apple.com:80/it/buy-iphone/iphone5s) |
+| 6 | 16 GB: 729; 64 GB: 839; 128 GB: 949 | [Apple Store archiviato](https://web.archive.org/web/20140914045247/http://store.apple.com:80/it/buy-iphone/iphone6) |
+| 6 Plus | 16 GB: 839; 64 GB: 949; 128 GB: 1059 | [Apple Store archiviato](https://web.archive.org/web/20140914045247/http://store.apple.com:80/it/buy-iphone/iphone6) |
+| 6s | 32 GB: 689 | [Apple Store archiviato](https://web.archive.org/web/20160914140200/http://www.apple.com/it/shop/buy-iphone/iphone6s) |
+| 6s Plus | 32 GB: 799 | [Apple Store archiviato](https://web.archive.org/web/20160914140200/http://www.apple.com/it/shop/buy-iphone/iphone6s) |
+| SE (1ª gen) | 16 GB: 509; 32 GB: 509; 128 GB: 619 | [Apple Store archiviato](https://web.archive.org/web/20160330192644/http://www.apple.com:80/it/shop/buy-iphone/iphone-se), [Apple Store archiviato](https://web.archive.org/web/20170414083320/https://www.apple.com/it/shop/buy-iphone/iphone-se) |
+| 7 Plus | 32 GB: 939; 128 GB: 1049; 256 GB: 1159 | [Apple Store archiviato](https://web.archive.org/web/20160910162738/http://www.apple.com:80/it/shop/buy-iphone/iphone-7) |
+| 8 | 64 GB: 839; 128 GB: 609; 256 GB: 1009 | [Apple Store archiviato](https://web.archive.org/web/20170913191832/https://www.apple.com/it/shop/buy-iphone/iphone-8), [Apple Store archiviato](https://web.archive.org/web/20191014104105/https://www.apple.com/it/shop/buy-iphone/iphone-8) |
+| 8 Plus | 64 GB: 949; 128 GB: 729 | [Apple Store archiviato](https://web.archive.org/web/20170913191832/https://www.apple.com/it/shop/buy-iphone/iphone-8), [Apple Store archiviato](https://web.archive.org/web/20191014104105/https://www.apple.com/it/shop/buy-iphone/iphone-8) |
+| X | 64 GB: 1189; 256 GB: 1359 | [Apple Store archiviato](https://web.archive.org/web/20171102010419/https://www.apple.com/it/shop/buy-iphone/iphone-x) |
+| XS | 64 GB: 1189; 256 GB: 1359; 512 GB: 1589 | [Apple Store archiviato](https://web.archive.org/web/20180914194535/https://www.apple.com/it/shop/buy-iphone/iphone-xs) |
+| XS Max | 64 GB: 1289; 256 GB: 1459; 512 GB: 1689 | [Apple Store archiviato](https://web.archive.org/web/20180914194535/https://www.apple.com/it/shop/buy-iphone/iphone-xs) |
+| XR | 64 GB: 889; 128 GB: 949; 256 GB: 1059 | [Apple Store archiviato](https://web.archive.org/web/20181019083322/https://www.apple.com/it/shop/buy-iphone/iphone-xr) |
+| 11 | 64 GB: 839; 128 GB: 889; 256 GB: 1009 | [Apple Store archiviato](https://web.archive.org/web/20190916104327/https://www.apple.com/it/shop/buy-iphone/iphone-11) |
+| 11 Pro | 64 GB: 1189; 256 GB: 1359; 512 GB: 1589 | [Apple Store archiviato](https://web.archive.org/web/20190911045355/https://www.apple.com/it/shop/buy-iphone/iphone-11-pro) |
+| 11 Pro Max | 64 GB: 1289; 256 GB: 1459; 512 GB: 1689 | [Apple Store archiviato](https://web.archive.org/web/20190911045355/https://www.apple.com/it/shop/buy-iphone/iphone-11-pro) |
+| SE (2ª gen) | 64 GB: 499; 128 GB: 549; 256 GB: 669 | [Apple Store archiviato](https://web.archive.org/web/20200423010541/https://www.apple.com/it/shop/buy-iphone/iphone-se) |
+| 12 mini | 64 GB: 839; 128 GB: 889; 256 GB: 1009 | [Apple Store archiviato](https://web.archive.org/web/20201016214018/https://www.apple.com/it/shop/buy-iphone/iphone-12) |
+| 12 | 64 GB: 939; 128 GB: 989; 256 GB: 1109 | [Apple Store archiviato](https://web.archive.org/web/20201016214018/https://www.apple.com/it/shop/buy-iphone/iphone-12) |
+| 12 Pro | 128 GB: 1189; 256 GB: 1309; 512 GB: 1539 | [Apple Store archiviato](https://web.archive.org/web/20201016210838/https://www.apple.com/it/shop/buy-iphone/iphone-12-pro) |
+| 12 Pro Max | 128 GB: 1289; 256 GB: 1409; 512 GB: 1639 | [Apple Store archiviato](https://web.archive.org/web/20201016210838/https://www.apple.com/it/shop/buy-iphone/iphone-12-pro) |
+| 13 mini | 128 GB: 839; 256 GB: 959; 512 GB: 1189 | [Apple Store archiviato](https://web.archive.org/web/20210914190527/https://www.apple.com/it/shop/buy-iphone/iphone-13) |
+| 13 | 128 GB: 939; 256 GB: 1059; 512 GB: 1289 | [Apple Store archiviato](https://web.archive.org/web/20210914190527/https://www.apple.com/it/shop/buy-iphone/iphone-13) |
+| 13 Pro | 128 GB: 1189; 256 GB: 1309; 512 GB: 1539; 1 TB: 1769 | [Apple Store archiviato](https://web.archive.org/web/20210914204551/https://www.apple.com/it/shop/buy-iphone/iphone-13-pro) |
+| 13 Pro Max | 128 GB: 1289; 256 GB: 1409; 512 GB: 1639; 1 TB: 1869 | [Apple Store archiviato](https://web.archive.org/web/20210914204551/https://www.apple.com/it/shop/buy-iphone/iphone-13-pro) |
+| SE (3ª gen) | 64 GB: 529; 128 GB: 579 | [Apple Store archiviato](https://web.archive.org/web/20220311175312/https://www.apple.com/it/shop/buy-iphone/iphone-se) |
+| 14 | 128 GB: 1029; 256 GB: 1159; 512 GB: 1419 | [Apple Store archiviato](https://web.archive.org/web/20220916022006/https://www.apple.com/it/shop/buy-iphone/iphone-14) |
+| 14 Plus | 128 GB: 1179; 256 GB: 1309; 512 GB: 1569 | [Apple Store archiviato](https://web.archive.org/web/20220916022006/https://www.apple.com/it/shop/buy-iphone/iphone-14) |
+| 14 Pro | 128 GB: 1339; 256 GB: 1469; 512 GB: 1729; 1 TB: 1989 | [Apple Store archiviato](https://web.archive.org/web/20220916021959/https://www.apple.com/it/shop/buy-iphone/iphone-14-pro) |
+| 15 | 128 GB: 979; 256 GB: 1109 | [Apple Store archiviato](https://web.archive.org/web/20230915160012/https://www.apple.com/it/shop/buy-iphone/iphone-15) |
+| 15 Plus | 128 GB: 1129; 256 GB: 1259 | [Apple Store archiviato](https://web.archive.org/web/20230915160012/https://www.apple.com/it/shop/buy-iphone/iphone-15) |
+| 15 Pro | 128 GB: 1239 | [Apple Store archiviato](https://web.archive.org/web/20230915160011/https://www.apple.com/it/shop/buy-iphone/iphone-15-pro) |
+| 15 Pro Max | 256 GB: 1489; 512 GB: 1739; 1 TB: 1989 | [Apple Store archiviato](https://web.archive.org/web/20230915160011/https://www.apple.com/it/shop/buy-iphone/iphone-15-pro) |
+| 16 | 128 GB: 979; 256 GB: 1109 | [Apple Store archiviato](https://web.archive.org/web/20240918082616/https://www.apple.com/it/shop/buy-iphone/iphone-16) |
+| 16 Plus | 128 GB: 1129; 256 GB: 1259 | [Apple Store archiviato](https://web.archive.org/web/20240918082616/https://www.apple.com/it/shop/buy-iphone/iphone-16) |
+| 16 Pro | 128 GB: 1239; 256 GB: 1369; 512 GB: 1619; 1 TB: 1869 | [Apple Store archiviato](https://web.archive.org/web/20240913162356/https://www.apple.com/it/shop/buy-iphone/iphone-16-pro) |
+| 16 Pro Max | 256 GB: 1489; 512 GB: 1739; 1 TB: 1989 | [Apple Store archiviato](https://web.archive.org/web/20240913162356/https://www.apple.com/it/shop/buy-iphone/iphone-16-pro) |
+| 16e | 128 GB: 729; 256 GB: 859 | [Apple Store archiviato](https://web.archive.org/web/20250302071145/https://www.apple.com/it/shop/buy-iphone/iphone-16e) |
+| 17 | 256 GB: 979; 512 GB: 1229 | [Apple Store archiviato](https://web.archive.org/web/20251017122317/https://www.apple.com/it/shop/buy-iphone/iphone-17) |
+| Air | 256 GB: 1239; 512 GB: 1489; 1 TB: 1739 | [Apple Store archiviato](https://web.archive.org/web/20250915165658/https://www.apple.com/it/shop/buy-iphone/iphone-air) |
+| 17 Pro | 256 GB: 1339; 512 GB: 1589; 1 TB: 1839 | [Apple Store archiviato](https://web.archive.org/web/20250914001058/https://www.apple.com/it/shop/buy-iphone/iphone-17-pro) |
+| 17e | 256 GB: 729; 512 GB: 979 | [Apple Store archiviato](https://web.archive.org/web/20260302150946/https://www.apple.com/it/shop/buy-iphone/iphone-17e) |
+| 18 Pro | 256 GB: 1489; 512 GB: 1739; 1 TB: 2239; 2 TB: 2989 | [Apple Store archiviato](https://web.archive.org/web/20260910185628/https://www.apple.com/it/shop/buy-iphone/iphone-18-pro) |
+| 18 Pro Max | 256 GB: 1639; 512 GB: 1889; 1 TB: 2389; 2 TB: 3139 | [Apple Store archiviato](https://web.archive.org/web/20260910185628/https://www.apple.com/it/shop/buy-iphone/iphone-18-pro) |
+| Duo | 256 GB: 2369; 512 GB: 2619; 1 TB: 3119; 2 TB: 3869 | [Apple Store archiviato](https://web.archive.org/web/20260909193355/https://www.apple.com/it/shop/buy-iphone/iphone-duo) |
