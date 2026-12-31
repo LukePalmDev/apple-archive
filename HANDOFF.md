@@ -43,12 +43,12 @@ Stati: Da fare · In corso · Implementato, da verificare · Verificato · Blocc
 
 ## 3. Categoria Mac (branch `dati/categoria-mac`)
 
-- **Aggiornato:** 30/12/2026. Parte da `f052ed8` e include `origin/main` fino a `3071987` (tabelle per telefono e computer).
-- **Obiettivo:** Mac con chip M (M1 → M6) e MacBook Neo in vendita al 30/12/2026; niente Intel. Pubblicazione su `main` autorizzata dal proprietario a controlli superati, con push normale.
-- **Stato:** dati (42 modelli, 115 configurazioni), schema, validatore, test e interfaccia fatti e verificati sul risultato unito.
-- **Decisioni:** una riga = configurazione standard al lancio; le opzioni su ordinazione sono solo i massimi in `modelli.json`; le modifiche di listino successive al lancio non sono righe (regole complete in `data/SCHEMA.md`). Cambio di 04/2021 e 03/2026 allineato a quello già usato nelle altre categorie (0,84 e 0,86), anche se la media BCE arrotonda a 0,83 e 0,87.
-- **Limiti dei dati:** prezzi per configurazione e distinzione standard/su ordinazione presi da EveryMac; 59 prezzi italiani su 115 compaiono anche nei comunicati Apple in italiano. Peso del Mac Pro Rack da EveryMac.
-- **Ultima verifica:** `validate.py` senza errori (7 avvisi preesistenti per `fonti` vuote); `test-derived.mjs` 7/7; Chrome headless a 320, 390 e 1440 px senza errori del sito né scorrimento orizzontale di pagina (i pochi caricamenti caduti per il server locale sono riusciti alla ripetizione); pagine delle altre categorie con testo invariato rispetto a `3071987`, salvo la voce Mac nelle statistiche e i Mac mini nella ricerca "mini". Non provati: Safari e dispositivi reali.
+- **Aggiornato:** 31/12/2026. Include `origin/main` fino a `bfccc1c` (copertura e fonti).
+- **Obiettivo:** Mac con chip M (M1 → M6) e MacBook Neo in vendita; niente Intel. Ultimo incarico: verificare sulle pagine di Apple Store Italia i 56 prezzi che venivano solo da EveryMac. Pubblicazione su `main` autorizzata dal proprietario a controlli superati, con push normale.
+- **Stato:** fatto. 56 prezzi confermati, nessuno da correggere; aggiunte 3 configurazioni di serie mancanti (MacBook Pro 14" M2 Max; iMac M6 12 core 16/512 e 24/512 GB): 42 modelli, 118 configurazioni. Fonti Apple Store aggiunte ai modelli verificati. Dettaglio in `data/MAC-PREZZI-AUDIT.md`.
+- **Decisioni:** una riga = configurazione standard al lancio; le opzioni su ordinazione sono solo i massimi in `modelli.json`; le modifiche di listino successive al lancio non sono righe (regole complete in `data/SCHEMA.md`). Restano in catalogo i due MacBook Air 13" M5 che in Italia avevano codice su richiesta e negli USA erano di serie. Cambio di 04/2021 e 03/2026 allineato a quello già usato nelle altre categorie (0,84 e 0,86), anche se la media BCE arrotonda a 0,83 e 0,87.
+- **Da decidere:** tre configurazioni 2026 con codice articolo italiano ma non di serie negli USA (tabella nell'audit), non inserite.
+- **Ultima verifica:** `validate.py` senza errori (1 avviso noto, iPhone 5c); `test-derived.mjs` 8/8; Chrome headless a 320, 390 e 1440 px: pagine Mac senza errori del sito né scorrimento orizzontale, pagine delle altre categorie con testo identico a `bfccc1c` (i pochi caricamenti caduti per il server locale sono riusciti alla ripetizione). Non provati: Safari e dispositivi reali.
 - **Prossima azione:** dopo il push controllare le Actions e https://apple.byluke.org; se sono a posto, nessuna.
 
 ## 4. Copertura, fonti e prezzi (branch `dati/copertura-e-fonti`)

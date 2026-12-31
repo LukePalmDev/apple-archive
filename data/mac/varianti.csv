@@ -24,6 +24,7 @@ Mac mini (M2/M2 Pro),799,959,Apple M2,8 (4P + 4E),10,8 GB,512 GB,n.d.,"2× Thund
 Mac mini (M2/M2 Pro),1299,1579,Apple M2 Pro,10 (6P + 4E),16,16 GB,512 GB,n.d.,"4× Thunderbolt 4; 2× USB-A; HDMI; Gigabit Ethernet; jack 3,5 mm",1280
 "MacBook Pro 14"" (M2 Pro/Max)",1999,2499,Apple M2 Pro,10 (6P + 4E),16,16 GB,512 GB,"18 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
 "MacBook Pro 14"" (M2 Pro/Max)",2499,3099,Apple M2 Pro,12 (8P + 4E),19,16 GB,1 TB,"18 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1600
+"MacBook Pro 14"" (M2 Pro/Max)",3099,3799,Apple M2 Max,12 (8P + 4E),30,32 GB,1 TB,"18 h video, 70 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1630
 "MacBook Pro 16"" (M2 Pro/Max)",2499,3099,Apple M2 Pro,12 (8P + 4E),19,16 GB,512 GB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2150
 "MacBook Pro 16"" (M2 Pro/Max)",2699,3329,Apple M2 Pro,12 (8P + 4E),19,16 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2150
 "MacBook Pro 16"" (M2 Pro/Max)",3499,4249,Apple M2 Max,12 (8P + 4E),38,32 GB,1 TB,"22 h video, 100 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",2160
@@ -104,6 +105,8 @@ Mac Studio (M5 Max/Ultra),2499,3049,Apple M5 Max,18 (6S + 12P),32,36 GB,512 GB,n
 Mac Studio (M5 Max/Ultra),5499,6699,Apple M5 Ultra,30 (10S + 20P),64,96 GB,1 TB,n.d.,"6× Thunderbolt 5; 2× USB-A; HDMI 2.1; 10Gb Ethernet; SDXC; jack 3,5 mm",3600
 "iMac 24"" (M6)",1499,1829,Apple M6,10 (2S + 3P + 5E),10,16 GB,256 GB,n.d.,"2× Thunderbolt / USB 4; jack 3,5 mm",4420
 "iMac 24"" (M6)",1699,2029,Apple M6,12 (2S + 4P + 6E),12,16 GB,256 GB,n.d.,"4× Thunderbolt 4; 2.5Gb Ethernet; jack 3,5 mm",4440
+"iMac 24"" (M6)",1899,2249,Apple M6,12 (2S + 4P + 6E),12,16 GB,512 GB,n.d.,"4× Thunderbolt 4; 2.5Gb Ethernet; jack 3,5 mm",4440
+"iMac 24"" (M6)",2099,2469,Apple M6,12 (2S + 4P + 6E),12,24 GB,512 GB,n.d.,"4× Thunderbolt 4; 2.5Gb Ethernet; jack 3,5 mm",4440
 "MacBook Pro 14"" (M6)",1999,2349,Apple M6,12 (2S + 4P + 6E),12,16 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
 "MacBook Pro 14"" (M6)",2199,2569,Apple M6,12 (2S + 4P + 6E),12,24 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
 "MacBook Pro 14"" (M6)",2399,2789,Apple M6,12 (2S + 4P + 6E),12,32 GB,1 TB,"24 h video, 72.4 Wh","MagSafe 3; 3× Thunderbolt 4; HDMI; SDXC; jack 3,5 mm",1550
