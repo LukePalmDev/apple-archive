@@ -39,11 +39,36 @@ export function parsePeriodo(s) {
   return end ? { start, end } : { start, end: null };
 }
 
-export function anniVendita(s) {
-  const p = parsePeriodo(s);
+const inMesi = d => d.y * 12 + d.m;
+
+export function anniPeriodo(p) {
   if (!p || !p.end) return null;
-  const mesi = (p.end.y - p.start.y) * 12 + (p.end.m - p.start.m);
-  return Math.max(1, Math.round(mesi / 12));
+  return Math.max(1, Math.round((inMesi(p.end) - inMesi(p.start)) / 12));
+}
+
+export function anniVendita(s) { return anniPeriodo(parsePeriodo(s)); }
+
+/* Un modello è a listino dall'uscita della prima configurazione al ritiro
+   dell'ultima: le righe possono avere periodi diversi (Apple TV 1ª gen),
+   e la riga più lunga non basta a descriverlo. */
+export function periodoModello(rows) {
+  const periodi = rows.map(r => parsePeriodo(r.periodo_vendita)).filter(p => p && p.end);
+  if (!periodi.length) return null;
+  return {
+    start: periodi.map(p => p.start).reduce((a, b) => inMesi(b) < inMesi(a) ? b : a),
+    end: periodi.map(p => p.end).reduce((a, b) => inMesi(b) > inMesi(a) ? b : a)
+  };
+}
+
+/* Mese di uscita del modello: il primo fra le sue configurazioni. */
+export function uscitaModello(rows) {
+  const date = rows.map(r => parseMese(r.data_commercializzazione)).filter(Boolean);
+  return date.length ? date.reduce((a, b) => inMesi(b) < inMesi(a) ? b : a) : null;
+}
+
+/* {m: 9, y: 2024} -> "09:24" */
+export function fmtUscita(d) {
+  return d ? `${String(d.m).padStart(2, '0')}:${String(d.y % 100).padStart(2, '0')}` : '';
 }
 
 /* Intervallo di major note: i numeri saltati da Apple non sono versioni. */
@@ -82,9 +107,15 @@ export function lastOsYear(s) {
 
 /* Convenzione inclusiva: una major supportata = un anno, inclusa la prima.
    Non dipende dalla data di vendita: iOS 4–7 = 4, iOS 18–27 = 3. */
-export function anniSupporto(row) {
-  const ranges = softwareRanges(row.software);
+export function majorSupportate(software) {
+  const ranges = softwareRanges(software);
   if (!ranges) return null;
-  return ranges.reduce((total, range) => total +
-    Object.keys(range.map).filter(v => +v >= range.first && +v <= range.last).length, 0);
+  return ranges.flatMap(range => Object.keys(range.map)
+    .filter(v => +v >= range.first && +v <= range.last)
+    .map(v => `${range.plat} ${v}`));
+}
+
+export function anniSupporto(row) {
+  const major = majorSupportate(row.software);
+  return major ? major.length : null;
 }

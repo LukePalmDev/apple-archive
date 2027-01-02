@@ -19,6 +19,17 @@ export function isNA(v) {
   return v == null || v === '' || v === '?' || /^n\.d\.$/i.test(String(v).trim());
 }
 
+export const isND = v => /^n\.d\.$/i.test(String(v ?? '').trim());
+export const isIgnoto = v => String(v ?? '').trim() === '?';
+
+/* Un valore che manca, in pagina: "?" (applicabile ma non verificato) non va
+   confuso con "n.d." (non applicabile). "—" è un dato che non c'è proprio. */
+export function segnoMancante(v) {
+  if (isIgnoto(v)) return '<span class="cell-unknown" title="Non verificato su una fonte attendibile">?</span>';
+  if (isND(v)) return '<span class="cell-na" title="Non applicabile">n.d.</span>';
+  return '<span class="cell-na">—</span>';
+}
+
 export function num(v) {
   if (isNA(v)) return null;
   const n = Number(String(v).replace(',', '.'));

@@ -1,9 +1,9 @@
-import { $, app, esc, titlecase, isNA, num, fmtEur, fmtUsd, fmtPct } from '../utils.js';
+import { $, app, esc, titlecase, isNA, isND, isIgnoto, segnoMancante, num, fmtEur, fmtUsd, fmtPct } from '../utils.js';
 import { CAT_EMOJI, LABELS } from '../state.js';
 import { ensureCategory, catBySlug, rowsForModel } from '../data.js';
-import { teorico, aumento, anniVendita, anniSupporto } from '../derived.js';
+import { teorico, aumento, anniVendita, anniSupporto, uscitaModello } from '../derived.js';
 import { toggleCompare, isCompared } from '../compare.js';
-import { loader, errorBox } from '../ui.js';
+import { loader, errorBox, nomeConUscita, avvisoIgnoti } from '../ui.js';
 import { MAC_ORDINE, MAC_IN_CARD, titoloConfig, valoriPerChip } from '../mac.js';
 
 const PRICE_KEYS = new Set(['prezzo_lancio_usd', 'cambio_usd_eur', 'prezzo_reale_eur']);
@@ -11,6 +11,10 @@ const SKIP = new Set(['oggetto', 'modello', 'fonti', 'famiglia']);
 /* Valori che distinguono una configurazione, in quest'ordine nel titolo della card */
 const LABEL_KEYS = ['archiviazione', 'dimensione_cassa', 'connettivita', 'custodia', 'ram', 'schermo'];
 const TAIL_KEYS = ['data_presentazione', 'data_commercializzazione', 'periodo_vendita', 'software'];
+
+/* Nella scheda non compare ciò che non riguarda il prodotto (vuoto o "n.d.");
+   un dato applicabile ma sconosciuto resta, come "?". */
+const nonPertinente = v => v == null || v === '' || isND(v);
 
 function same(rows, key) {
   const a = rows[0][key];
@@ -37,7 +41,7 @@ export function viewModel(slug, modello) {
     /* Specifiche uguali su tutte le configurazioni. Quelle che cambiano
        (RAM per taglio, cassa, custodia, date diverse…) stanno sulle card. */
     const specKeys = headers
-      .filter(k => !PRICE_KEYS.has(k) && !varying.includes(k) && !isNA(r0[k]))
+      .filter(k => !PRICE_KEYS.has(k) && !varying.includes(k) && !nonPertinente(r0[k]))
       .sort((a, b) => (TAIL_KEYS.includes(a) ? 1 : 0) - (TAIL_KEYS.includes(b) ? 1 : 0) || TAIL_KEYS.indexOf(a) - TAIL_KEYS.indexOf(b));
 
     /* Nei Mac batteria, porte e peso che cambiano con il chip stanno fra le
@@ -61,7 +65,7 @@ export function viewModel(slug, modello) {
         const annoS = anniSupporto(r0);
         return specCard(labelKey(k), `${esc(r0.software)}${annoS != null ? ` <small>· ${annoS} ${annoS === 1 ? 'anno' : 'anni'} di supporto</small>` : ''}`);
       }
-      return specCard(labelKey(k), esc(r0[k]));
+      return specCard(labelKey(k), isIgnoto(r0[k]) ? segnoMancante(r0[k]) : esc(r0[k]));
     }).join('');
 
     const multiAxis = varying.some(k => !PRICE_KEYS.has(k) && k !== 'archiviazione');
@@ -75,15 +79,18 @@ export function viewModel(slug, modello) {
       });
       if (!titleParts.length && !isNA(r.archiviazione)) titleParts.push(String(r.archiviazione));
       const extra = mac ? [`CPU ${r.cpu_core}`, `GPU ${r.gpu_core}`] : varying
-        .filter(k => !PRICE_KEYS.has(k) && !LABEL_KEYS.includes(k) && !isNA(r[k]))
+        .filter(k => !PRICE_KEYS.has(k) && !LABEL_KEYS.includes(k) && !nonPertinente(r[k]))
         .map(k => labelKey(k) + ': ' + r[k]);
       return `<div class="price-card">
         <div class="cap">${esc((mac ? titoloConfig(r) : titleParts.join(' · ')) || 'Configurazione')}</div>
-        <div class="eur">${fmtEur(num(r.prezzo_reale_eur))}</div>
-        <div class="usd">${fmtUsd(num(r.prezzo_lancio_usd))} · teorico ${fmtEur(t)} ${a != null ? `· <span class="pct ${a >= 0 ? 'up' : 'down'}">${fmtPct(a)}</span>` : ''}</div>
+        <div class="eur">${isNA(r.prezzo_reale_eur) ? segnoMancante(r.prezzo_reale_eur) : fmtEur(num(r.prezzo_reale_eur))}</div>
+        <div class="usd">${isNA(r.prezzo_lancio_usd) ? segnoMancante(r.prezzo_lancio_usd) : fmtUsd(num(r.prezzo_lancio_usd))} · teorico ${fmtEur(t)} ${a != null ? `· <span class="pct ${a >= 0 ? 'up' : 'down'}">${fmtPct(a)}</span>` : ''}</div>
         ${extra.length ? `<div class="extra">${esc(extra.join(' · '))}</div>` : ''}
       </div>`;
     }).join('');
+
+    const ignoti = specKeys.some(k => isIgnoto(r0[k])) ||
+      rows.some(r => varying.some(k => isIgnoto(r[k])));
 
     const fonti = Array.isArray(r0.fonti) ? r0.fonti.filter(Boolean) : [];
     const fontiHTML = fonti.length ? `
@@ -93,9 +100,10 @@ export function viewModel(slug, modello) {
     app().innerHTML = `
       <a class="back-link" href="#/cat/${encodeURIComponent(slug)}">← ${esc(cat.nome)}</a>
       <div class="detail-head">
-        <div><div class="eyebrow">${CAT_EMOJI[slug] || '🍎'} ${esc(cat.nome)}</div><h1>${esc(modello)}</h1></div>
+        <div><div class="eyebrow">${CAT_EMOJI[slug] || '🍎'} ${esc(cat.nome)}</div><h1>${nomeConUscita(esc(modello), uscitaModello(rows))}</h1></div>
         <button class="chip-btn ${isCompared(slug, modello) ? 'on' : ''}" id="detail-cmp" type="button">${isCompared(slug, modello) ? '✓ Nel confronto' : '+ Aggiungi al confronto'}</button>
       </div>
+      ${avvisoIgnoti(ignoti)}
       <h2>Specifiche</h2>
       <div class="spec-grid">${specCards}</div>
       <h2>${multiAxis ? 'Prezzi di lancio per configurazione' : 'Prezzi di lancio per taglio'}</h2>

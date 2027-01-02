@@ -1,9 +1,9 @@
-import { $, app, esc } from '../utils.js';
+import { $, app, esc, isIgnoto } from '../utils.js';
 import { CAT_EMOJI } from '../state.js';
 import { ensureCategory, catBySlug } from '../data.js';
 import { columnsFor } from '../columns.js';
 import { toggleCompare, isCompared } from '../compare.js';
-import { loader, errorBox } from '../ui.js';
+import { loader, errorBox, avvisoIgnoti } from '../ui.js';
 
 /* Tabella densa: filtro testuale, ordinamento per colonna, selezione confronto */
 export function viewCategory(slug) {
@@ -18,18 +18,12 @@ export function viewCategory(slug) {
     const cols = columnsFor(rows);
     const state = { filter: '', sortKey: null, sortDir: 1 };
 
-    /* Il promemoria sul "?" compare solo se in questa categoria ce n'è almeno uno */
-    const daVerificare = rows.some(r => Object.keys(r).some(k => !k.startsWith('__') && r[k] === '?'));
-    const notice = daVerificare
-      ? `<div class="notice">Alcuni valori sono ancora <code>?</code>: dato non verificato su una fonte attendibile. <code>n.d.</code> indica invece un dato non applicabile a questo prodotto.</div>`
-      : '';
-
     app().innerHTML = `
       <div class="section-head">
         <div class="eyebrow">${CAT_EMOJI[slug] || '🍎'} Archivio</div>
         <h1>${esc(cat.nome)}</h1>
       </div>
-      ${notice}
+      ${avvisoIgnoti(false)}
       <div class="toolbar">
         <input type="text" class="filter" id="cat-filter" placeholder="Filtra (modello, chip, taglio…)" />
         <span class="grow"></span>
@@ -48,7 +42,7 @@ export function viewCategory(slug) {
       const q = state.filter.toLowerCase();
       let view = rows.filter(r => !q || cols.some(c => {
         if (c.key.startsWith('__cmp')) return false;
-        const v = r[c.key];
+        const v = c.testo ? c.testo(r) : r[c.key];
         return v && String(v).toLowerCase().includes(q);
       }) || r.modello.toLowerCase().includes(q));
 
@@ -68,6 +62,8 @@ export function viewCategory(slug) {
       body.innerHTML = view.map(r =>
         `<tr data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">${cols.map(c => `<td class="${c.cls}">${c.key === '__cmp' ? c.html(r) : `<span class="cell">${c.html(r)}</span>`}</td>`).join('')}</tr>`).join('');
       countEl.textContent = view.length + ' di ' + rows.length;
+      /* il promemoria segue ciò che si vede: solo colonne mostrate e righe filtrate */
+      $('#avviso-ignoti').hidden = !view.some(r => cols.some(c => isIgnoto(r[c.key])));
 
       document.querySelectorAll('#app thead th').forEach(th => {
         const k = th.dataset.key, a = th.querySelector('.arrow');

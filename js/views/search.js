@@ -1,8 +1,23 @@
-import { app, esc, num, fmtEur } from '../utils.js';
+import { app, esc, isNA, isND, segnoMancante, num, fmtEur } from '../utils.js';
 import { CATS, DATA, CAT_EMOJI } from '../state.js';
-import { ensureAllActive } from '../data.js';
-import { loader, errorBox } from '../ui.js';
+import { ensureAllActive, rowsForModel } from '../data.js';
+import { loader, errorBox, nomeConUscita } from '../ui.js';
+import { uscitaModello, fmtUscita } from '../derived.js';
+import { COLONNE } from '../columns.js';
 import { chipDelModello } from '../mac.js';
+
+/* Stesse caratteristiche pertinenti della tabella di categoria: "n.d." non si
+   stampa, "?" sì. */
+function riga(slug, r) {
+  const ha = k => !COLONNE[slug] || COLONNE[slug].includes(k);
+  const val = v => isND(v) ? '' : isNA(v) ? (v ? segnoMancante(v) : '') : esc(v);
+  const chip = slug === 'mac' ? chipDelModello(rowsForModel('mac', r.modello)) : r.processore;
+  return `<tr data-slug="${esc(slug)}" data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">
+    <td class="cell-model col-left">${nomeConUscita(esc(r.modello), uscitaModello(rowsForModel(slug, r.modello)))}</td>
+    <td>${val(chip)}</td>${ha('schermo') ? `<td>${val(r.schermo)}</td>` : ''}
+    <td class="col-num">${isNA(r.prezzo_reale_eur) ? segnoMancante(r.prezzo_reale_eur) : fmtEur(num(r.prezzo_reale_eur))}</td>
+    ${ha('software') ? `<td>${val(r.software) ? `<span class="badge">${val(r.software)}</span>` : ''}</td>` : ''}</tr>`;
+}
 
 export function viewSearch(q) {
   q = (q || '').trim();
@@ -14,7 +29,8 @@ export function viewSearch(q) {
 
     const groups = CATS.filter(c => DATA[c.slug]).map(c => {
       const matched = DATA[c.slug].filter(r =>
-        Object.keys(r).some(k => !k.startsWith('__') && r[k] && String(r[k]).toLowerCase().includes(ql)));
+        Object.keys(r).some(k => !k.startsWith('__') && r[k] && String(r[k]).toLowerCase().includes(ql)) ||
+        (/^\d\d:\d\d$/.test(ql) && fmtUscita(uscitaModello(rowsForModel(c.slug, r.modello))) === ql));
       /* un risultato per modello, non uno per taglio */
       const seen = new Set(), models = [];
       matched.forEach(r => { if (!seen.has(r.modello)) { seen.add(r.modello); models.push(r); } });
@@ -34,12 +50,7 @@ export function viewSearch(q) {
       groups.map(g => `
         <div class="sr-group">
           <h2>${CAT_EMOJI[g.cat.slug] || '🍎'} ${esc(g.cat.nome)} <span class="result-count">${g.models.length}</span></h2>
-          <div class="table-wrap"><table class="grid"><tbody>${g.models.map(r =>
-            `<tr data-slug="${esc(g.cat.slug)}" data-modello="${esc(r.modello)}" tabindex="0" role="link" aria-label="${esc(r.modello)}">
-              <td class="cell-model">${esc(r.modello)}</td>
-              <td>${esc(g.cat.slug === 'mac' ? chipDelModello(DATA.mac.filter(x => x.modello === r.modello)) : r.processore || '')}</td><td>${esc(r.schermo || '')}</td>
-              <td class="col-num">${fmtEur(num(r.prezzo_reale_eur))}</td>
-              <td><span class="badge">${esc(r.software || '')}</span></td></tr>`).join('')}</tbody></table></div>
+          <div class="table-wrap"><table class="grid"><tbody>${g.models.map(r => riga(g.cat.slug, r)).join('')}</tbody></table></div>
         </div>`).join('');
 
     const vai = tr => { location.hash = '#/modello/' + encodeURIComponent(tr.dataset.slug) + '/' + encodeURIComponent(tr.dataset.modello); };

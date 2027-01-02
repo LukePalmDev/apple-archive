@@ -98,6 +98,11 @@ Apple Watch: `dimensione_cassa`, `connettivita`). Il sito li mostra automaticame
 chiavi/l'intestazione, senza modifiche al codice — basta che il loader (`js/data.js`) li unisca
 nella riga piatta, cosa che fa già per qualunque campo presente nei due file.
 
+Quali caratteristiche compaiono come colonne in una categoria è deciso da `COLONNE` in
+`js/columns.js`: la pertinenza dipende dalla categoria, non dai valori. Una caratteristica
+applicabile ma non verificata (`?`) resta visibile; `n.d.` significa non applicabile. Un campo
+nuovo, non ancora previsto in `js/state.js`, compare comunque da solo.
+
 ## Mac (`data/mac/`)
 
 Comprende solo i Mac con chip Apple della serie M e la linea MacBook Neo (chip A).

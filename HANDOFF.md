@@ -61,3 +61,25 @@ Stati: Da fare · In corso · Implementato, da verificare · Verificato · Blocc
 - **Avviso noto del validatore:** iPhone 5c 8 GB, scarto Italia/teorico +41% (motivo in `data/COPERTURA-AUDIT.md`).
 - **Ultima verifica:** sul risultato unito con la verifica dei prezzi Mac (`0ba220b`): `validate.py` senza errori (1 avviso, quello sopra); `test-derived.mjs` 8/8 (Node 26); browser a 390 e 1280 px: tabelle delle 6 categorie, schede di tutti gli iPhone e Mac, statistiche, ricerca e confronto senza errori in console né scorrimento orizzontale di pagina; i 33 valori corretti compaiono nelle schede. Non provati: Safari e dispositivi reali.
 - **Prossima azione:** dopo il push controllare le Actions e https://apple.byluke.org; se sono a posto, nessuna.
+
+## 5. Statistiche, colonne, date di uscita (branch `modifiche/statistiche-colonne-date`)
+
+- **Aggiornato:** 02/01/2027. Parte da `origin/main` `7d78692`.
+- **Obiettivo (richiesta del proprietario):** cinque punti, da pubblicare insieme. Dopo i primi quattro è arrivato il quinto; poi l'autorizzazione a commit, push, eventuale merge e deploy su https://apple.byluke.org a lavoro completo e verificato (esclusi force push, riscrittura della storia, tag e release). Se un punto resta bloccato, ci si ferma prima del push.
+- **Piano:**
+  - P1 prezzi e valori delle Statistiche ricalcolati in modo indipendente da `data/`, per tutte le categorie; test per ogni errore di calcolo; il dato di catalogo si cambia solo con una fonte.
+  - P2 in ogni categoria solo le colonne pertinenti (decide la categoria, non i valori vuoti); `?` = applicabile ma sconosciuto, distinto da `n.d.`; coerenti ordinamento, filtro, scheda e confronto.
+  - P3 i `?` delle cuffie verificati su fonti primarie; `n.d.` solo se non applicabile; l'avviso dipende dai `?` davvero mostrati, in ogni categoria.
+  - P4 data di uscita `MM:AA` a sinistra del nome, in tutte le categorie, leggibile su telefono; nessun mese inventato.
+  - P5 statistiche per iPad e Apple Watch, condensate per famiglia e generazione (le varianti non pesano di più), criterio spiegato in pagina, test sulla sintesi.
+  - P6 verifiche (`validate.py`, `test-derived.mjs`, browser a 320/390/768/1440 px, chiaro e scuro), poi rilascio e controllo di Actions e sito.
+- **Stato:** P1–P5 fatti e verificati in locale; in corso il rilascio (P6).
+- **Esito per punto:**
+  - P1: ricalcolo indipendente uguale alla pagina su tutte le statistiche tranne una: Apple TV (1ª gen) risultava 3 anni a listino invece di 4 (si prendeva la riga più lunga, non l'intero periodo 03/2007–09/2010). Corretto, con test. Nessun prezzo discordante; dati di catalogo non modificati.
+  - P2: pertinenza definita in `COLONNE` (`js/columns.js`). Cuffie: via archiviazione, RAM, schermo, software e testo batteria; al loro posto autonomie ANC on/off, con custodia e custodia. Apple TV: via schermo e batteria. `?` e `n.d.` si vedono distinti in tabella, scheda, confronto e ricerca; ordinamento per grandezza di memorie e schermi (prima alfabetico).
+  - P3: i tre `?` (autonomia senza controllo del rumore dei tre AirPods Max) restano: Apple non la dichiara (`data/COPERTURA-AUDIT.md`). L'avviso segue i `?` davvero mostrati.
+  - P4: `MM:AA` in tabelle, scheda, confronto, ricerca e statistiche; nessun modello senza mese.
+  - P5: scheda «Generazioni» per iPad e Apple Watch (iPad: taglie uscite insieme in una riga; Watch: Series, SE, Ultra); «Prezzi» ora mostra la matrice Wi-Fi per iPad e cassa × rete per Watch; «Anni» e «Software» iPad contano le taglie una volta.
+- **Verifiche:** `validate.py` senza errori (1 avviso noto, iPhone 5c); `test-derived.mjs` 17/17; ricalcolo indipendente senza differenze; Chromium a 320, 390, 768 e 1440 px nei due temi, 80 viste ciascuno, senza errori in console né scorrimento di pagina; interazioni 57/57. Non provati: Safari e dispositivi reali.
+- **Limiti dei dati:** prezzi di lancio nominali, senza inflazione; per Apple Watch il catalogo ha solo casse in alluminio (titanio per Ultra).
+- **Prossima azione:** commit, push su `main`, controllo di Actions e https://apple.byluke.org.

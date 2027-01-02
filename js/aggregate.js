@@ -6,7 +6,7 @@
 
 import { esc, num, isNA } from './utils.js';
 import { uniqueModels } from './data.js';
-import { parseMese, anniVendita, anniSupporto } from './derived.js';
+import { parseMese, uscitaModello, periodoModello, anniPeriodo, majorSupportate } from './derived.js';
 
 /* Segmenti di gamma iPhone, dal 2017 in poi */
 export const SEGMENTS = [
@@ -30,10 +30,56 @@ export function iphoneSegment(m) {
   return 'Base'; // numerati base + XR
 }
 
-/* Chiave di ordinamento cronologico sulla data di commercializzazione */
-export function commKey(r) {
-  const m = parseMese(r.data_commercializzazione);
-  return m ? m.y * 12 + m.m : 0;
+/* Chiave di ordinamento cronologico su {m, y} */
+const chiave = d => d ? d.y * 12 + d.m : 0;
+
+/* Famiglie di iPad e Apple Watch, nell'ordine in cui vengono mostrate. */
+export const FAMIGLIE = {
+  ipad: [
+    { nome: 'iPad', color: '#0a84ff' }, { nome: 'iPad mini', color: '#34c759' },
+    { nome: 'iPad Air', color: '#30c8c0' }, { nome: 'iPad Pro', color: '#bf5af2' }
+  ],
+  'apple-watch': [
+    { nome: 'Series', color: '#0a84ff' }, { nome: 'SE', color: '#ff9f0a' }, { nome: 'Ultra', color: '#ff375f' }
+  ]
+};
+
+export function famigliaDi(slug, modello) {
+  if (slug === 'ipad') return (/^iPad (mini|Air|Pro)\b/.exec(modello) || ['iPad'])[0];
+  if (slug === 'apple-watch') return /^SE\b/.test(modello) ? 'SE' : /^Ultra\b/.test(modello) ? 'Ultra' : 'Series';
+  return null;
+}
+
+/* "iPad Air 11\" (M2)" + "iPad Air 13\" (M2)" -> "iPad Air 11\" e 13\" (M2)" */
+function nomeGruppo(famiglia, nomi) {
+  if (nomi.length === 1) return nomi[0];
+  const resti = nomi.map(n => n.slice(famiglia.length).trim());
+  const parti = resti.map(r => /^(.*?)\s+(\([^)]*\))$/.exec(r));
+  if (parti.every(Boolean) && new Set(parti.map(p => p[2])).size === 1) {
+    return `${famiglia} ${parti.map(p => p[1]).join(' e ')} ${parti[0][2]}`;
+  }
+  return [nomi[0], ...resti.slice(1)].join(' · ');
+}
+
+/* L'unità delle statistiche. Negli iPad le taglie uscite insieme sono una sola
+   generazione e non devono contare due volte; altrove è il modello. */
+export function unita(slug, rows) {
+  let gruppi = uniqueModels(rows).map(u => ({ nomi: [u.modello], rows: u.rows }));
+  if (slug === 'ipad') {
+    const map = new Map();
+    gruppi.forEach(g => {
+      const k = famigliaDi(slug, g.nomi[0]) + '|' + chiave(uscitaModello(g.rows));
+      if (!map.has(k)) map.set(k, { nomi: [], rows: [] });
+      map.get(k).nomi.push(...g.nomi);
+      map.get(k).rows.push(...g.rows);
+    });
+    gruppi = [...map.values()].map(g => ({ rows: g.rows,
+      nomi: g.nomi.slice().sort((a, b) => a.localeCompare(b, 'it', { numeric: true })) }));
+  }
+  return gruppi.map(g => {
+    const famiglia = famigliaDi(slug, g.nomi[0]);
+    return { modello: nomeGruppo(famiglia, g.nomi), famiglia, rows: g.rows, uscita: uscitaModello(g.rows) };
+  }).sort((a, b) => chiave(a.uscita) - chiave(b.uscita));
 }
 
 /* "512 GB" -> 512, "2 TB" -> 2048 */
@@ -51,43 +97,39 @@ export function capLabel(gb) {
     : gb + ' GB';
 }
 
-export function statAnni(rows) {
-  const m = uniqueModels(rows)
-    .map(u => {
-      const anniVals = u.rows.map(r => anniVendita(r.periodo_vendita)).filter(a => a != null);
-      return {
-        modello: u.modello, r0: u.r0,
-        anni: anniVals.length ? Math.max(...anniVals) : null,
-        present: u.rows.some(r => /presente|oggi|in vendita/i.test(r.periodo_vendita || ''))
-      };
-    })
-    .filter(u => u.anni != null)
-    .sort((a, b) => commKey(a.r0) - commKey(b.r0));
+export function statAnni(rows, slug) {
+  const m = unita(slug, rows)
+    .map(u => ({
+      ...u, anni: anniPeriodo(periodoModello(u.rows)),
+      present: u.rows.some(r => /presente|oggi|in vendita/i.test(r.periodo_vendita || ''))
+    }))
+    .filter(u => u.anni != null);
   if (!m.length) return [];
   const max = Math.max(...m.map(x => x.anni));
   return m.map(x => ({
-    label: x.modello, frac: x.anni / max, live: x.present,
+    label: x.modello, uscita: x.uscita, frac: x.anni / max, live: x.present,
     valHtml: `${x.anni} ${x.anni === 1 ? 'anno' : 'anni'}${x.present ? ' <small>· in vendita</small>' : ''}`
   }));
 }
 
-export function statSoftware(rows) {
-  const m = uniqueModels(rows)
+export function statSoftware(rows, slug) {
+  const m = unita(slug, rows)
     .map(u => {
-      let best = null, bestAnni = -1;
+      const major = new Set(), testi = new Set();
       u.rows.forEach(r => {
-        const a = anniSupporto(r);
-        if (a != null && a >= bestAnni) { bestAnni = a; best = r; }
+        const lista = majorSupportate(r.software);
+        if (!lista) return;
+        lista.forEach(v => major.add(v));
+        testi.add(r.software);
       });
-      return { modello: u.modello, r0: best || u.r0, anni: best ? bestAnni : null };
+      return { ...u, anni: major.size || null, software: [...testi].join(' · ') };
     })
-    .filter(u => u.anni != null)
-    .sort((a, b) => commKey(a.r0) - commKey(b.r0));
+    .filter(u => u.anni != null);
   if (!m.length) return [];
   const max = Math.max(...m.map(x => x.anni), 1);
   return m.map(x => ({
-    label: x.modello, frac: x.anni / max,
-    valHtml: `${x.anni} ${x.anni === 1 ? 'anno' : 'anni'} <small>· ${esc(x.r0.software || '')}</small>`
+    label: x.modello, uscita: x.uscita, frac: x.anni / max,
+    valHtml: `${x.anni} ${x.anni === 1 ? 'anno' : 'anni'} <small>· ${esc(x.software)}</small>`
   }));
 }
 
@@ -111,7 +153,7 @@ export function priceMatrix(rows, cur, { minimo = false } = {}) {
   const caps = new Set();
   let ambiguous = false;
   const models = uniqueModels(rows).map(u => {
-    const m = parseMese(u.r0.data_commercializzazione), year = m ? m.y : null;
+    const uscita = uscitaModello(u.rows), year = uscita ? uscita.y : null;
     const byCap = {};
     u.rows.forEach(r => {
       const gb = capGB(r.archiviazione);
@@ -125,8 +167,8 @@ export function priceMatrix(rows, cur, { minimo = false } = {}) {
       else if (byCap[gb] != null && byCap[gb] !== v) ambiguous = true;
       else byCap[gb] = v;
     });
-    return { modello: u.modello, year, sortK: commKey(u.r0), byCap, tint: rowTint(u.modello, year) };
-  }).sort((a, b) => a.sortK - b.sortK);
+    return { modello: u.modello, year, uscita, byCap, tint: rowTint(u.modello, year) };
+  }).sort((a, b) => chiave(a.uscita) - chiave(b.uscita));
   if (ambiguous) return { caps: [], models: [], ambiguous: true };
   return { caps: [...caps].sort((a, b) => a - b), models, ambiguous: false };
 }
@@ -167,4 +209,100 @@ export function statGrafici(rows) {
   }).filter(s => s.points.length);
 
   return { prime, seconde };
+}
+
+/* ---- Generazioni di iPad e Apple Watch ---- */
+export const conCellulare = r => /cellular/i.test(r.connettivita || '');
+const misura = s => parseFloat(s) || null;
+
+/* La configurazione d'ingresso: il listino in dollari più basso (a parità, il
+   più basso in euro). Il prezzo nelle due valute è sempre della stessa riga. */
+function ingresso(rows, campo) {
+  const valide = rows.filter(r => num(r.prezzo_lancio_usd) != null && num(r[campo]) != null);
+  if (!valide.length) return null;
+  const r = valide.reduce((a, b) => {
+    const d = num(b.prezzo_lancio_usd) - num(a.prezzo_lancio_usd) || (num(b.prezzo_reale_eur) ?? 0) - (num(a.prezzo_reale_eur) ?? 0);
+    return d < 0 ? b : a;
+  });
+  return { prezzo: num(r[campo]), row: r };
+}
+
+/* Una voce per generazione, divise per famiglia. Il prezzo di partenza è quello
+   al lancio, senza rete cellulare (se esiste una versione senza) e nella taglia
+   standard; la taglia grande è a parte. "delta" è lo scarto dall'uscita
+   precedente della stessa famiglia e taglia: modelli usciti insieme (Series 1 e
+   2) si confrontano con chi è venuto prima, non fra loro. */
+export function generazioni(slug, rows, cur) {
+  const campo = cur === 'usd' ? 'prezzo_lancio_usd' : 'prezzo_reale_eur';
+  const voci = unita(slug, rows).map(u => {
+    const lancio = u.rows.filter(r => isNA(r.variante_aggiunta));
+    const senza = lancio.filter(r => !conCellulare(r));
+    const pool = senza.length ? senza : lancio;
+    let standard, grandi, dimensione;
+    if (slug === 'ipad') {
+      dimensione = r => misura(r.schermo);
+      standard = pool.filter(r => dimensione(r) < 12);
+      grandi = pool.filter(r => dimensione(r) >= 12);
+    } else {
+      dimensione = r => misura(r.dimensione_cassa);
+      const misure = pool.map(dimensione);
+      const min = Math.min(...misure), max = Math.max(...misure);
+      standard = pool.filter(r => dimensione(r) === min);
+      grandi = max > min ? pool.filter(r => dimensione(r) === max) : [];
+    }
+    const taglia = lista => {
+      const i = ingresso(lista, campo);
+      return i && { prezzo: i.prezzo, misura: dimensione(i.row), archiviazione: i.row.archiviazione, delta: null };
+    };
+    const base = taglia(standard), grande = taglia(grandi);
+    let cellulare = null;
+    if (slug === 'apple-watch' && senza.length && base) {
+      const c = ingresso(lancio.filter(r => conCellulare(r) && dimensione(r) === base.misura), campo);
+      if (c) cellulare = c.prezzo - base.prezzo;
+    }
+    return {
+      nome: u.modello, famiglia: u.famiglia, uscita: u.uscita, base, grande, cellulare,
+      soloCellulare: !senza.length,
+      chip: [...new Set(u.rows.map(r => String(r.processore || '').replace(/^Apple /, '')))].join(' · ')
+    };
+  });
+
+  return (FAMIGLIE[slug] || []).map(f => {
+    const della = voci.filter(v => v.famiglia === f.nome);
+    /* i prezzi di un mese diventano "precedenti" solo quando il mese è finito */
+    const ultima = {};
+    let stessoMese = {}, mese = null;
+    della.forEach(v => {
+      if (chiave(v.uscita) !== mese) {
+        Object.assign(ultima, stessoMese);
+        stessoMese = {};
+        mese = chiave(v.uscita);
+      }
+      ['base', 'grande'].forEach(k => {
+        if (!v[k]) return;
+        if (ultima[k] != null) v[k].delta = v[k].prezzo - ultima[k];
+        stessoMese[k] = v[k].prezzo;
+      });
+    });
+    return { ...f, voci: della };
+  }).filter(f => f.voci.length);
+}
+
+/* Apple Watch: la memoria non cambia fra le versioni, il prezzo dipende da cassa
+   e rete. Quattro colonne; la cassa unica (Ultra) sta fra le grandi. */
+export function matriceCasse(rows, cur) {
+  const campo = cur === 'usd' ? 'prezzo_lancio_usd' : 'prezzo_reale_eur';
+  return uniqueModels(rows).map(u => {
+    const misure = [...new Set(u.rows.map(r => misura(r.dimensione_cassa)))].sort((a, b) => a - b);
+    const piccola = misure.length > 1 ? misure[0] : null, grande = misure[misure.length - 1];
+    const cella = (mm, cellulare) => {
+      const i = mm == null ? null
+        : ingresso(u.rows.filter(r => misura(r.dimensione_cassa) === mm && conCellulare(r) === cellulare), campo);
+      return i && { prezzo: i.prezzo, misura: mm };
+    };
+    return {
+      modello: u.modello, uscita: uscitaModello(u.rows),
+      celle: [cella(piccola, false), cella(grande, false), cella(piccola, true), cella(grande, true)]
+    };
+  }).sort((a, b) => chiave(a.uscita) - chiave(b.uscita));
 }

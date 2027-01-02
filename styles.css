@@ -233,10 +233,17 @@ table.category-grid .col-left .cell { margin-inline: 0; }
   }
   table.category-grid thead th.col-left .column-label { margin-inline: 0; }
   table.category-grid .cell-model .cell { max-width: var(--name-max); line-height: 1.3; }
+  table.category-grid .cell-model .con-uscita { gap: 5px; }
+  table.category-grid .cell-model .uscita { font-size: 10px; }
 }
 .col-num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
 .cell-model { font-weight: 600; color: var(--text); }
 .cell-na { color: var(--text-3); }
+.cell-unknown { color: var(--warn); font-weight: 700; }
+
+/* Mese e anno di uscita (MM:AA) a sinistra del nome del modello */
+.con-uscita { display: inline-flex; align-items: baseline; gap: 7px; text-align: left; }
+.uscita { flex: 0 0 auto; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
 
 .pct { font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 7px; border-radius: 7px; font-size: 12px; }
 .pct.up { color: var(--neg); background: var(--neg-soft); }
@@ -371,6 +378,21 @@ table.cmp td { font-weight: 500; }
   .nomi-lunghi .matrix .sticky-col { white-space: normal; min-width: 7.25rem; line-height: 1.3; }
 }
 
+/* Generazioni (iPad, Apple Watch): una barra per generazione con i dettagli sotto */
+.bars.gen { gap: 14px; }
+.chart-head + .legend { margin-top: 12px; }
+.gen .bar-row { grid-template-columns: minmax(0, 270px) minmax(0, 1fr) auto; grid-template-areas: "label track val" ". note note"; row-gap: 2px; }
+.gen .bar-label { grid-area: label; white-space: normal; line-height: 1.3; text-align: left; color: var(--text); }
+.gen .bar-track { grid-area: track; height: 14px; }
+.gen .bar-val { grid-area: val; min-width: 7.5rem; text-align: right; }
+.gen .bar-note { grid-area: note; font-size: 12px; color: var(--text-3); }
+.bar-fill.altra-taglia { opacity: .45; }
+.delta { font-size: 11px; font-weight: 600; margin-left: 4px; }
+.bar-val small.delta.up { color: var(--neg); }
+.bar-val small.delta.down { color: var(--pos); }
+.chart-title .legend-dot { display: inline-block; margin-right: 4px; }
+.matrix small.mm { display: block; font-size: 10px; color: var(--text-3); line-height: 1.2; }
+
 /* Legenda + grafico a linee */
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; }
 .legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-2); }
@@ -444,6 +466,8 @@ tr[data-modello]:focus-visible { outline-offset: -2px; }
   .bar-label { grid-area: label; font-size: 12px; text-align: left; }
   .bar-track { grid-area: track; }
   .bar-val { grid-area: val; white-space: normal; text-align: right; }
+  .gen .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label val" "track track" "note note"; row-gap: 4px; }
+  .gen .bar-val { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

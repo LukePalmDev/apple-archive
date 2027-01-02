@@ -4,17 +4,50 @@
    vengono aggiunte automaticamente, senza toccare il codice.
    ============================================================ */
 
-import { esc, titlecase, isNA, num, fmtEur, fmtUsd, fmtPct } from './utils.js';
+import { esc, titlecase, isNA, num, fmtEur, fmtUsd, fmtPct, segnoMancante } from './utils.js';
 import { LABELS, KNOWN } from './state.js';
-import { teorico, aumento, anniVendita, anniSupporto, parsePeriodo, lastOsYear } from './derived.js';
+import { teorico, aumento, anniVendita, anniSupporto, parsePeriodo, lastOsYear, uscitaModello, fmtUscita } from './derived.js';
 import { isCompared } from './compare.js';
-import { capGB } from './aggregate.js';
+import { uniqueModels } from './data.js';
+import { nomeConUscita } from './ui.js';
+
+/* Caratteristiche pertinenti per categoria, nell'ordine delle colonne. Decide
+   la categoria, non i valori: una colonna applicabile resta anche se è tutta
+   "?" o "n.d.". I campi nuovi, non previsti in LABELS, compaiono da soli. */
+export const COLONNE = {
+  iphone: ['archiviazione', 'ram', 'processore', 'schermo', 'batteria', 'variante_aggiunta', 'software'],
+  ipad: ['archiviazione', 'ram', 'processore', 'schermo', 'batteria', 'connettivita', 'variante_aggiunta', 'software'],
+  'apple-watch': ['archiviazione', 'ram', 'processore', 'schermo', 'batteria', 'dimensione_cassa', 'connettivita', 'software'],
+  'apple-tv': ['archiviazione', 'ram', 'processore', 'connettivita', 'software'],
+  cuffie: ['processore', 'autonomia_anc_on_h', 'autonomia_anc_off_h', 'autonomia_totale_custodia_h', 'custodia', 'variante_aggiunta'],
+  mac: ['archiviazione', 'ram', 'processore', 'cpu_core', 'gpu_core', 'schermo', 'batteria', 'software']
+};
+/* Categoria non ancora elencata: le caratteristiche comuni presenti nei dati. */
+const COLONNE_COMUNI = ['archiviazione', 'ram', 'processore', 'schermo', 'batteria', 'dimensione_cassa', 'connettivita', 'variante_aggiunta', 'software'];
+
+const INTESTAZIONI = {
+  autonomia_anc_on_h: 'ANC on (h)', autonomia_anc_off_h: 'ANC off (h)',
+  autonomia_totale_custodia_h: 'Con custodia (h)'
+};
+
+/* "512 MB" < "8 GB" < "16 GB" < "1 TB" */
+function capacita(s) {
+  const m = /([\d.]+)\s*(MB|GB|TB)/i.exec(s || '');
+  return m ? parseFloat(m[1]) * { MB: 1, GB: 1024, TB: 1024 * 1024 }[m[2].toUpperCase()] : null;
+}
+const numeroIniziale = s => { const n = parseFloat(s); return Number.isFinite(n) ? n : null; };
+const ORDINE_NUMERICO = {
+  ram: capacita, archiviazione: capacita,
+  schermo: numeroIniziale, dimensione_cassa: numeroIniziale, cpu_core: numeroIniziale, gpu_core: numeroIniziale,
+  autonomia_anc_on_h: num, autonomia_anc_off_h: num, autonomia_totale_custodia_h: num
+};
 
 export function textCol(key, cls) {
   return {
     key, label: LABELS[key] || titlecase(key), sortable: true, cls: cls || '',
-    html: r => isNA(r[key]) ? '<span class="cell-na">—</span>' : esc(r[key]),
-    sortVal: r => (r[key] || '').toLowerCase()
+    html: r => isNA(r[key]) ? segnoMancante(r[key]) : esc(r[key]),
+    /* "?" e "n.d." vanno in fondo, qualunque sia il verso */
+    sortVal: r => isNA(r[key]) ? null : String(r[key]).toLowerCase()
   };
 }
 
@@ -26,8 +59,10 @@ export function columnsFor(rows) {
   /* Unione delle chiavi: un campo presente solo sui modelli più nuovi
      deve comparire comunque, non solo se sta sulla prima riga. */
   const headers = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(h => !h.startsWith('__'));
+  const slug = rows[0]?.__slug;
+  const pertinenti = COLONNE[slug] || COLONNE_COMUNI.filter(k => headers.includes(k));
+  const uscite = new Map(uniqueModels(rows).map(u => [u.modello, uscitaModello(u.rows)]));
   const cols = [];
-  const mac = rows[0]?.__slug === 'mac';
 
   cols.push({
     key: '__cmp', label: '', sortable: false, cls: 'col-select',
@@ -35,28 +70,29 @@ export function columnsFor(rows) {
   });
 
   /* "(5ª gen)" resta unito quando il nome va a capo sui telefoni. */
-  cols.push({ ...textCol('modello', 'cell-model col-left'), html: r => esc(r.modello).replace(' gen)', '\u00a0gen)') });
-  cols.push(textCol('archiviazione', 'col-left'));
-  cols.push(textCol('ram', 'col-left'));
-  cols.push(textCol('processore', 'col-left'));
-  if (mac) cols.push(textCol('cpu_core', 'col-left'), textCol('gpu_core'));
-  cols.push(textCol('schermo', 'col-left'));
-  cols.push(textCol('batteria'));
-  ['dimensione_cassa', 'connettivita', 'variante_aggiunta'].forEach(k => { if (headers.includes(k)) cols.push(textCol(k)); });
-  headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
-  /* "16 GB" deve venire dopo "8 GB", e "1 TB" dopo "512 GB" */
-  if (mac) cols.forEach(c => {
-    if (c.key === 'ram' || c.key === 'archiviazione') c.sortVal = r => capGB(r[c.key]);
-    if (c.key === 'cpu_core' || c.key === 'gpu_core') c.sortVal = r => parseInt(r[c.key], 10);
+  cols.push({
+    ...textCol('modello', 'cell-model col-left'),
+    html: r => nomeConUscita(esc(r.modello).replace(' gen)', '\u00a0gen)'), uscite.get(r.modello)),
+    testo: r => `${fmtUscita(uscite.get(r.modello))} ${r.modello}`
   });
+  pertinenti.filter(k => k !== 'software').forEach(k => {
+    const col = textCol(k, ['archiviazione', 'ram', 'processore', 'cpu_core', 'schermo', 'custodia'].includes(k) ? 'col-left' : '');
+    if (INTESTAZIONI[k]) col.label = INTESTAZIONI[k];
+    /* qui "n.d." vuol dire "c'era già al lancio": un trattino si legge meglio */
+    if (k === 'variante_aggiunta') col.html = r => isNA(r[k]) ? '<span class="cell-na" title="Presente al lancio">—</span>' : esc(r[k]);
+    const ordine = ORDINE_NUMERICO[k];
+    if (ordine) col.sortVal = r => isNA(r[k]) ? null : ordine(r[k]);
+    cols.push(col);
+  });
+  headers.filter(k => !KNOWN.includes(k)).forEach(k => cols.push(textCol(k)));
 
-  cols.push(numCol('prezzo_lancio_usd', r => fmtUsd(num(r.prezzo_lancio_usd)), r => num(r.prezzo_lancio_usd)));
-  cols.push(numCol('cambio_usd_eur', r => isNA(r.cambio_usd_eur) ? '—' : r.cambio_usd_eur, r => num(r.cambio_usd_eur)));
+  cols.push(numCol('prezzo_lancio_usd', r => isNA(r.prezzo_lancio_usd) ? segnoMancante(r.prezzo_lancio_usd) : fmtUsd(num(r.prezzo_lancio_usd)), r => num(r.prezzo_lancio_usd)));
+  cols.push(numCol('cambio_usd_eur', r => isNA(r.cambio_usd_eur) ? segnoMancante(r.cambio_usd_eur) : r.cambio_usd_eur, r => num(r.cambio_usd_eur)));
   cols.push({
     key: '__teorico', label: 'T €', sortable: true, cls: 'col-num',
     html: r => fmtEur(teorico(r)), sortVal: r => teorico(r)
   });
-  cols.push(numCol('prezzo_reale_eur', r => fmtEur(num(r.prezzo_reale_eur)), r => num(r.prezzo_reale_eur)));
+  cols.push(numCol('prezzo_reale_eur', r => isNA(r.prezzo_reale_eur) ? segnoMancante(r.prezzo_reale_eur) : fmtEur(num(r.prezzo_reale_eur)), r => num(r.prezzo_reale_eur)));
   cols.push({
     key: '__aumento', label: '%', sortable: true, cls: 'col-num',
     html: r => {
@@ -74,7 +110,7 @@ export function columnsFor(rows) {
     },
     sortVal: r => { const p = parsePeriodo(r.periodo_vendita); return p ? p.start.y * 12 + p.start.m : null; }
   });
-  cols.push({
+  if (pertinenti.includes('software')) cols.push({
     key: 'software', label: LABELS.software, sortable: true, cls: '',
     html: r => {
       const s = anniSupporto(r);

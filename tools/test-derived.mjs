@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { anniSupporto, lastOsYear, softwareRanges } from '../js/derived.js';
-import { statSoftware, statGrafici } from '../js/aggregate.js';
+import { anniSupporto, lastOsYear, softwareRanges, periodoModello, anniPeriodo, uscitaModello, fmtUscita } from '../js/derived.js';
+import { statAnni, statSoftware, statGrafici, priceMatrix, unita, generazioni, matriceCasse, conCellulare } from '../js/aggregate.js';
+import { columnsFor } from '../js/columns.js';
 
 test('supporto inclusivo, indipendente dalla data di commercializzazione', () => {
   assert.equal(anniSupporto({ software: 'iOS 4–7' }), 4);
@@ -92,4 +93,133 @@ test('il prezzo di partenza ignora i tagli aggiunti dopo il lancio', () => {
     { ...row, prezzo_lancio_usd: '549', variante_aggiunta: '09/2016' }
   ]);
   assert.deepEqual(prime[0].points, [{ x: 2015, y: 649 }]);
+});
+
+/* Legge data/<slug>/ come fa il sito (CSV con campi fra virgolette). */
+function righe(slug) {
+  const testo = readFileSync(new URL(`../data/${slug}/varianti.csv`, import.meta.url), 'utf8').trim();
+  const [testa, ...corpo] = testo.split(/\r?\n/).map(riga =>
+    [...riga.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)]
+      .map(m => m[1].startsWith('"') ? m[1].slice(1, -1).replaceAll('""', '"') : m[1]));
+  const modelli = new Map(modelData(slug).map(m => [m.modello, m]));
+  return corpo.map(c => {
+    const v = Object.fromEntries(testa.map((k, i) => [k, c[i]]));
+    return { ...modelli.get(v.modello), ...v, __slug: slug };
+  });
+}
+const SLUG = ['iphone', 'ipad', 'apple-watch', 'apple-tv', 'cuffie', 'mac'];
+
+test('gli anni a listino coprono tutte le configurazioni del modello', () => {
+  const rows = [
+    { modello: 'TV', periodo_vendita: '03/2007 - 09/2009', data_commercializzazione: '03/2007' },
+    { modello: 'TV', periodo_vendita: '05/2007 - 09/2010', data_commercializzazione: '05/2007' }
+  ];
+  assert.equal(anniPeriodo(periodoModello(rows)), 4);
+  assert.match(statAnni(rows, 'apple-tv')[0].valHtml, /^4 anni/);
+  assert.match(statAnni(righe('apple-tv'), 'apple-tv')[0].valHtml, /^4 anni/);
+  assert.equal(fmtUscita(uscitaModello(rows)), '03:07');
+});
+
+test('ogni modello ha mese e anno di uscita', () => {
+  for (const slug of SLUG) {
+    for (const r of righe(slug)) {
+      assert.match(fmtUscita(uscitaModello([r])), /^(0[1-9]|1[0-2]):\d\d$/, `${slug}: ${r.modello}`);
+    }
+  }
+});
+
+const chiavi = slug => columnsFor(righe(slug)).map(c => c.key);
+
+test('ogni categoria mostra solo le caratteristiche pertinenti', () => {
+  for (const k of ['archiviazione', 'ram', 'schermo', 'software', 'batteria']) {
+    assert.ok(!chiavi('cuffie').includes(k), `cuffie: ${k}`);
+  }
+  assert.ok(chiavi('cuffie').includes('autonomia_anc_off_h'));
+  assert.ok(!chiavi('apple-tv').includes('schermo') && !chiavi('apple-tv').includes('batteria'));
+  /* desktop senza schermo: la colonna resta, perché riguarda la categoria */
+  assert.ok(chiavi('mac').includes('schermo') && chiavi('mac').includes('batteria'));
+  for (const k of ['archiviazione', 'ram', 'schermo', 'software']) assert.ok(chiavi('iphone').includes(k), k);
+});
+
+test('"?" resta visibile e distinto da "n.d.", e finisce in fondo se ordinato', () => {
+  const rows = righe('cuffie').map(r => ({ ...r, autonomia_anc_off_h: '?' }));
+  const col = columnsFor(rows).find(c => c.key === 'autonomia_anc_off_h');
+  assert.ok(col, 'una colonna tutta sconosciuta non sparisce');
+  assert.match(col.html(rows[0]), />\?</);
+  const on = columnsFor(righe('cuffie')).find(c => c.key === 'autonomia_anc_on_h');
+  assert.match(on.html({ autonomia_anc_on_h: 'n.d.' }), />n\.d\.</);
+  assert.equal(col.sortVal(rows[0]), null);
+  assert.equal(on.sortVal({ autonomia_anc_on_h: '4.5' }), 4.5);
+});
+
+test('memorie e schermi si ordinano per grandezza', () => {
+  const cols = columnsFor(righe('iphone'));
+  const ord = (k, v) => cols.find(c => c.key === k).sortVal({ [k]: v });
+  assert.ok(ord('ram', '512 MB') < ord('ram', '2 GB') && ord('ram', '2 GB') < ord('ram', '12 GB'));
+  assert.ok(ord('archiviazione', '512 GB') < ord('archiviazione', '1 TB'));
+  assert.ok(ord('schermo', '6.1" OLED') < ord('schermo', '10.2" LCD'));
+});
+
+const ipadRiga = (modello, pollici, usd, eur, extra = {}) => ({
+  modello, schermo: `${pollici}" LCD`, prezzo_lancio_usd: String(usd), prezzo_reale_eur: String(eur),
+  archiviazione: '128 GB', connettivita: 'Wi-Fi', processore: 'Apple M1', variante_aggiunta: 'n.d.',
+  data_commercializzazione: '05/2024', ...extra
+});
+
+test('iPad: le taglie uscite insieme sono una sola generazione', () => {
+  const rows = [
+    ipadRiga('iPad Air 11" (M2)', 11, 599, 719),
+    ipadRiga('iPad Air 11" (M2)', 11, 749, 869, { connettivita: 'Wi-Fi + Cellular' }),
+    ipadRiga('iPad Air 11" (M2)', 11, 499, 599, { variante_aggiunta: '09/2024' }),
+    ipadRiga('iPad Air 13" (M2)', 13, 799, 969),
+    ipadRiga('iPad Air 11" (M3)', 11, 599, 669, { data_commercializzazione: '03/2025' })
+  ];
+  assert.equal(unita('ipad', rows).length, 2);
+  assert.equal(unita('ipad', rows)[0].modello, 'iPad Air 11" e 13" (M2)');
+  const [air] = generazioni('ipad', rows, 'eur');
+  assert.equal(air.nome, 'iPad Air');
+  assert.equal(air.voci.length, 2);
+  assert.equal(air.voci[0].base.prezzo, 719, 'niente cellulare né tagli aggiunti dopo');
+  assert.equal(air.voci[0].grande.prezzo, 969);
+  assert.equal(air.voci[1].base.delta, -50);
+  assert.equal(air.voci[1].grande, null);
+});
+
+test('iPad sui dati veri: una generazione ha al massimo un modello per taglia', () => {
+  const rows = righe('ipad');
+  const gruppi = unita('ipad', rows);
+  assert.equal(gruppi.reduce((n, g) => n + new Set(g.rows.map(r => r.modello)).size, 0), new Set(rows.map(r => r.modello)).size);
+  for (const g of gruppi) {
+    const taglie = new Map(g.rows.map(r => [r.modello, parseFloat(r.schermo) >= 12]));
+    assert.equal(new Set(taglie.values()).size, taglie.size, g.modello);
+  }
+  const famiglie = generazioni('ipad', rows, 'usd');
+  assert.deepEqual(famiglie.map(f => f.nome), ['iPad', 'iPad mini', 'iPad Air', 'iPad Pro']);
+  assert.equal(famiglie.reduce((n, f) => n + f.voci.length, 0), gruppi.length);
+  /* il primo iPad Pro esiste solo da 12,9": non entra nella serie standard */
+  assert.equal(famiglie[3].voci[0].base, null);
+  assert.equal(famiglie[3].voci[0].grande.prezzo, 799);
+});
+
+test('Apple Watch: partenza dalla cassa piccola senza cellulare', () => {
+  const famiglie = generazioni('apple-watch', righe('apple-watch'), 'usd');
+  const series = famiglie[0].voci;
+  assert.equal(series.length, 13);
+  const s12 = series.at(-1);
+  assert.deepEqual([s12.base.prezzo, s12.grande.prezzo, s12.cellulare], [399, 449, 100]);
+  assert.equal(series[0].cellulare, null);
+  /* Series 1 e 2 sono uscite insieme: entrambe si confrontano con Series 0 ($349) */
+  assert.deepEqual(series.slice(1, 4).map(v => v.base.delta), [-80, 20, -40]);
+  const ultra = famiglie[2].voci[0];
+  assert.equal(ultra.soloCellulare, true);
+  assert.equal(ultra.grande, null);
+  const m = matriceCasse(righe('apple-watch'), 'usd');
+  assert.deepEqual(m.find(r => r.modello === 'Series 12').celle.map(c => c.prezzo), [399, 449, 499, 549]);
+  assert.deepEqual(m.find(r => r.modello === 'Ultra').celle.map(c => c && c.prezzo), [null, null, null, 799]);
+});
+
+test('iPad: la matrice per taglio solo Wi-Fi non è ambigua', () => {
+  const m = priceMatrix(righe('ipad').filter(r => !conCellulare(r)), 'eur');
+  assert.equal(m.ambiguous, false);
+  assert.equal(m.models.length, new Set(righe('ipad').map(r => r.modello)).size);
 });

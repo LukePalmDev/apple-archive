@@ -224,3 +224,21 @@ Criterio: prezzo senza operatore, al lancio del modello o del taglio. Le fonti s
 | 18 Pro | 256 GB: 1489; 512 GB: 1739; 1 TB: 2239; 2 TB: 2989 | [Apple Store archiviato](https://web.archive.org/web/20260910185628/https://www.apple.com/it/shop/buy-iphone/iphone-18-pro) |
 | 18 Pro Max | 256 GB: 1639; 512 GB: 1889; 1 TB: 2389; 2 TB: 3139 | [Apple Store archiviato](https://web.archive.org/web/20260910185628/https://www.apple.com/it/shop/buy-iphone/iphone-18-pro) |
 | Duo | 256 GB: 2369; 512 GB: 2619; 1 TB: 3119; 2 TB: 3869 | [Apple Store archiviato](https://web.archive.org/web/20260909193355/https://www.apple.com/it/shop/buy-iphone/iphone-duo) |
+
+## Autonomia senza controllo del rumore di AirPods Max (02/01/2027)
+
+Restano `?` i tre valori `autonomia_anc_off_h` di AirPods Max, AirPods Max (USB-C) e AirPods
+Max 2, gli unici `?` dell'archivio. Controllate le pagine Apple:
+[specifiche AirPods Max](https://support.apple.com/en-us/111858),
+[AirPods Max (USB-C)](https://support.apple.com/en-us/121205),
+[AirPods Max 2](https://www.apple.com/airpods-max/specs/) (anche in
+[italiano](https://www.apple.com/it/airpods-max/specs/)),
+[confronto fra modelli](https://www.apple.com/airpods/compare/) e comunicati di
+[12/2020](https://www.apple.com/newsroom/2020/12/apple-introduces-airpods-max-the-magic-of-airpods-in-a-stunning-over-ear-design/)
+e [03/2026](https://www.apple.com/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/).
+Apple dichiara l'autonomia solo con cancellazione del rumore (o Trasparenza) attiva.
+
+Il dato non è `n.d.`: la modalità spenta esiste anche su AirPods Max
+([modalità di ascolto](https://support.apple.com/en-us/108918),
+[guida](https://support.apple.com/guide/airpods/dev9812f5cc3/web)). Le cifre di terze parti
+sono stime o misure proprie, non valori dichiarati, e non sono state inserite.
